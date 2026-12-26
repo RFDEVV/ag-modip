@@ -1,0 +1,4 @@
+newmtl s3base
+Kd 1 1 1
+map_Kd ../tex/s3model_s3base.jpeg
+

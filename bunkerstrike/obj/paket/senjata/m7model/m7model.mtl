@@ -1,0 +1,4 @@
+newmtl m7base
+Kd 1 1 1
+map_Kd tex/m7model_m7base.jpeg
+

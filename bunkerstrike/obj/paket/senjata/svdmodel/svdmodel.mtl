@@ -1,0 +1,4 @@
+newmtl svbase
+Kd 1 1 1
+map_Kd tex/svdmodel_svbase.jpeg
+

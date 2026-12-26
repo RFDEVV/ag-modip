@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=0e782e51-1df2-43a7-afc3-1856f4d2e714
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Bunker Strike: game tembak-tembakan 3D di browser, untuk laptop dan HP.">
+<meta name="theme-color" content="#0e1015">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>BUNKER STRIKE</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background-color: #0e1015;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #game-container {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    border: 3px solid #5a5f6e;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+    background: #14161e;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  #gameCanvas { z-index: 2; }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 16, 22, 0.88);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 10;
+  }
+  #overlay h1 {
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: #00ff6e;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 255, 110, 0.5);
+  }
+  #overlay p {
+    color: #ccc;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 14px;
+  }
+  #start-btn {
+    padding: 12px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #28be4b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  #start-btn:hover { background: #219e3e; }
+  #keluar-btn { display: none; margin-top: 12px; padding: 10px 24px; font-size: 14px; font-weight: bold; background: #3a4152; color: #fff; border: none; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+  #overlay.jeda #keluar-btn { display: block; }      /* hanya saat permainan dijeda */
+  #keluar-btn:hover { background: #a33a3a; }
+  #missing-warning {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #ffae42;
+    max-width: 600px;
+  }
+  /* layar mulai: gambar latar penuh, judul & tombol di bawah supaya wajah terlihat (--latar diisi dari BACKDROP) */
+  #overlay.menu { justify-content: flex-end; padding: 20px 24px 22px; background: linear-gradient(to bottom, rgba(10, 12, 16, 0) 42%, rgba(10, 12, 16, 0.82) 74%, rgba(10, 12, 16, 0.94)), var(--latar, none) center 20% / cover #14161e; }
+  #overlay.menu h1 { margin-bottom: 6px; text-shadow: 0 2px 8px #000, 0 0 12px rgba(0, 255, 110, 0.45); }
+  #overlay.menu p { margin-bottom: 12px; font-size: 13px; line-height: 1.5; color: #e6e8ee; text-shadow: 0 1px 3px #000; }
+  #overlay.menu #missing-warning:empty { display: none; }
+  /* layar pilih senjata */
+  #locker { position: absolute; inset: 0; z-index: 11; display: none; flex-direction: column; padding: 12px 16px; background: linear-gradient(to bottom, rgba(10, 12, 16, 0.8), rgba(10, 12, 16, 0.3) 22%, rgba(10, 12, 16, 0.3) 78%, rgba(10, 12, 16, 0.85)), var(--latar, none) center 20% / cover #14161e; text-shadow: 0 1px 3px #000; }
+  #locker h2 { font-size: 20px; letter-spacing: 2px; color: #00ff6e; }
+  #locker-desc { font-size: 12px; color: #ccc; margin: 2px 0 8px; min-height: 16px; }
+  #locker-grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: minmax(118px, 1fr); gap: 8px; }
+  .slot { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 5px; text-align: left; font-family: inherit; color: #fff; background: rgba(24, 27, 35, 0.8); border: 2px solid rgba(120, 128, 146, 0.65); border-radius: 5px; }
+  .slot canvas { position: static; width: 100%; height: 58px; border-radius: 3px; background: #6b7482; }
+  .slot b { font-size: 13px; } .slot span { font-size: 10px; color: #b4b9c6; }
+  button.slot:enabled { cursor: pointer; } button.slot:enabled:hover, button.slot:focus-visible { border-color: #9dffb8; outline: none; }
+  .slot.on { border-color: #28be4b; background: rgba(24, 62, 36, 0.88); }
+  .slot i { position: absolute; top: 8px; right: 8px; padding: 1px 6px; font: bold 11px 'Segoe UI', sans-serif; color: #fff; background: #1f8f3a; border-radius: 3px; }
+  .slot.empty { align-items: center; justify-content: center; font-size: 11px; color: #d3d7e0; background: rgba(16, 18, 24, 0.32); border-style: dashed; border-color: rgba(200, 206, 220, 0.3); }
+  /* pilih map: dua kartu besar */
+  #locker-grid.peta { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; align-content: start; align-content: safe center; gap: 16px; }      /* safe: kalau isi lebih tinggi dari layar, mulai dari atas (tidak terpotong) */
+  #locker-grid.peta.tiga { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  #locker-grid.peta.tiga .slot b { font-size: 13px; letter-spacing: 0.2px; } #locker-grid.peta.tiga .slot span { font-size: 11px; }
+  .peta .slot { padding: 8px; gap: 8px; justify-content: flex-start; }
+  .peta .slot canvas { height: auto; aspect-ratio: 16 / 9; }
+  .peta .slot b { font-size: 17px; letter-spacing: 1px; } .peta .slot span { font-size: 12px; }
+  .peta .slot i { top: 14px; right: 14px; font-size: 12px; } .peta .slot:disabled i { background: #4a4f5c; }
+  .peta .slot:disabled canvas { opacity: 0.6; }
+  #tingkat { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  #tingkat .slot { padding: 3px 12px; gap: 1px; align-items: center; text-align: center; } #tingkat .slot b { font-size: 15px; } #tingkat .slot span { font-size: 11px; }
+  .peta:has(#tingkat) { gap: 12px 16px; } .peta:has(#tingkat) .slot canvas { height: auto; aspect-ratio: 16 / 8.2; object-fit: cover; object-position: 50% 100%; }
+  /* kustomisasi: kiri pratinjau + angka, kanan pilihan aksesori */
+  #locker-grid.kustom { display: flex; gap: 14px; overflow: hidden; }
+  #ku-kiri { flex: 0 0 47%; display: flex; flex-direction: column; gap: 8px; min-height: 0; } #ku-kanan { flex: 1; min-width: 0; overflow-y: auto; padding-right: 4px; touch-action: pan-y; overscroll-behavior: contain; color-scheme: dark; }
+  .ku-baris { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+  #ku-kiri .ku-baris { grid-template-columns: repeat(2, 1fr); } .ku-baris .slot { padding: 5px 8px; justify-content: flex-start; gap: 1px; } .ku-baris .slot b { font-size: 12px; } .ku-baris .slot span { font-size: 10px; line-height: 1.25; }
+  #ku-gambar { position: static; width: 100%; height: auto; min-height: 0; flex: 0 1 auto; object-fit: contain; border-radius: 5px; background: #59616e; cursor: grab; touch-action: none; }
+  #ku-kanan h4 { margin: 8px 0 4px; font-size: 11px; letter-spacing: 1px; color: #9dffb8; } #ku-kanan h4:first-child { margin-top: 0; } #ku-kanan p { margin: 6px 0; font-size: 11px; line-height: 1.4; color: #c9ccd6; }
+  .ku-stat { display: grid; grid-template-columns: 96px 1fr 118px; align-items: center; gap: 8px; font-size: 11px; line-height: 17px; color: #d3d7e0; } .ku-stat u { height: 6px; background: rgba(255, 255, 255, 0.16); border-radius: 3px; overflow: hidden; } .ku-stat s { display: block; height: 100%; background: #28be4b; border-radius: 3px; } .ku-stat b { color: #fff; white-space: nowrap; }
+  .ku-stat em { font-style: normal; font-weight: normal; } .ku-stat .baik { color: #7dff9f; } .ku-stat .buruk { color: #ffb27a; }
+  .ku-ulang { margin: 12px 0 4px; } .ku-kunci { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: rgba(16, 18, 24, 0.55); border: 2px dashed rgba(200, 206, 220, 0.3); border-radius: 5px; } .ku-kunci b { font-size: 17px; letter-spacing: 1px; color: #ffb27a; } .ku-kunci span { max-width: 320px; font-size: 12px; line-height: 1.5; color: #d3d7e0; }
+  #locker-back { display: none; margin-left: auto; margin-right: 10px; padding: 8px 18px; font-size: 15px; font-weight: bold; color: #fff; background: #3c4250; border: none; border-radius: 4px; cursor: pointer; }
+  #locker-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 13px; }
+  #locker-btn { padding: 8px 24px; font-size: 15px; font-weight: bold; color: #fff; background: #1f8f3a; border: none; border-radius: 4px; cursor: pointer; }
+  #locker-btn:disabled { background: #3c4250; color: #a5aaba; cursor: default; }
+</style>
+<style>
+  #loading { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; background: #0e1015; text-align: center; }
+  #loading h1 { font-size: 32px; letter-spacing: 3px; color: #00ff6e; }
+  #load-bar { width: min(320px, 70vw); height: 10px; background: #20242e; border-radius: 5px; overflow: hidden; }
+  #load-fill { width: 0; height: 100%; background: #28be4b; transition: width .25s; }
+  #load-text { font-size: 14px; color: #ccc; }
+  #load-retry { display: none; padding: 10px 24px; font-size: 16px; font-weight: bold; color: #fff; background: #1f8f3a; border: none; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div id="game-container">
+  <canvas id="glCanvas" width="800" height="500"></canvas>
+  <canvas id="gameCanvas" width="800" height="500"></canvas>
+  <div id="overlay" class="menu">
+    <h1 id="overlay-title">BUNKER STRIKE</h1>
+    <p id="overlay-desc">
+      <strong>Kontrol:</strong> [WASD] Gerak &nbsp;|&nbsp; [Mouse] Tengok 360° &nbsp;|&nbsp; [SHIFT + W] Lari kencang &nbsp;|&nbsp; [SPASI] Lompat &nbsp;|&nbsp; [C] Jongkok &nbsp;|&nbsp; [Klik Kiri / CTRL] Tembak &nbsp;|&nbsp; [Klik Kanan] Zoom 1.5x &nbsp;|&nbsp; [R] Reload &nbsp;|&nbsp; [I] Inspection &nbsp;|&nbsp; [T] Senter &nbsp;|&nbsp; [L] Laser &nbsp;|&nbsp; [Q / E] Mengintip Kiri / Kanan &nbsp;|&nbsp; [1/2, Scroll] Ganti Senjata &nbsp;|&nbsp; [3/4/5] Medical Kit (Death Match & Raid) &nbsp;|&nbsp; [Tab] Menu Equipment &nbsp;|&nbsp; [O] Lipat Popor &nbsp;|&nbsp; [F] Kotak Senjata / Ambil Senjata &nbsp;|&nbsp; [M] Suara &nbsp;|&nbsp; [N] Peta Besar &nbsp;|&nbsp; [Z / X, Scroll saat bidik] Setelan Jarak Teropong (Eastern Ukraine) &nbsp;|&nbsp; [ESC] Pause
+    </p>
+    <button id="start-btn" onclick="mulaiMain()">MULAI GAME</button>
+    <button id="keluar-btn" onclick="keluarMenu()">KELUAR KE MAIN MENU</button>
+    <div id="missing-warning"></div>
+  </div>
+  <div id="locker">
+    <h2 id="locker-title"></h2>
+    <p id="locker-desc"></p>
+    <div id="locker-grid"></div>
+    <div id="locker-foot"><span id="locker-info"></span><button id="locker-back" onclick="lockerKembali()">KEMBALI</button><button id="locker-btn" onclick="lockerTombol()"></button></div>
+  </div>
+</div>
+<div id="loading">
+  <h1>BUNKER STRIKE</h1>
+  <div id="load-bar"><div id="load-fill"></div></div>
+  <div id="load-text">Memuat game...</div>
+  <button id="load-retry" onclick="location.reload()">COBA LAGI</button>
+</div>
+<script>
+// Deteksi HP / tablet. Tes di laptop: tambahkan ?mobile=1 di alamat (atau ?mobile=0 untuk mematikan).
+var MOBILE = (function () {
+  var q = /[?&]mobile=([01])/.exec(location.search);
+  if (q) return q[1] === "1";
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 0 && matchMedia("(pointer: coarse)").matches);
+})();
+(function () {
+  var files = [["js/three.min.js",589,0],["js/akmodel.js",926,0],["js/aktex.js",1389,2],["js/aktex-hp.js",346,1],["js/armodel.js",1343,0],["js/artex.js",1497,2],["js/artex-hp.js",369,1],["js/hkmodel.js",1429,0],["js/hktex.js",1061,2],["js/hktex-hp.js",312,1],["js/txmodel.js",1305,0],["js/txtex.js",2090,2],["js/txtex-hp.js",502,1],["js/ssmodel.js",1260,0],["js/sstex.js",1506,2],["js/sstex-hp.js",362,1],["js/mcmodel.js",1332,0],["js/mctex.js",1586,2],["js/mctex-hp.js",388,1],["js/handmodel.js",294,0],["js/handtex.js",1016,2],["js/handtex-hp.js",241,1],["js/ahmedmodel.js",688,0],["js/ahmedtex.js",813,2],["js/ahmedtex-hp.js",813,1],["js/yasirmodel.js",636,0],["js/yasirtex.js",821,2],["js/yasirtex-hp.js",821,1],["js/ivanmodel.js",686,0],["js/ivantex.js",847,2],["js/ivantex-hp.js",847,1],["js/fsbmodel.js",702,0],["js/fsbtex.js",836,2],["js/fsbtex-hp.js",836,1],["js/scmodel.js",1272,0],["js/sctex.js",1754,2],["js/sctex-hp.js",446,1],["js/kmmodel.js",1208,0],["js/kmtex.js",1271,2],["js/kmtex-hp.js",320,1],["js/m7model.js",1299,0],["js/m7tex.js",1706,2],["js/m7tex-hp.js",409,1],["js/backdrop.js",889,2],["js/backdrop-hp.js",527,1],["js/dagmodel.js",18196,0],["js/dagtex.js",8530,2],["js/dagtex-hp.js",4973,1],["js/desmodel.js",17181,0],["js/destex.js",13472,2],["js/destex-hp.js",8219,1],["js/eumodel.js",22623,0],["js/eutex.js",10146,2],["js/eutex-hp.js",2052,1],["js/chmodel.js",10489,0],["js/chtex.js",1087,2],["js/chtex-hp.js",471,1],["js/s3model.js",1224,0],["js/s3tex.js",1363,2],["js/s3tex-hp.js",339,1],["js/svdmodel.js",1024,0],["js/svdtex.js",1354,2],["js/svdtex-hp.js",339,1],["js/ak12model.js",1243,0],["js/ak12tex.js",1226,2],["js/ak12tex-hp.js",315,1],["js/avmodel.js",1266,0],["js/avtex.js",1261,2],["js/avtex-hp.js",319,1],["js/s1model.js",1000,0],["js/s1tex.js",1221,2],["js/s1tex-hp.js",313,1],["js/m39model.js",914,0],["js/m39tex.js",1219,2],["js/m39tex-hp.js",322,1],["js/texdata.js",10420,2],["js/texdata-hp.js",2617,1],["js/audio_bank.js",574,0],["js/popormodel.js",1016,0],["js/game.js",848,0],["js/mobile.js",11,1],["js/gamepad.js",12,0]];       // [file, ukuran KB, untuk: 0 semua / 1 HP / 2 laptop]
+  files = files.filter(function (f) { return !f[2] || f[2] === (MOBILE ? 1 : 2); });
+  if (MOBILE) {
+    document.documentElement.classList.add("mobile");
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "css/mobile.css"; document.head.appendChild(l);
+  }
+  var total = 0, done = 0, n = 0, gagal = false, txt = document.getElementById("load-text");
+  files.forEach(function (f) { total += f[1]; });
+  function salah(t) { if (gagal) return; gagal = true; txt.textContent = t; document.getElementById("load-retry").style.display = "block"; }
+  window.addEventListener("error", function (e) { if (n < files.length && e.message) salah("Game gagal dijalankan di browser ini. Coba Chrome atau Safari versi terbaru."); });
+  files.forEach(function (f) {
+    var s = document.createElement("script"); s.src = f[0]; s.async = false;      // unduh bersamaan, jalankan berurutan
+    s.onload = function () {
+      done += f[1]; n++; var p = Math.round(done / total * 100);
+      document.getElementById("load-fill").style.width = p + "%"; if (!gagal) txt.textContent = "Memuat game... " + p + "%";
+      if (n === files.length && !gagal) document.getElementById("loading").style.display = "none";
+    };
+    s.onerror = function () { salah("Gagal memuat. Periksa koneksi internet."); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>

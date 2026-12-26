@@ -1,0 +1,296 @@
+newmtl besi_karat
+Kd 1 1 1
+
+
+newmtl polos
+Kd 1 1 1
+
+
+newmtl bata
+Kd 1 1 1
+
+
+newmtl beton
+Kd 1 1 1
+
+
+newmtl beton_polos
+Kd 1 1 1
+
+
+newmtl kayu_hangus
+Kd 1 1 1
+
+
+newmtl koridor
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_koridor.webp
+
+newmtl panel
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_panel.webp
+
+newmtl papan_abu
+Kd 1 1 1
+
+
+newmtl puing
+Kd 1 1 1
+
+
+newmtl hangus
+Kd 1 1 1
+
+
+newmtl cat_militer
+Kd 1 1 1
+
+
+newmtl kit_noda_puing
+Kd 1 1 1
+
+
+newmtl besi_biru
+Kd 1 1 1
+
+
+newmtl besi_kuning
+Kd 1 1 1
+
+
+newmtl kit_ranting_jarang
+Kd 1 1 1
+
+
+newmtl kit_ranting_kuning
+Kd 1 1 1
+
+
+newmtl kulit_birch
+Kd 1 1 1
+
+
+newmtl kit_ranting_gundul
+Kd 1 1 1
+
+
+newmtl kayu_gelondong
+Kd 1 1 1
+
+
+newmtl kit_ranting_hijau
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_kit_ranting_hijau.webp
+
+newmtl kit_ranting_tua
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_kit_ranting_tua.webp
+
+newmtl kit_ranting_cokelat
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_kit_ranting_cokelat.webp
+
+newmtl kit_daun_gugur
+Kd 1 1 1
+
+
+newmtl kit_dedalu
+Kd 1 1 1
+
+
+newmtl Drum_Biru
+Kd 1 1 1
+
+
+newmtl Drum_Merah
+Kd 1 1 1
+
+
+newmtl kit_genangan
+Kd 1 1 1
+
+
+newmtl besi_hijau
+Kd 1 1 1
+
+
+newmtl dinding_dalam
+Kd 1 1 1
+
+
+newmtl lantai_beton
+Kd 1 1 1
+
+
+newmtl papan
+Kd 1 1 1
+
+
+newmtl seng_karat
+Kd 1 1 1
+
+
+newmtl dinding_putih
+Kd 1 1 1
+
+
+newmtl bata_plester
+Kd 1 1 1
+
+
+newmtl karung
+Kd 1 1 1
+
+
+newmtl Kursi_Sekolah
+Kd 1 1 1
+
+
+newmtl besi_merah
+Kd 1 1 1
+
+
+newmtl cat_mobil
+Kd 1 1 1
+
+
+newmtl lantai_kayu
+Kd 1 1 1
+
+
+newmtl ubin
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_ubin.webp
+
+newmtl panel_jauh
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_panel_jauh.webp
+
+newmtl karpet
+Kd 1 1 1
+
+
+newmtl kayu_hijau
+Kd 1 1 1
+
+
+newmtl poster
+Kd 1 1 1
+
+
+newmtl nyala
+Kd 1 1 1
+
+
+newmtl kit_noda_lumpur
+Kd 1 1 1
+
+
+newmtl Meja_Sekolah
+Kd 1 1 1
+
+
+newmtl garis_merah
+Kd 1 1 1
+
+
+newmtl panel_po2
+Kd 1 1 1
+
+
+newmtl rambu_hotel
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_rambu_hotel.webp
+
+newmtl kit_jarum_pinus
+Kd 1 1 1
+
+
+newmtl kulit_pinus
+Kd 1 1 1
+
+
+newmtl kit_jarum_merah
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_kit_jarum_merah.webp
+
+newmtl asbes
+Kd 1 1 1
+
+
+newmtl kit_noda_hangus
+Kd 1 1 1
+
+
+newmtl peta
+Kd 1 1 1
+
+
+newmtl rambu_radiasi
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_rambu_radiasi.webp
+
+newmtl rambu_zona
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_rambu_zona.webp
+
+newmtl dinding_biru
+Kd 1 1 1
+
+
+newmtl kayu_biru
+Kd 1 1 1
+
+
+newmtl dinding_kuning
+Kd 1 1 1
+
+
+newmtl kit_semak_daun
+Kd 1 1 1
+
+
+newmtl kit_semak_hijau
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_kit_semak_hijau.webp
+
+newmtl kit_pakis
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_kit_pakis.webp
+
+newmtl kit_jalan_aspal
+Kd 1 1 1
+
+
+newmtl kit_jalan_tanah
+Kd 1 1 1
+
+
+newmtl air
+Kd 1 1 1
+
+
+newmtl bata_putih
+Kd 1 1 1
+
+
+newmtl papan_tulis
+Kd 1 1 1
+
+
+newmtl rambu_pripyat
+Kd 1 1 1
+map_Kd tex/ch_chernobyl_rambu_pripyat.webp
+
+newmtl mosaik
+Kd 1 1 1
+
+
+newmtl rambu_halte
+Kd 1 1 1
+
+
+newmtl seng_abu
+Kd 1 1 1
+
+

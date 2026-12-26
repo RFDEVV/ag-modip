@@ -1,0 +1,4 @@
+newmtl scbase
+Kd 1 1 1
+map_Kd tex/scmodel_scbase.jpeg
+

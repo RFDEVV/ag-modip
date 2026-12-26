@@ -1,0 +1,4 @@
+newmtl hkbase
+Kd 1 1 1
+map_Kd ../tex/hkmodel_hkbase.jpeg
+

@@ -1,0 +1,105 @@
+# BlueStacks 5.22 (MSI) → Samsung Galaxy S21 Ultra (SM-G998B) Android 11/R
+# Free Fire OB47+ bypass
+
+# --- Core Identity ---
+ro.product.manufacturer=samsung
+ro.product.brand=samsung
+ro.product.model=SM-G998B
+ro.product.device=o1q
+ro.product.name=o1qxxx
+ro.build.product=o1q
+ro.build.description=o1qxxx-user 11 RP1A.200720.012 G998BXXU5CUKB release-keys
+ro.build.fingerprint=samsung/o1qxxx/o1q:11/RP1A.200720.012/G998BXXU5CUKB:user/release-keys
+ro.bootimage.build.fingerprint=samsung/o1qxxx/o1q:11/RP1A.200720.012/G998BXXU5CUKB:user/release-keys
+ro.odm.build.fingerprint=samsung/o1qxxx/o1q:11/RP1A.200720.012/G998BXXU5CUKB:user/release-keys
+ro.vendor.build.fingerprint=samsung/o1qxxx/o1q:11/RP1A.200720.012/G998BXXU5CUKB:user/release-keys
+
+# --- Hardware Platform ---
+ro.hardware=qcom
+ro.board.platform=lahaina
+ro.product.board=lahaina
+ro.boot.hardware=qcom
+ro.chipname=sm8350
+ro.vendor.chipname=sm8350
+
+# --- CPU ABI ---
+ro.product.cpu.abi=arm64-v8a
+ro.product.cpu.abi2=armeabi-v7a
+ro.product.cpu.abilist=arm64-v8a,armeabi-v7a
+ro.product.cpu.abilist32=armeabi-v7a
+ro.product.cpu.abilist64=arm64-v8a
+
+# --- Build Info ---
+ro.build.version.sdk=30
+ro.build.version.release=11
+ro.build.version.release_or_codename=11
+ro.build.version.codename=REL
+ro.build.version.incremental=G998BXXU5CUKB
+ro.build.version.security_patch=2021-11-01
+ro.build.version.base_os=
+ro.build.type=user
+ro.build.tags=release-keys
+ro.build.flavor=o1qxxx-user
+ro.build.id=RP1A.200720.012
+ro.build.date=Fri Nov 12 14:30:00 KST 2021
+ro.build.date.utc=1636707000
+ro.build.user=dpi
+ro.build.host=SWDD6019
+
+# --- Hide Emulator Traces ---
+ro.kernel.qemu=0
+ro.kernel.android.qemud=0
+qemu.hw.mainkeys=0
+ro.qemu.gles=0
+ro.hardware.gralloc=default
+ro.hardware.renderer=adreno
+ro.opengles.version=196610
+
+# --- SIM / Network (Indonesia - Telkomsel) ---
+ro.telephony.default_network=22,22
+telephony.lteOnCdmaDevice=1
+persist.radio.multisim.config=dsds
+persist.radio.custom_ecc=1
+ril.subscription.types=NV,RUIM
+ro.telephony.sim.count=2
+persist.sys.fflag.override.settings_network_and_internet_v2=true
+
+# --- DRM / Widevine ---
+drm.service.enabled=true
+ro.vendor.widevine.cdm.supported=1
+media.drm.widevine.cdm.supported=1
+
+# --- Samsung Specific ---
+ro.build.scafe=capuccino
+ro.build.scafe.version=2021A
+ro.build.scafe.size=full
+ro.config.ringtone=Over_the_Horizon.ogg
+ro.config.notification_sound=Popcorn.ogg
+ro.config.alarm_alert=Morning_Flower.ogg
+ro.carrier=unknown
+ro.com.google.clientidbase=android-samsung
+ro.com.google.clientidbase.ms=android-samsung
+ro.com.google.clientidbase.am=android-samsung
+ro.com.google.clientidbase.gmm=android-samsung
+ro.config.knox=v30
+ro.knox.region=GLB
+ro.warranty_bit=0
+ro.boot.warranty_bit=0
+vendor.boot.warranty_bit=0
+
+# --- Graphics / Vulkan ---
+debug.hwui.renderer=skiavk
+debug.renderengine.backend=skiavk
+ro.hwui.disable_vulkan=false
+ro.gfx.driver.1=com.qti.gpudrivers.adreno660
+
+# --- SELinux ---
+ro.build.selinux=1
+
+# --- Remove BlueStacks Props ---
+ro.bluestacks.version=
+ro.bluestacks.build=
+ro.bluestacks.sku=
+ro.bluestacks.hypervisor=
+ro.boot.bluestacks=
+init.svc.bluestacks=

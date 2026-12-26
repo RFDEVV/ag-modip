@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>APK2ZIP — Konverter Paket Aplikasi ke ZIP</title>
+<meta name="claude:search" content="Konverter paket aplikasi (APK, JAR, XAPK, IPA) ke ZIP yang berjalan nyata di browser memakai JSZip, mengekstrak metadata dan aset seperti ikon dan daftar pustaka native. Punya akun dengan jatah unggah 20 kali per hari yang reset otomatis tiap hari untuk semua pengguna. Tampilan satu halaman panjang bertema oranye-kuning, digulir ke bawah untuk tiap bagian.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#1a1304;--bg2:#2b1d05;--card:rgba(50,34,10,.6);--text:#fff6e6;--muted:#d8b981;--line:rgba(251,191,36,.25);
+--a:#f97316;--a2:#c2410c;--b:#fbbf24;--b2:#b45309;--r:#f43f5e;--ok:#22c55e}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff8ec;--bg2:#ffedc7;--card:rgba(255,255,255,.75);--text:#3a2608;--muted:#8a6a2f;--line:rgba(180,120,20,.25)}}
+:root[data-theme="light"]{--bg:#fff8ec;--bg2:#ffedc7;--card:rgba(255,255,255,.75);--text:#3a2608;--muted:#8a6a2f;--line:rgba(180,120,20,.25)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);min-height:100%;background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed}
+code,.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 70px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 0 0}
+.topbar{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b))}
+nav.sub{display:flex;gap:4px;flex-wrap:wrap;overflow-x:auto}
+nav.sub a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 10px;border-radius:10px;white-space:nowrap}
+nav.sub a:hover{background:var(--card)}
+.who{margin-left:auto;font-size:12px;display:flex;align-items:center;gap:8px}
+.badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.badge.user{background:rgba(255,255,255,.1);color:var(--muted)}
+.badge.owner{background:linear-gradient(135deg,var(--a),var(--b));color:#1a1304}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h1{font-size:clamp(26px,6vw,36px);font-weight:800;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:19px;font-weight:800;margin-bottom:4px}
+.sub{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px}
+.hero-ico{width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#1a1304;font:800 12px 'JetBrains Mono';margin-bottom:16px;box-shadow:0 10px 24px rgba(249,115,22,.35)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:620px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(10px)}
+.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.big{font:800 20px 'JetBrains Mono',monospace;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+.track{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+.track div{height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .2s}
+.btn{font:700 13px Inter,sans-serif;color:#1a1304;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;background:linear-gradient(var(--a),var(--b));transition:filter .1s,transform .08s}
+.btn:active{transform:scale(.97);filter:brightness(.95)}
+.btn.s{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.drop{display:block;margin-top:16px;border:2px dashed var(--line);border-radius:18px;padding:40px 18px;text-align:center;cursor:pointer;background:rgba(0,0,0,.08)}
+.drop:hover,.drop.over{border-color:var(--a);background:rgba(249,115,22,.1)}
+.drop.off{opacity:.4;cursor:not-allowed}
+.ico2{width:58px;height:58px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;font:800 11px 'JetBrains Mono';color:#1a1304;background:linear-gradient(135deg,var(--a),var(--b))}
+.prog{display:none;margin-top:16px}
+.prog .t{height:11px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog .t div{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .12s}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.res{margin-top:12px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.1)}
+.chip{display:inline-block;font-size:11px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);margin:6px 6px 0 0}
+.chip.ok{color:var(--ok);border-color:rgba(34,197,94,.35)}
+.chip.no{color:var(--r);border-color:rgba(244,63,94,.35)}
+.icon-preview{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.08)}
+.icon-preview img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:rgba(255,255,255,.08)}
+input[type=text],input[type=url],input[type=password]{width:100%;background:rgba(0,0,0,.18);border:1px solid var(--line);color:var(--text);padding:11px 13px;border-radius:11px;font:500 13px 'JetBrains Mono',monospace;outline:0}
+input:focus{border-color:var(--a)}
+label.f{display:block;margin-top:12px;margin-bottom:5px;font-size:12px;color:var(--muted)}
+pre{background:rgba(0,0,0,.25);color:#ffe3b0;border:1px solid var(--line);border-radius:14px;padding:14px;font:12px/1.55 'JetBrains Mono',monospace;overflow-x:auto;max-height:380px;margin-top:10px}
+.hide{display:none!important}
+#toasts{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:9;max-width:320px}
+.toast{padding:12px 14px;border-radius:13px;background:var(--bg2);border:1px solid var(--line);font-size:13px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.lock{display:none;margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.15);text-align:center}
+.lock.on{display:block}
+.auth{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(10,7,1,.85);backdrop-filter:blur(8px)}
+.auth .card{width:100%;max-width:400px}
+.auth.hide{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>APK2ZIP</div>
+    <div class="who"><span class="badge user hide" id="who-badge"></span><span class="mono" id="who-mail" style="color:var(--muted)"></span><button class="btn s sm hide" id="logout">Keluar</button></div>
+  </div>
+  <nav class="sub wrap" style="padding-bottom:10px">
+    <a href="#convert">Konverter</a><a href="#quota">Jatah Harian</a><a href="#server">Server</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <section id="hero" style="padding-top:28px">
+    <div class="hero-ico">APK→ZIP</div>
+    <h1>Ubah paket aplikasi jadi <span>ZIP</span>.</h1>
+    <p class="sub">Mendukung .apk, .jar, .xapk dan .ipa (semuanya berbasis format ZIP). Diproses langsung di perangkat Anda dengan JSZip. Jatah 20 kali unggah per hari untuk setiap akun, reset otomatis setiap hari.</p>
+  </section>
+
+  <section id="convert">
+    <h2>Konverter</h2>
+    <p class="sub">Isi AndroidManifest, daftar pustaka native, dan ikon aplikasi diekstrak langsung dari berkas Anda.</p>
+    <div class="grid3">
+      <div class="card"><div class="lbl">Kode akses</div><div class="big" id="c-code">-</div><div class="note">Dipakai untuk mode server (opsional).</div></div>
+      <div class="card"><div class="row"><div class="lbl">Jatah hari ini</div><b class="mono" id="c-ratio">0 / 20</b></div><div class="track"><div id="c-track"></div></div><div class="note" id="c-help"></div></div>
+      <div class="card"><div class="lbl">Reset berikutnya</div><div class="big" id="c-reset" style="font-size:15px">00:00</div><div class="note">Jatah kembali penuh otomatis setiap pergantian hari.</div></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="lock" id="lock"><b>Jatah hari ini habis.</b><p class="note" style="margin:6px 0 0">Coba lagi setelah tengah malam, jatah otomatis kembali jadi 20.</p></div>
+      <h2 style="margin-top:4px">Unggah berkas paket aplikasi</h2>
+      <p class="note">Format yang didukung: .apk .jar .xapk .ipa (format .rar tidak didukung karena bukan arsip ZIP).</p>
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept=".apk,.jar,.xapk,.ipa,application/vnd.android.package-archive" class="hide">
+        <div class="ico2">APK→ZIP</div>
+        <b>Ketuk untuk pilih berkas</b>
+        <p class="note">di komputer juga bisa diseret ke sini • biaya 1x jatah harian</p>
+      </label>
+      <div class="prog" id="prog"><div class="row note"><span id="p-l">Membaca...</span><b class="mono" id="p-p">0%</b></div><div class="t"><div id="p-b"></div></div></div>
+      <div class="row" style="margin-top:20px"><b class="lbl">Hasil konversi</b><span class="note" id="h-count">0 berkas</span></div>
+      <div id="list"><p class="note" style="margin-top:10px">Belum ada berkas diproses.</p></div>
+    </div>
+  </section>
+
+  <section id="quota">
+    <h2>Jatah Harian</h2>
+    <p class="sub">Setiap akun mendapat 20 kali konversi per hari, berlaku sama untuk semua pengguna. Jatah dihitung per akun (bukan per perangkat) dan tersimpan di browser ini.</p>
+    <div class="card" style="margin-top:12px">
+      <div class="row"><b class="lbl">Riwayat pemakaian hari ini</b><span class="note" id="q-used">0/20 dipakai</span></div>
+      <div class="track" style="margin-top:10px"><div id="q-track"></div></div>
+      <p class="note" style="margin-top:10px">Jam reset mengikuti pergantian tanggal di perangkat Anda (00:00 waktu lokal).</p>
+    </div>
+  </section>
+
+  <section id="server">
+    <h2>Mode server (opsional)</h2>
+    <p class="sub">Tanpa server, jatah harian hanya tersimpan di browser ini. Untuk lintas perangkat, jalankan server Node.js di bawah dan hubungkan alamatnya; server yang akan menghitung jatah 20x/hari dan memotongnya saat konversi.</p>
+    <div class="card" style="margin-top:12px">
+      <div class="row" style="flex-wrap:nowrap"><input type="url" id="srvurl" placeholder="https://server-anda.com"><button class="btn sm" id="srvsave">Simpan</button></div>
+      <p class="note" id="srvstate"></p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row"><b class="lbl">Kode server Node.js</b><button class="btn s sm" id="cpsrv">Salin</button></div>
+      <pre id="srvcode"></pre>
+    </div>
+  </section>
+
+  <footer>APK2ZIP — konversi berjalan di perangkat Anda.</footer>
+</div>
+
+<div class="auth hide" id="authbox"><div class="card"><h2>Masuk ke APK2ZIP</h2><p class="note">Akun tersimpan di perangkat ini. Kata sandi di-hash dengan PBKDF2. Akun pertama yang mendaftar otomatis menjadi Owner.</p><label class="f">Email</label><input type="text" id="a-mail" autocomplete="email" placeholder="nama@email.com"><label class="f">Kata sandi</label><input type="password" id="a-pw" autocomplete="current-password" placeholder="Minimal 8 karakter"><p class="note" id="a-state" style="min-height:18px"></p><div class="row" style="margin-top:10px"><button class="btn" id="a-login">Masuk</button><button class="btn s" id="a-reg">Daftar</button></div></div></div>
+<div id="toasts"></div>
+
+<script type="text/plain" id="srvsrc">const express=require('express'),multer=require('multer'),AdmZip=require('adm-zip'),crypto=require('crypto'),fs=require('fs'),path=require('path'),cors=require('cors');
+const app=express(),OUT=path.join(__dirname,'converted'),DB=path.join(__dirname,'tokens.json'),DAILY_MAX=20;
+fs.mkdirSync(OUT,{recursive:true});
+const today=()=>new Date().toISOString().slice(0,10);
+const load=()=>fs.existsSync(DB)?JSON.parse(fs.readFileSync(DB,'utf8')):{};
+const save=d=>fs.writeFileSync(DB,JSON.stringify(d,null,2));
+const upload=multer({dest:path.join(__dirname,'uploads'),limits:{fileSize:500*1024*1024}});
+const bearer=r=>(r.headers.authorization||'').replace(/^Bearer\s+/i,'').trim();
+function ensure(d,t){if(!d[t])d[t]={token:t,date:today(),used:0};if(d[t].date!==today()){d[t].date=today();d[t].used=0}return d[t]}
+app.use(cors());
+app.post('/api/v1/token/generate',(q,s)=>{const d=load(),t='tk_live_'+crypto.randomBytes(12).toString('hex');
+ d[t]={token:t,date:today(),used:0};save(d);s.status(201).json({success:true,token:t,max_per_day:DAILY_MAX,remaining_today:DAILY_MAX})});
+app.get('/api/v1/token/status',(q,s)=>{const d=load(),t=bearer(q);
+ if(!d[t])return s.status(401).json({success:false,error:'Token tidak valid'});
+ const r=ensure(d,t);save(d);s.json({success:true,token:t,max_per_day:DAILY_MAX,remaining_today:DAILY_MAX-r.used})});
+app.post('/api/v1/convert/apk-to-zip',upload.single('file'),(q,s)=>{
+ const d=load(),t=bearer(q),rm=()=>q.file&&fs.existsSync(q.file.path)&&fs.unlinkSync(q.file.path);
+ if(!d[t]){rm();return s.status(401).json({success:false,error:'Token tidak valid'})}
+ const r=ensure(d,t);
+ if(r.used>=DAILY_MAX){rm();return s.status(429).json({success:false,error:'Jatah 20x hari ini sudah habis'})}
+ if(!q.file||!/\.(apk|jar|xapk|ipa)$/i.test(q.file.originalname)){rm();return s.status(400).json({success:false,error:'Format tidak didukung'})}
+ try{const name=Date.now()+'_'+q.file.originalname.replace(/\.(apk|jar|xapk|ipa)$/i,'.zip').replace(/[^\w.\-]/g,'_');
+  new AdmZip(q.file.path).writeZip(path.join(OUT,name));rm();
+  r.used++;save(d);
+  s.json({success:true,zip_file:name,download_endpoint:'/api/v1/downloads/'+name,remaining_today:DAILY_MAX-r.used})
+ }catch(e){rm();s.status(500).json({success:false,error:e.message})}});
+app.use('/api/v1/downloads',express.static(OUT));
+app.listen(process.env.PORT||3000,()=>console.log('APK2ZIP server aktif'));</script>
+
+<script>
+const SKEY='apk2zip_server',AKEY='apk2zip_accounts',SESS='apk2zip_session';
+const DAILY_MAX=20;
+const ROLE_LABEL={user:'Biasa',owner:'Owner'};
+const IMG_RE=/\.(png|jpg|jpeg|webp)$/i;
+const ICON_HINT=/(mipmap|drawable|icon|appicon|iconset).*\.(png|jpg|jpeg|webp)$/i;
+
+let me=null,server='',busy=false,results=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;$('toasts').appendChild(e);setTimeout(()=>e.remove(),3600)}
+function fmt(b){if(!b)return'0 B';const u=['B','KB','MB','GB'],i=Math.min(3,Math.floor(Math.log(b)/Math.log(1024)));return (b/Math.pow(1024,i)).toFixed(2)+' '+u[i]}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function msToMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n}
+
+/* ---------- accounts / auth ---------- */
+const hx=a=>Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');
+const unhx=s=>new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)));
+async function hashPw(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return hx(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:150000},k,256)))}
+function accts(){try{return JSON.parse(localStorage.getItem(AKEY)||'{}')}catch(e){return{}}}
+function saveAccts(d){try{localStorage.setItem(AKEY,JSON.stringify(d))}catch(e){}}
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function validEmail(v){return EMAIL_RE.test(v.trim().toLowerCase())}
+
+function ensureQuota(acc){
+ if(!acc.code){const a=new Uint8Array(12);crypto.getRandomValues(a);acc.code='tk_live_'+hx(a)}
+ if(!acc.quota||acc.quota.date!==todayStr())acc.quota={date:todayStr(),used:0};
+ return acc}
+function getAcc(email){const db=accts();const acc=ensureQuota(db[email]);saveAccts(db);return acc}
+function spendQuota(email){const db=accts();const acc=ensureQuota(db[email]);acc.quota.used=Math.min(DAILY_MAX,acc.quota.used+1);saveAccts(db);return acc.quota}
+
+function enter(email){try{sessionStorage.setItem(SESS,email)}catch(e){}
+ const acc=getAcc(email);me={email,role:acc.role||'user'};
+ $('authbox').classList.add('hide');$('who-mail').textContent=email;$('who-badge').textContent=ROLE_LABEL[me.role]||'Biasa';
+ $('who-badge').className='badge '+me.role;$('who-badge').classList.remove('hide');$('logout').classList.remove('hide');
+ render();list()}
+function auth(){let s='';try{s=sessionStorage.getItem(SESS)||''}catch(e){}
+ if(s&&accts()[s])enter(s);else $('authbox').classList.remove('hide')}
+async function doAuth(reg){const email=$('a-mail').value.trim().toLowerCase(),pw=$('a-pw').value,st=$('a-state');
+ if(!validEmail(email)){st.textContent='Format email belum valid.';return}
+ if(pw.length<8){st.textContent='Kata sandi minimal 8 karakter.';return}
+ const db=accts();
+ if(reg){if(db[email]){st.textContent='Email sudah terdaftar di perangkat ini.';return}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),firstEver=Object.keys(db).length===0;
+  db[email]={salt:hx(salt),h:await hashPw(pw,salt),role:firstEver?'owner':'user'};
+  saveAccts(db);if(firstEver)toast('Akun pertama otomatis menjadi Owner.')
+ }else{const u=db[email];if(!u||await hashPw(pw,unhx(u.salt))!==u.h){st.textContent='Email atau kata sandi salah.';return}}
+ $('a-pw').value='';st.textContent='';enter(email)}
+
+/* ---------- quota UI ---------- */
+function render(){
+ if(!me)return;
+ const acc=getAcc(me.email),left=DAILY_MAX-acc.quota.used,pct=Math.round(acc.quota.used/DAILY_MAX*100);
+ $('c-code').textContent=acc.code;$('c-ratio').textContent=left+' / '+DAILY_MAX;
+ $('c-track').style.width=(100-pct)+'%';$('q-track').style.width=pct+'%';
+ $('q-used').textContent=acc.quota.used+'/'+DAILY_MAX+' dipakai';
+ $('c-help').textContent=left<=0?'Jatah hari ini habis.':'Tersedia '+left+' kali konversi hari ini.';
+ $('lock').classList.toggle('on',left<=0);$('drop').classList.toggle('off',left<=0||busy);
+ const ms=msToMidnight(),h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000);
+ $('c-reset').textContent=h+'j '+m+'m lagi';
+ $('srvstate').textContent=server?'Aktif: '+server:'Mode browser: tidak ada server.';$('srvurl').value=server}
+setInterval(()=>{if(me)render()},60000);
+
+/* ---------- conversion ---------- */
+function prog(p,l){$('p-b').style.width=p+'%';$('p-p').textContent=p+'%';if(l)$('p-l').textContent=l}
+function extOf(name){const m=name.toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:''}
+async function convert(file){
+ if(busy)return toast('Proses sebelumnya masih berjalan.');
+ const ext=extOf(file.name);
+ if(ext==='rar')return toast('Format .rar tidak didukung karena bukan arsip ZIP. Pakai .apk, .jar, .xapk atau .ipa.');
+ if(!['apk','jar','xapk','ipa'].includes(ext))return toast('Format tidak dikenali. Gunakan .apk, .jar, .xapk atau .ipa.');
+ const acc=getAcc(me.email);
+ if(DAILY_MAX-acc.quota.used<=0)return toast('Jatah hari ini sudah habis.');
+ busy=true;render();$('prog').style.display='block';prog(8,'Membaca '+file.name+' ('+fmt(file.size)+')...');
+ try{
+  let item;const zipName=file.name.replace(/\.[a-z0-9]+$/i,'.zip');
+  if(server){
+   prog(30,'Mengunggah ke server...');
+   const fd=new FormData();fd.append('file',file);
+   const r=await fetch(server+'/api/v1/convert/apk-to-zip',{method:'POST',headers:{Authorization:'Bearer '+acc.code},body:fd});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||!j.success)throw new Error(j.error||('HTTP '+r.status));
+   prog(100,'Selesai');
+   item={zipName,from:file.name,fs:fmt(file.size),zs:'di server',url:server+j.download_endpoint,remote:true}
+  }else{
+   const buf=await file.arrayBuffer();prog(25,'Memvalidasi struktur arsip...');
+   let src;try{src=await JSZip.loadAsync(buf)}catch(e){throw new Error('Berkas rusak atau bukan arsip ZIP yang valid.')}
+   const names=Object.keys(src.files).filter(n=>!src.files[n].dir);
+   if(!names.length)throw new Error('Arsip kosong.');
+   const out=new JSZip();let i=0;
+   for(const n of names){out.file(n,await src.files[n].async('uint8array'));i++;if(i%25===0)prog(25+Math.round(i/names.length*25),'Mengemas '+i+'/'+names.length+' entri...')}
+   const blob=await out.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>prog(55+Math.round(m.percent*.3),'Mengompresi ZIP...'));
+   prog(90,'Mengekstrak aset (ikon, pustaka, manifest)...');
+   const imgEntries=names.filter(n=>IMG_RE.test(n));
+   const soEntries=names.filter(n=>/\.so$/i.test(n));
+   const hasAssetsDir=names.some(n=>n.startsWith('assets/'));
+   const hasCert=names.some(n=>n.startsWith('META-INF/')&&/\.(RSA|DSA|EC|SF)$/i.test(n));
+   let iconUrl=null,iconName=null;
+   const iconCand=imgEntries.find(n=>ICON_HINT.test(n))||imgEntries[0];
+   if(iconCand){try{const data=await src.files[iconCand].async('blob');iconUrl=URL.createObjectURL(data);iconName=iconCand}catch(e){}}
+   prog(100,'Selesai');
+   item={zipName,from:file.name,fs:fmt(file.size),zs:fmt(blob.size),blob,url:'',n:names.length,
+    man:names.includes('AndroidManifest.xml'),dex:names.filter(x=>/\.dex$/i.test(x)).length,
+    arsc:names.includes('resources.arsc'),images:imgEntries.length,natives:soEntries.length,
+    assetsDir:hasAssetsDir,cert:hasCert,iconUrl,iconName,sample:names.slice(0,6)}
+  }
+  item.tok=acc.code;results.unshift(item);
+  spendQuota(me.email);render();list();toast('Berhasil: '+zipName)
+ }catch(e){toast(e.message||'Gagal memproses.')}
+ finally{setTimeout(()=>{$('prog').style.display='none';prog(0,'');busy=false;render()},500)}}
+function list(){
+ $('h-count').textContent=results.length+' berkas';
+ $('list').innerHTML=results.map((r,i)=>'<div class="res"><div class="row"><div><b>'+esc(r.zipName)+'</b><div class="note">'+esc(r.from)+' ('+r.fs+') → '+esc(r.zs)+'</div></div>'+
+ (r.remote?'<a class="btn sm" style="text-decoration:none" href="'+esc(r.url)+'" target="_blank" rel="noopener">Unduh .ZIP</a>':'<button class="btn sm" data-dl="'+i+'">Unduh .ZIP</button>')+'</div>'+
+ (r.remote?'':'<span class="chip">'+r.n+' entri</span><span class="chip '+(r.man?'ok':'no')+'">AndroidManifest '+(r.man?'ada':'tidak ada')+'</span><span class="chip">DEX: '+r.dex+'</span><span class="chip '+(r.arsc?'ok':'no')+'">resources.arsc '+(r.arsc?'ada':'tidak ada')+'</span><span class="chip">Gambar: '+r.images+'</span><span class="chip">Pustaka .so: '+r.natives+'</span><span class="chip '+(r.assetsDir?'ok':'no')+'">assets/ '+(r.assetsDir?'ada':'tidak ada')+'</span><span class="chip '+(r.cert?'ok':'no')+'">sertifikat '+(r.cert?'ada':'tidak ada')+'</span>'+
+ (r.iconUrl?'<div class="icon-preview"><img src="'+esc(r.iconUrl)+'" alt="ikon"><div><div class="note" style="margin-top:0">Ikon terdeteksi</div><div class="note mono">'+esc(r.iconName)+'</div></div><a class="btn s sm" style="margin-left:auto;text-decoration:none" href="'+esc(r.iconUrl)+'" download="'+esc((r.zipName||'icon').replace(/\.zip$/i,''))+'_icon'+esc((r.iconName.match(/\.[a-z0-9]+$/i)||['.png'])[0])+'">Unduh ikon</a></div>':'')+
+ '<div class="note mono" style="margin-top:8px">'+r.sample.map(esc).join(' • ')+(r.n>6?' • +'+(r.n-6):'')+'</div>')+
+ '<div class="note mono">Kode: '+esc(r.tok.slice(0,14))+'…</div></div>').join('')||'<p class="note" style="margin-top:10px">Belum ada berkas diproses.</p>'}
+function copy(t,m){navigator.clipboard.writeText(t).then(()=>toast(m),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(m)}catch(e){toast('Gagal menyalin.')}a.remove()})}
+
+document.addEventListener('DOMContentLoaded',()=>{
+ try{server=localStorage.getItem(SKEY)||''}catch(e){}
+ $('srvcode').textContent=$('srvsrc').textContent;
+ $('a-login').onclick=()=>doAuth(false);$('a-reg').onclick=()=>doAuth(true);
+ $('a-pw').onkeydown=e=>{if(e.key==='Enter')doAuth(false)};
+ $('logout').onclick=()=>{try{sessionStorage.removeItem(SESS)}catch(e){}me=null;results=[];list();
+  $('who-mail').textContent='';$('who-badge').classList.add('hide');$('logout').classList.add('hide');
+  $('authbox').classList.remove('hide')};
+ $('cpsrv').onclick=()=>copy($('srvsrc').textContent,'Kode server disalin.');
+ $('srvsave').onclick=()=>{let u=$('srvurl').value.trim().replace(/\/+$/,'');if(u&&!/^https?:\/\//i.test(u))return toast('Alamat harus diawali http:// atau https://');server=u;try{localStorage.setItem(SKEY,u)}catch(e){}render();toast(u?'Mode server aktif.':'Kembali ke mode browser.')};
+ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(b.dataset.cp,'Disalin.')});
+ $('list').addEventListener('click',async e=>{const b=e.target.closest('[data-dl]');if(!b)return;const r=results[+b.dataset.dl];if(!r)return;
+  let d=null;try{d=window.claude&&await claude.use('downloads')}catch(x){}
+  if(!d){const u=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=u;a.download=r.zipName;document.body.appendChild(a);a.click();a.remove();toast('Jika tidak terunduh, buka halaman ini di browser.');return}
+  try{await d.save({filename:r.zipName,data:r.blob});toast('ZIP disimpan.')}catch(x){if(!x||x.code!=='declined')toast('Gagal menyimpan: '+((x&&(x.message||x.code))||'error'))}});
+ const dz=$('drop'),fi=$('file');
+ dz.addEventListener('click',e=>{if(!me){e.preventDefault();return toast('Masuk dulu untuk mengunggah.')}
+  const acc=getAcc(me.email);if(busy||DAILY_MAX-acc.quota.used<=0){e.preventDefault();if(!busy)toast('Jatah hari ini habis.')}});
+ fi.onchange=()=>{if(fi.files[0])convert(fi.files[0]);fi.value=''};
+ ['dragenter','dragover'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.add('over')}));
+ ['dragleave','drop'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.remove('over')}));
+ dz.addEventListener('drop',e=>{if(!me)return toast('Masuk dulu untuk mengunggah.');if(e.dataTransfer.files[0])convert(e.dataTransfer.files[0])});
+ auth();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+---Detected Device Info---
+
+isAB=false
+isSAR=false
+ramdisk=true
+kernel=Linux x86_64 4.19.195 #1 SMP PREEMPT Thu Jun 11 13:15:59 IST 2026
+
+
+---System Properties---
+
+[dalvik.vm.appimageformat]: [lz4]
+[dalvik.vm.dex2oat-Xms]: [64m]
+[dalvik.vm.dex2oat-Xmx]: [512m]
+[dalvik.vm.dex2oat-minidebuginfo]: [true]
+[dalvik.vm.dexopt.secondary]: [true]
+[dalvik.vm.heapgrowthlimit]: [256m]
+[dalvik.vm.heapmaxfree]: [8m]
+[dalvik.vm.heapminfree]: [512k]
+[dalvik.vm.heapsize]: [384m]
+[dalvik.vm.heapstartsize]: [16m]
+[dalvik.vm.heaptargetutilization]: [0.75]
+[dalvik.vm.image-dex2oat-Xms]: [64m]
+[dalvik.vm.image-dex2oat-Xmx]: [64m]
+[dalvik.vm.isa.arm.features]: [default]
+[dalvik.vm.isa.arm.variant]: [generic]
+[dalvik.vm.isa.arm64.features]: [default]
+[dalvik.vm.isa.arm64.variant]: [generic]
+[dalvik.vm.isa.x86.features]: [default]
+[dalvik.vm.isa.x86.variant]: [x86_64]
+[dalvik.vm.isa.x86_64.features]: [default]
+[dalvik.vm.isa.x86_64.variant]: [x86_64]
+[dalvik.vm.lockprof.threshold]: [500]
+[dalvik.vm.stack-trace-dir]: [/data/anr]
+[dalvik.vm.usejit]: [true]
+[dalvik.vm.usejitprofiles]: [true]
+[debug.atrace.tags.enableflags]: [0]
+[debug.force_rtl]: [0]
+[dev.bootcomplete]: [1]
+[gsm.current.phone-type]: [1]
+[gsm.network.type]: [LTE]
+[gsm.operator.alpha]: [Telkomsel]
+[gsm.operator.iso-country]: [us]
+[gsm.operator.isroaming]: [false]
+[gsm.operator.numeric]: [51010]
+[gsm.sim.operator.alpha]: [Telkomsel]
+[gsm.sim.operator.iso-country]: [us]
+[gsm.sim.operator.numeric]: [51010]
+[gsm.sim.state]: [READY]
+[gsm.version.baseband]: [1.0.0.0]
+[gsm.version.ril-impl]: [Samsung RIL v5.0]
+[hwservicemanager.ready]: [true]
+[init.svc.adbd]: [stopped]
+[init.svc.airplane_mode]: [stopped]
+[init.svc.audioserver]: [running]
+[init.svc.bindmount]: []
+[init.svc.bstsvcmgrtest]: []
+[init.svc.cameraserver]: [running]
+[init.svc.drm]: [running]
+[init.svc.gatekeeperd]: [running]
+[init.svc.healthd]: [running]
+[init.svc.hidl_memory]: [running]
+[init.svc.hwservicemanager]: [running]
+[init.svc.incidentd]: [running]
+[init.svc.installd]: [running]
+[init.svc.keystore]: [running]
+[init.svc.lmkd]: [running]
+[init.svc.logd]: [running]
+[init.svc.logd-reinit]: [stopped]
+[init.svc.mdnsd]: [stopped]
+[init.svc.media]: [running]
+[init.svc.mediadrm]: [running]
+[init.svc.mediaextractor]: [running]
+[init.svc.mediametrics]: [running]
+[init.svc.mountsf]: []
+[init.svc.netd]: [running]
+[init.svc.pagefusion]: [running]
+[init.svc.report_daemon]: [running]
+[init.svc.ril-daemon]: [running]
+[init.svc.servicemanager]: [running]
+[init.svc.storaged]: [running]
+[init.svc.surfaceflinger]: [running]
+[init.svc.thermalservice]: [running]
+[init.svc.tombstoned]: [running]
+[init.svc.ueventd]: [running]
+[init.svc.usbd]: [stopped]
+[init.svc.vendor.RTVboxGuestService]: [running]
+[init.svc.vendor.audio-hal-2-0]: [running]
+[init.svc.vendor.camera-provider-2-4]: [running]
+[init.svc.vendor.cas-hal-1-0]: [running]
+[init.svc.vendor.configstore-hal]: [running]
+[init.svc.vendor.drm-clearkey-hal-1-1]: [running]
+[init.svc.vendor.drm-hal-1-0]: [running]
+[init.svc.vendor.drm-widevine-hal-1-1]: [running]
+[init.svc.vendor.dumpstate-1-0]: [running]
+[init.svc.vendor.gnss_service]: [running]
+[init.svc.vendor.light-hal-2-0]: [running]
+[init.svc.vendor.media.omx]: [running]
+[init.svc.vendor.memtrack-hal-1-0]: [running]
+[init.svc.vendor.power-hal-1-0]: [running]
+[init.svc.vndservicemanager]: [running]
+[init.svc.vold]: [running]
+[init.svc.wificond]: [running]
+[init.svc.zygote]: [running]
+[init.svc.zygote_secondary]: [running]
+[keyguard.no_require_sim]: [true]
+[log.tag.stats_log]: [I]
+[logd.logpersistd.enable]: [true]
+[media.sf.extractor-plugin]: [libffmpeg_extractor.so]
+[media.sf.hwaccel]: [1]
+[media.sf.omx-plugin]: [libffmpeg_omx.so]
+[net.bt.name]: [Android]
+[net.dns1]: [8.8.8.8]
+[net.dns2]: [10.0.2.3]
+[net.qtaguid_enabled]: [0]
+[net.tcp.default_init_rwnd]: [60]
+[persist.netd.stable_secret]: []
+[persist.rtc_local_time]: [1]
+[persist.sys.boot.reason]: [shutdown,userrequested]
+[persist.sys.cleardata]: [false]
+[persist.sys.dalvik.vm.lib.2]: [libart.so]
+[persist.sys.gps.lpp]: [0]
+[persist.sys.locale]: [en-US]
+[persist.sys.strictmode.disable]: [1]
+[persist.sys.strictmode.visual]: [0]
+[persist.sys.timezone]: [Asia/Jakarta]
+[persist.sys.usb.config]: [none]
+[persist.sys.webview.vmsize]: [332328448]
+[persist.tognw.rm_playerprefs_xml]: [true]
+[pm.dexopt.ab-ota]: [speed-profile]
+[pm.dexopt.bg-dexopt]: [speed-profile]
+[pm.dexopt.boot]: [extract]
+[pm.dexopt.first-boot]: [extract]
+[pm.dexopt.inactive]: [verify]
+[pm.dexopt.install]: [speed-profile]
+[pm.dexopt.priv-apps-oob]: [false]
+[pm.dexopt.priv-apps-oob-list]: [ALL]
+[pm.dexopt.shared]: [speed]
+[ro.actionable_compatible_property.enabled]: [true]
+[ro.alarm.volume.adjustable]: [true]
+[ro.allow.mock.location]: [0]
+[ro.arch]: [x86]
+[ro.art.hiddenapi.warning]: [1]
+[ro.baseband]: [unknown]
+[ro.bionic.ld.warning]: [1]
+[ro.board.platform]: [taro]
+[ro.boot.hardware]: [qcom]
+[ro.boot.serialno]: [eff311bage8a]
+[ro.boot.verifiedbootstate]: [green]
+[ro.bootimage.build.date]: [Thu Jun 11 13:13:12 IST 2026]
+[ro.bootimage.build.date.utc]: [1781163792]
+[ro.bootimage.build.fingerprint]: [samsung/b0qxxx/b0q:9/TP1A.220624.014/S908EXXS2BWA2:user/release-keys]
+[ro.bootloader]: [unknown]
+[ro.bootmode]: [unknown]
+[ro.boottime.init]: [1430]
+[ro.boottime.init.cold_boot_wait]: [41]
+[ro.boottime.init.mount_all.default]: [0]
+[ro.boottime.init.selinux]: [70]
+[ro.build.characteristics]: [nosdcard]
+[ro.build.date]: [Wed Mar 25 12:51:59 CST 2020]
+[ro.build.date.utc]: [1585111919]
+[ro.build.description]: [b0qxxx-user 9 TP1A.220624.014 S908EXXS2BWA2 release-keys]
+[ro.build.display.id]: [TP1A.220624.014.S908EXXS2BWA2]
+[ro.build.fingerprint]: [samsung/b0qxxx/b0q:9/TP1A.220624.014/S908EXXS2BWA2:user/release-keys]
+[ro.build.flavor]: [b0qxxx-user]
+[ro.build.host]: [Build2]
+[ro.build.id]: [TP1A.220624.014]
+[ro.build.product]: [qssi]
+[ro.build.tags]: [release-keys]
+[ro.build.type]: [user]
+[ro.build.user]: [build]
+[ro.build.version.all_codenames]: [REL]
+[ro.build.version.base_os]: []
+[ro.build.version.codename]: [REL]
+[ro.build.version.incremental]: [S908EXXS2BWA2]
+[ro.build.version.min_supported_target_sdk]: [17]
+[ro.build.version.preview_sdk]: [0]
+[ro.build.version.release]: [9]
+[ro.build.version.sdk]: [28]
+[ro.build.version.security_patch]: [2019-08-05]
+[ro.carrier]: [unknown]
+[ro.com.android.dataroaming]: [true]
+[ro.com.google.acsa]: [true]
+[ro.com.google.locationfeatures]: [1]
+[ro.config.alarm_alert]: [Alarm_Classic.ogg]
+[ro.config.notification_sound]: [OnTheHunt.ogg]
+[ro.crypto.state]: [encrypted]
+[ro.dalvik.vm.isa.arm]: [x86]
+[ro.dalvik.vm.isa.arm64]: [x86_64]
+[ro.dalvik.vm.native.bridge]: []
+[ro.debuggable]: [0]
+[ro.device_owner]: [false]
+[ro.hardware]: [qcom]
+[ro.logd.size.stats]: [64K]
+[ro.opengles.version]: [196608]
+[ro.persistent_properties.ready]: [true]
+[ro.product.board]: [taro]
+[ro.product.brand]: [samsung]
+[ro.product.cpu.abi]: [x86_64]
+[ro.product.cpu.abilist]: [x86_64,x86,arm64-v8a,armeabi-v7a,armeabi]
+[ro.product.cpu.abilist32]: [x86,armeabi-v7a,armeabi]
+[ro.product.cpu.abilist64]: [x86_64,arm64-v8a]
+[ro.product.device]: [b0q]
+[ro.product.locale]: [en-US]
+[ro.product.manufacturer]: [samsung]
+[ro.product.model]: [SM-S908E]
+[ro.product.name]: [b0qxxx]
+[ro.product.vendor.brand]: [samsung]
+[ro.product.vendor.device]: [b0q]
+[ro.product.vendor.manufacturer]: [samsung]
+[ro.product.vendor.model]: [SM-S908E]
+[ro.product.vendor.name]: [b0qxxx]
+[ro.property_service.version]: [2]
+[ro.revision]: [0]
+[ro.ril.gprsclass]: [10]
+[ro.ril.hsxpa]: [1]
+[ro.runtime.firstboot]: [1798063699099]
+[ro.secure]: [1]
+[ro.serialno]: [eff311bage8a]
+[ro.sf.lcd_density]: [240]
+[ro.treble.enabled]: [true]
+[ro.vendor.build.date]: [Thu Jun 11 13:13:12 IST 2026]
+[ro.vendor.build.date.utc]: [1781163792]
+[ro.vendor.build.fingerprint]: [samsung/b0qxxx/b0q:9/TP1A.220624.014/S908EXXS2BWA2:user/release-keys]
+[ro.vendor.build.security_patch]: [2019-08-05]
+[ro.vendor.product.cpu.abilist]: [x86_64,x86,armeabi-v7a,armeabi]
+[ro.vendor.product.cpu.abilist32]: [x86,armeabi-v7a,armeabi]
+[ro.vendor.product.cpu.abilist64]: [x86_64]
+[ro.vndk.version]: [28]
+[ro.wifi.channels]: []
+[ro.zygote]: [zygote64_32]
+[security.perf_harden]: [1]
+[selinux.restorecon_recursive]: [/data/misc_ce/0]
+[service.bootanim.exit]: [1]
+[service.sf.present_timestamp]: [1]
+[sys.boot_completed]: [1]
+[sys.drm.widevine_enabled]: [1]
+[sys.rescue_boot_count]: [1]
+[sys.retaildemo.enabled]: [0]
+[sys.sysctl.extra_free_kbytes]: [7290]
+[sys.sysctl.tcp_def_init_rwnd]: [60]
+[sys.uidcpupower]: []
+[sys.usb.config]: [none]
+[sys.usb.configfs]: [0]
+[sys.user.0.ce_available]: [true]
+[tombstoned.max_tombstone_count]: [50]
+[vold.has_adoptable]: [1]
+[vold.has_quota]: [0]
+[vold.has_reserved]: [0]
+[vold.post_fs_data_done]: [1]
+
+
+---Environment Variables---
+
+SYSTEMSERVERCLASSPATH=/system/framework/services.jar:/system/framework/ethernet-service.jar:/system/framework/wifi-service.jar:/system/framework/com.android.location.provider.jar
+force_s3tc_enable=true
+PATH=/sbin:/system/sbin:/system/bin:/system/xbin:/odm/bin:/vendor/bin:/vendor/xbin
+ANDROID_SOCKET_zygote=10
+ANDROID_DATA=/data
+ASEC_MOUNTPOINT=/mnt/asec
+OPENSSL_armcap=0
+EXTERNAL_STORAGE=/sdcard
+ANDROID_BOOTLOGO=1
+ANDROID_ASSETS=/system/app
+ANDROID_STORAGE=/storage
+ANDROID_ROOT=/system
+DOWNLOAD_CACHE=/data/cache
+EGL_LOG_LEVEL=info
+BOOTCLASSPATH=/system/framework/core-oj.jar:/system/framework/core-libart.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/bouncycastle.jar:/system/framework/apache-xml.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/android.hidl.base-V1.0-java.jar:/system/framework/android.hidl.manager-V1.0-java.jar:/system/framework/framework-oahl-backward-compatibility.jar:/system/framework/android.test.base.jar
+
+
+---System MountInfo---
+
+517 517 0:2 / / ro master:1 - rootfs rootfs rw,seclabel,size=2014864k,nr_inodes=503716
+518 517 0:5 / /proc rw,relatime master:2 - proc proc rw,gid=3009,hidepid=2
+519 517 0:14 / /sys rw,relatime master:3 - sysfs sysfs rw,seclabel
+520 519 0:6 / /sys/kernel/debug rw,relatime master:4 - debugfs debugfs rw,seclabel,mode=755
+522 519 0:13 / /sys/fs/selinux rw,relatime master:6 - selinuxfs selinuxfs rw
+523 519 0:25 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime master:7 - bpf bpf rw
+524 519 0:26 / /sys/fs/pstore rw,nosuid,nodev,noexec,relatime master:8 - pstore pstore rw,seclabel
+526 517 8:1 /android/system /system ro,relatime master:10 - ext4 /dev/sda1 ro,seclabel
+527 517 0:15 / /cache rw,relatime master:11 - tmpfs tmpfs rw,seclabel
+528 527 0:27 / /cache rw,nosuid,nodev,noatime master:12 - tmpfs none rw,seclabel
+529 517 8:17 / /data rw,relatime master:13 - ext4 /dev/block/sdb1 rw,seclabel
+530 517 0:16 / /dev rw,nosuid,relatime master:14 - tmpfs tmpfs rw,seclabel,mode=755
+531 530 0:17 / /dev/pts rw,relatime master:15 - devpts devpts rw,seclabel,mode=600,ptmxmode=000
+532 530 0:20 / /dev/memcg rw,nosuid,nodev,noexec,relatime master:16 - cgroup none rw,memory
+533 530 0:22 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime master:17 - cgroup none rw,cpu
+534 530 0:23 / /dev/cpuset rw,nosuid,nodev,noexec,relatime master:18 - cgroup none rw,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent
+535 530 0:24 / /dev/cg2_bpf rw,nosuid,nodev,noexec,relatime master:19 - cgroup2 cg2_bpf rw
+536 517 0:18 / /mnt rw,nosuid,nodev,noexec,relatime master:20 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+541 536 0:32 / /mnt/runtime/default/emulated rw,nosuid,nodev,noexec,noatime master:27 - fuse /dev/fuse rw,user_id=1023,group_id=1023,default_permissions,allow_other
+542 536 0:33 / /mnt/runtime/read/emulated rw,nosuid,nodev,noexec,noatime master:28 - fuse /dev/fuse rw,user_id=1023,group_id=1023,default_permissions,allow_other
+543 536 0:34 / /mnt/runtime/write/emulated rw,nosuid,nodev,noexec,noatime master:29 - fuse /dev/fuse rw,user_id=1023,group_id=1023,default_permissions,allow_other
+544 517 0:19 / /acct rw,nosuid,nodev,noexec,relatime master:21 - cgroup none rw,cpuacct
+545 517 0:21 / /config rw,nosuid,nodev,noexec,relatime master:22 - configfs none rw
+546 517 0:18 /runtime/write /storage rw,nosuid,nodev,noexec,relatime master:20 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+547 546 0:34 / /storage/emulated rw,nosuid,nodev,noexec,noatime master:29 - fuse /dev/fuse rw,user_id=1023,group_id=1023,default_permissions,allow_other
+548 546 0:18 /user/0 /storage/self rw,nosuid,nodev,noexec,relatime master:20 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+
+---Magisk Logs---
+ (-1)
+
+
+---Manager Logs---
+26.4 (26400)
+
+--------- beginning of main
+12-24 05:18:52.977  8702  8702 W opjohnwu.magis: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 05:18:53.086  8702  8720 D ProfileInstaller: Skipping profile installation for com.topjohnwu.magisk
+12-24 05:18:53.095  8702  8702 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-24 05:18:53.104  8702  8702 I AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+12-24 05:18:53.139  8702  8702 D OpenGLRenderer: Skia GL Pipeline
+12-24 05:18:53.170  8702  8736 D HostConnection: createUnique: call
+12-24 05:18:53.170  8702  8736 I AGA     : hstInit: opened /dev/bstpgaipc: fd = 45
+12-24 05:18:53.170  8702  8736 I AGA     : Attempting to create new SOCKET connection pid = 8702, tid = 8736
+12-24 05:18:53.172  8702  8736 I AGA     : hstInitClientPgaIpc: Attempting to get GROUP2 cid
+12-24 05:18:53.173  8702  8736 I AGA     : hstInitClientPgaIpc: data mapped to 0x77fa1de15000 with size 4194304
+12-24 05:18:53.173  8702  8736 I AGA     : New SOCKET connection: com.topjohnwu.magisk (pid 8702, tid 8736)
+12-24 05:18:53.175  8702  8713 I opjohnwu.magis: Background concurrent copying GC freed 4669(819KB) AllocSpace objects, 5(148KB) LOS objects, 50% free, 1783KB/3MB, paused 7.184ms total 47.402ms
+12-24 05:18:53.176  8702  8736 D HostConnection: HostComposition ext ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_vulkan_batched_descriptor_set_update ANDROID_EMU_vulkan_enabled ANDROID_EMU_vulkan_initialized GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_EXT_copy_image GL_EXT_texture_buffer GL_OVR_multiview2 GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_OES_texture_stencil8 GL_EXT_texture_norm16 GL_OES_surfaceless_context GL_EXT_read_format_bgra GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_EXT_copy_image GL_EXT_texture_buffer GL_EXT_texture_buffer_half_float GL_OES_texture_storage_multisample_2d_array GL_OES_sample_variables GL_OES_shader_image_atomic GL_EXT_primitive_bounding_box GL_EXT_geometry_shader GL_EXT_geometry_point_size GL_EXT_tessellation_shader GL_EXT_tessellation_point_size GL_EXT_sha
+12-24 05:18:53.180  8702  8736 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasWideColorDisplay retrieved: 0
+12-24 05:18:53.182  8702  8736 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasHDRDisplay retrieved: 0
+12-24 05:18:53.182  8702  8736 I OpenGLRenderer: Initialized EGL, version 1.4
+12-24 05:18:53.182  8702  8736 D OpenGLRenderer: Swap behavior 1
+12-24 05:18:53.200  8702  8736 D EGL_emulation: eglCreateContext: 0x77fa37864200: maj 3 min 2 rcv 5
+12-24 05:18:53.207  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:18:53.207  8702  8736 I AGA     : The gl query need cache 0
+12-24 05:18:53.208  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0) (first time)
+12-24 05:18:53.210  8702  8736 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+12-24 05:18:53.210  8702  8736 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+12-24 05:18:53.210  8702  8736 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082e5
+12-24 05:18:53.210  8702  8736 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082e5
+12-24 05:18:53.216  8702  8736 D emuglGLESv2_enc: check TTCDisabled with pkg[com.topjohnwu.magisk] with res[1]
+12-24 05:18:53.235  8702  8736 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008c29
+12-24 05:18:53.235  8702  8736 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008c29
+12-24 05:18:53.236  8702  8736 D vndksupport: Loading /vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so from current namespace instead of sphal namespace.
+12-24 05:18:53.239  8702  8736 D vndksupport: Loading /vendor/lib64/hw/gralloc.default.so from current namespace instead of sphal namespace.
+12-24 05:18:53.274  8702  8736 D HostConnection: createUnique: call
+12-24 05:18:53.274  8702  8736 I AGA     : hstInit: opened /dev/bstpgaipc: fd = 53
+12-24 05:18:53.274  8702  8736 I AGA     : Attempting to create new SOCKET connection pid = 8702, tid = 8736
+12-24 05:18:53.276  8702  8736 I AGA     : hstInitClientPgaIpc: Attempting to get GROUP2 cid
+12-24 05:18:53.277  8702  8736 I AGA     : hstInitClientPgaIpc: data mapped to 0x77fa1d41f000 with size 4194304
+12-24 05:18:53.277  8702  8736 I AGA     : New SOCKET connection: com.topjohnwu.magisk (pid 8702, tid 8736)
+12-24 05:18:53.278  8702  8736 D HostConnection: HostComposition ext ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_vulkan_batched_descriptor_set_update ANDROID_EMU_vulkan_enabled ANDROID_EMU_vulkan_initialized GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_EXT_copy_image GL_EXT_texture_buffer GL_OVR_multiview2 GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_OES_texture_stencil8 GL_EXT_texture_norm16 GL_OES_surfaceless_context GL_EXT_read_format_bgra GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_EXT_copy_image GL_EXT_texture_buffer GL_EXT_texture_buffer_half_float GL_OES_texture_storage_multisample_2d_array GL_OES_sample_variables GL_OES_shader_image_atomic GL_EXT_primitive_bounding_box GL_EXT_geometry_shader GL_EXT_geometry_point_size GL_EXT_tessellation_shader GL_EXT_tessellation_point_size GL_EXT_sha
+12-24 05:18:53.281  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:18:53.281  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa411ff900, error=EGL_BAD_MATCH
+12-24 05:18:53.291  8702  8727 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 05:18:53.298  8702  8727 W opjohnwu.magis: Unknown chunk type '200'.
+12-24 05:18:53.299  8702  8727 I chatty  : uid=10060(com.topjohnwu.magisk) identical 8 lines
+12-24 05:18:53.300  8702  8727 W opjohnwu.magis: Unknown chunk type '200'.
+12-24 05:18:53.304  8702  8727 I opjohnwu.magis: The ClassLoaderContext is a special shared library.
+12-24 05:18:53.309  8702  8727 I opjohnwu.magis: The ClassLoaderContext is a special shared library.
+12-24 05:18:53.467  8702  8727 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 336 native methods...
+12-24 05:18:53.509  8702  8727 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: Failed to get service from broker. 
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at android.os.Parcel.createException(Parcel.java:1950)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at android.os.Parcel.readException(Parcel.java:1918)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at android.os.Parcel.readException(Parcel.java:1868)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at brsm.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):36)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at brqc.y(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):149)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at bqwb.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):41)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at android.os.Handler.handleCallback(Handler.java:873)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at dokm.lY(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at dokm.dispatchMessage(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at android.os.Looper.loop(Looper.java:193)
+12-24 05:18:53.519  8702  8749 E GoogleApiManager: 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-24 05:18:53.524  8702  8749 W GoogleApiManager: Not showing notification since connectionResult is not user-facing: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: Failed to register com.google.android.gms.providerinstaller#com.google.android.gms
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: gjcg: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at gjci.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):13)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at hiox.d(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):3)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at hioz.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):135)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at hirh.execute(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at hiph.f(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at hiph.n(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):92)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at hiph.r(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):16)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at gccj.jG(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):35)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at fpqc.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):12)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at hirh.execute(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at fpqd.b(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):18)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at fpqs.b(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):33)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at fpqu.c(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):23)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at bqtj.e(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):9)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at bqvz.s(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):47)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at bqvz.e(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):10)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at bqvz.h(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):190)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at bqwb.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):74)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at android.os.Handler.handleCallback(Handler.java:873)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at dokm.lY(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at dokm.dispatchMessage(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at android.os.Looper.loop(Looper.java:193)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: Caused by: bqrm: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at brpp.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):15)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at bqtm.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	at bqtj.e(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:18:53.531  8702  8747 W FlagRegistrar: 	... 10 more
+12-24 05:18:53.532  8702  8748 W FlagStore: Unable to update local snapshot for com.google.android.gms.providerinstaller#com.google.android.gms, may result in stale flags.
+12-24 05:18:53.532  8702  8748 W FlagStore: java.util.concurrent.ExecutionException: gjcg: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hiph.k(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):21)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hipp.u(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):24)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hiph.get(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hitv.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):2)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hisl.s(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):10)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at gjhc.d(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at gjgg.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at java.lang.Thread.run(Thread.java:764)
+12-24 05:18:53.532  8702  8748 W FlagStore: Caused by: gjcg: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at gjci.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):13)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hiox.d(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):3)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hioz.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):135)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hirh.execute(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hiph.f(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hiph.n(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):92)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hiph.r(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):16)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at gccj.jG(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):35)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fpqc.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):12)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hirh.execute(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fpqd.b(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):18)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fpqs.b(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):33)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fpqz.B(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):17)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fppu.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):62)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at hirh.execute(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fppv.b(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):8)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fpqs.b(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):33)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at fpqu.c(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):23)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at bqtj.e(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):9)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at bqvz.s(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):47)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at bqvz.e(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):10)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at bqvz.h(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):190)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at bqwb.run(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):74)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at android.os.Handler.handleCallback(Handler.java:873)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at dokm.lY(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at dokm.dispatchMessage(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at android.os.Looper.loop(Looper.java:193)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-24 05:18:53.532  8702  8748 W FlagStore: Caused by: bqrm: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at brpp.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):15)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at bqtm.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	at bqtj.e(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:18:53.532  8702  8748 W FlagStore: 	... 10 more
+12-24 05:18:53.681  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:18:53.696  8702  8736 D emuglGLESv2_enc: check GLMBRH with pkg[com.topjohnwu.magisk] with res[1]
+12-24 05:18:53.696  8702  8736 D emuglGLESv2_enc: check GLUBPerf with pkg[com.topjohnwu.magisk] with res[1]
+12-24 05:18:53.697  8702  8736 D emuglGLESv2_enc: GL com.topjohnwu.magisk ViewportNeedFlush 0
+12-24 05:18:53.701  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:18:53.776  8702  8702 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-24 05:18:53.777  8702  8702 W opjohnwu.magis: Accessing hidden method Landroid/view/View;->setTransitionVisibility(I)V (dark greylist, linking)
+12-24 05:18:55.065  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:18:56.424  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:18:59.473  8702  8702 W AnimatedVectorDrawable: Duration for the animation is too long :2000, the animation will subsample the keyframe or path data.
+12-24 05:18:59.474  8702  8702 I chatty  : uid=10060(com.topjohnwu.magisk) identical 2 lines
+12-24 05:18:59.474  8702  8702 W AnimatedVectorDrawable: Duration for the animation is too long :2000, the animation will subsample the keyframe or path data.
+12-24 05:18:59.481  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:19:09.679  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:19:09.862  8702  8727 E o3      : java.io.IOException: a.LE: HTTP 404 
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.xk.v(SourceFile:1)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.Ep.V(SourceFile:1)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.nW.u(SourceFile:6)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.NO.run(SourceFile:110)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.Zz.run(SourceFile:16)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.dC.run(SourceFile:1)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.ha.run(SourceFile:94)
+12-24 05:19:09.862  8702  8727 E o3      : Caused by: a.LE: HTTP 404 
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.zr.z(SourceFile:133)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.GA.h(SourceFile:9)
+12-24 05:19:09.862  8702  8727 E o3      : 	at a.GH.run(SourceFile:57)
+12-24 05:19:09.862  8702  8727 E o3      : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 05:19:09.862  8702  8727 E o3      : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 05:19:09.862  8702  8727 E o3      : 	at java.lang.Thread.run(Thread.java:764)
+12-24 05:19:12.491  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:19:14.519  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:19:14.519  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa379edf80, error=EGL_BAD_MATCH
+12-24 05:19:14.525  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:19:14.538  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:19:14.568  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:19:14.571  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:19:15.067  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:19:37.096  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:19:37.096  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa39347b00, error=EGL_BAD_MATCH
+12-24 05:19:37.108  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:16.642  8702  8727 E o3      : java.io.IOException: a.LE: HTTP 404 
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.xk.v(SourceFile:1)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.Ep.V(SourceFile:1)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.nW.u(SourceFile:6)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.NO.run(SourceFile:110)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.Zz.run(SourceFile:16)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.dC.run(SourceFile:1)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.ha.run(SourceFile:94)
+12-24 05:28:16.642  8702  8727 E o3      : Caused by: a.LE: HTTP 404 
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.zr.z(SourceFile:133)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.GA.h(SourceFile:9)
+12-24 05:28:16.642  8702  8727 E o3      : 	at a.GH.run(SourceFile:57)
+12-24 05:28:16.642  8702  8727 E o3      : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 05:28:16.642  8702  8727 E o3      : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 05:28:16.642  8702  8727 E o3      : 	at java.lang.Thread.run(Thread.java:764)
+12-24 05:28:19.937  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:28:21.606  8702  8736 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:28:22.804  8702  8702 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@620d719
+12-24 05:28:22.812  8702  8702 I AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+12-24 05:28:22.957  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:28:22.957  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa108a7480, error=EGL_BAD_MATCH
+12-24 05:28:22.971  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:22.976  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:23.000  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:23.421  8702  8736 I chatty  : uid=10060(com.topjohnwu.magisk) identical 4 lines
+12-24 05:28:24.697  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:41.746  8702  8702 I AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+12-24 05:28:41.780  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:28:41.780  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa0f935880, error=EGL_BAD_MATCH
+12-24 05:28:41.784  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:41.789  8702  8736 I chatty  : uid=10060(com.topjohnwu.magisk) identical 2 lines
+12-24 05:28:41.791  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:43.333  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:43.424  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:28:43.425  8702  8736 D OpenGLRenderer: endAllActiveAnimators on 0x77fa0f9df500 (RippleDrawable) with handle 0x77fa11043c20
+12-24 05:28:43.434  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:10.336  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:29:10.336  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa0f371900, error=EGL_BAD_MATCH
+12-24 05:29:10.337  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:10.817  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:17.598  8702  8719 E o3      : java.io.IOException: a.LE: HTTP 404 
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.xk.v(SourceFile:1)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.Ep.V(SourceFile:1)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.nW.u(SourceFile:6)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.NO.run(SourceFile:110)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.Zz.run(SourceFile:16)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.dC.run(SourceFile:1)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.ha.run(SourceFile:94)
+12-24 05:29:17.598  8702  8719 E o3      : Caused by: a.LE: HTTP 404 
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.zr.z(SourceFile:133)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.GA.h(SourceFile:9)
+12-24 05:29:17.598  8702  8719 E o3      : 	at a.GH.run(SourceFile:57)
+12-24 05:29:17.598  8702  8719 E o3      : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 05:29:17.598  8702  8719 E o3      : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 05:29:17.598  8702  8719 E o3      : 	at java.lang.Thread.run(Thread.java:764)
+12-24 05:29:28.990  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:29:28.990  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa12939b00, error=EGL_BAD_MATCH
+12-24 05:29:28.994  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:28.997  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:29.029  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:29.030  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:29.504  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:34.610  8702  8702 W Activity-GIAP: Error in parsing intent data: Attempt to invoke virtual method 'java.lang.Object android.os.Bundle.get(java.lang.String)' on a null object reference
+12-24 05:29:34.643  8702  8736 E EGL_emulation: tid 8736: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:29:34.643  8702  8736 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa12939800, error=EGL_BAD_MATCH
+12-24 05:29:34.648  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:36.574  8702  8719 E In      : java.util.zip.ZipException: invalid compression method
+12-24 05:29:36.574  8702  8719 E In      : 	at java.util.zip.ZipInputStream.read(ZipInputStream.java:236)
+12-24 05:29:36.574  8702  8719 E In      : 	at java.util.zip.ZipInputStream.closeEntry(ZipInputStream.java:145)
+12-24 05:29:36.574  8702  8719 E In      : 	at java.util.zip.ZipInputStream.getNextEntry(ZipInputStream.java:120)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.X5.R(SourceFile:30)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.In.W(SourceFile:284)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.rv.V(SourceFile:1)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.nW.u(SourceFile:6)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.NO.run(SourceFile:110)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.Zz.run(SourceFile:16)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.dC.run(SourceFile:1)
+12-24 05:29:36.574  8702  8719 E In      : 	at a.ha.run(SourceFile:94)
+12-24 05:29:41.468  8702  8711 W System  : A resource failed to call end. 
+12-24 05:29:42.246  8702  8736 D EGL_emulation: eglMakeCurrent: 0x77fa37864200: ver 3 2 (tinfo 0x77fa379a72a0)
+12-24 05:29:44.592  8934  8934 W opjohnwu.magis: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 05:29:44.685  8934  8953 D ProfileInstaller: Skipping profile installation for com.topjohnwu.magisk
+12-24 05:29:44.693  8934  8934 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-24 05:29:44.705  8934  8934 I AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+12-24 05:29:44.733  8934  8934 D OpenGLRenderer: Skia GL Pipeline
+12-24 05:29:44.793  8934  8966 D HostConnection: createUnique: call
+12-24 05:29:44.793  8934  8966 I AGA     : hstInit: opened /dev/bstpgaipc: fd = 40
+12-24 05:29:44.793  8934  8966 I AGA     : Attempting to create new SOCKET connection pid = 8934, tid = 8966
+12-24 05:29:44.796  8934  8966 I AGA     : hstInitClientPgaIpc: Attempting to get GROUP2 cid
+12-24 05:29:44.797  8934  8966 I AGA     : hstInitClientPgaIpc: data mapped to 0x77fa1dc61000 with size 4194304
+12-24 05:29:44.798  8934  8966 I AGA     : New SOCKET connection: com.topjohnwu.magisk (pid 8934, tid 8966)
+12-24 05:29:44.803  8934  8966 D HostConnection: HostComposition ext ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_vulkan_batched_descriptor_set_update ANDROID_EMU_vulkan_enabled ANDROID_EMU_vulkan_initialized GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_EXT_copy_image GL_EXT_texture_buffer GL_OVR_multiview2 GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_OES_texture_stencil8 GL_EXT_texture_norm16 GL_OES_surfaceless_context GL_EXT_read_format_bgra GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_EXT_copy_image GL_EXT_texture_buffer GL_EXT_texture_buffer_half_float GL_OES_texture_storage_multisample_2d_array GL_OES_sample_variables GL_OES_shader_image_atomic GL_EXT_primitive_bounding_box GL_EXT_geometry_shader GL_EXT_geometry_point_size GL_EXT_tessellation_shader GL_EXT_tessellation_point_size GL_EXT_sha
+12-24 05:29:44.811  8934  8966 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasWideColorDisplay retrieved: 0
+12-24 05:29:44.812  8934  8966 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasHDRDisplay retrieved: 0
+12-24 05:29:44.812  8934  8966 I OpenGLRenderer: Initialized EGL, version 1.4
+12-24 05:29:44.812  8934  8966 D OpenGLRenderer: Swap behavior 1
+12-24 05:29:44.836  8934  8966 D EGL_emulation: eglCreateContext: 0x77fa3ad2c600: maj 3 min 2 rcv 5
+12-24 05:29:44.844  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:44.844  8934  8966 I AGA     : The gl query need cache 0
+12-24 05:29:44.845  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880) (first time)
+12-24 05:29:44.848  8934  8966 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+12-24 05:29:44.848  8934  8966 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+12-24 05:29:44.848  8934  8966 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082e5
+12-24 05:29:44.848  8934  8966 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082e5
+12-24 05:29:44.852  8934  8966 D emuglGLESv2_enc: check TTCDisabled with pkg[com.topjohnwu.magisk] with res[1]
+12-24 05:29:44.872  8934  8966 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008c29
+12-24 05:29:44.872  8934  8966 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008c29
+12-24 05:29:44.874  8934  8966 D vndksupport: Loading /vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so from current namespace instead of sphal namespace.
+12-24 05:29:44.877  8934  8966 D vndksupport: Loading /vendor/lib64/hw/gralloc.default.so from current namespace instead of sphal namespace.
+12-24 05:29:44.928  8934  8966 D HostConnection: createUnique: call
+12-24 05:29:44.928  8934  8966 I AGA     : hstInit: opened /dev/bstpgaipc: fd = 53
+12-24 05:29:44.928  8934  8966 I AGA     : Attempting to create new SOCKET connection pid = 8934, tid = 8966
+12-24 05:29:44.929  8934  8966 I AGA     : hstInitClientPgaIpc: Attempting to get GROUP2 cid
+12-24 05:29:44.932  8934  8966 I AGA     : hstInitClientPgaIpc: data mapped to 0x77fa1d200000 with size 4194304
+12-24 05:29:44.932  8934  8966 I AGA     : New SOCKET connection: com.topjohnwu.magisk (pid 8934, tid 8966)
+12-24 05:29:44.933  8934  8966 D HostConnection: HostComposition ext ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_vulkan_batched_descriptor_set_update ANDROID_EMU_vulkan_enabled ANDROID_EMU_vulkan_initialized GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_EXT_copy_image GL_EXT_texture_buffer GL_OVR_multiview2 GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_OES_texture_stencil8 GL_EXT_texture_norm16 GL_OES_surfaceless_context GL_EXT_read_format_bgra GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_EXT_copy_image GL_EXT_texture_buffer GL_EXT_texture_buffer_half_float GL_OES_texture_storage_multisample_2d_array GL_OES_sample_variables GL_OES_shader_image_atomic GL_EXT_primitive_bounding_box GL_EXT_geometry_shader GL_EXT_geometry_point_size GL_EXT_tessellation_shader GL_EXT_tessellation_point_size GL_EXT_sha
+12-24 05:29:44.936  8934  8966 E EGL_emulation: tid 8966: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:29:44.936  8934  8966 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa3adb8280, error=EGL_BAD_MATCH
+12-24 05:29:44.947  8934  8954 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 05:29:44.997  8934  8954 W opjohnwu.magis: Unknown chunk type '200'.
+12-24 05:29:44.998  8934  8954 I chatty  : uid=10060(com.topjohnwu.magisk) DefaultDispatch identical 8 lines
+12-24 05:29:44.999  8934  8954 W opjohnwu.magis: Unknown chunk type '200'.
+12-24 05:29:45.004  8934  8954 I opjohnwu.magis: The ClassLoaderContext is a special shared library.
+12-24 05:29:45.006  8934  8954 I opjohnwu.magis: The ClassLoaderContext is a special shared library.
+12-24 05:29:45.141  8934  8954 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 336 native methods...
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: Failed to register com.google.android.gms.providerinstaller#com.google.android.gms
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: java.lang.SecurityException: com.topjohnwu.magisk is not authorized to operate on com.google.android.gms.providerinstaller#com.google.android.gms
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at android.os.Parcel.createException(Parcel.java:1950)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at android.os.Parcel.readException(Parcel.java:1918)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at android.os.Parcel.readException(Parcel.java:1868)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at aceg.transactAndReadExceptionInternal(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):44)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at aceg.transactAndReadExceptionReturnVoid(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at fadt.l(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):23)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at faan.d(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):26)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at bqxu.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at bqtj.g(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):7)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at bqvz.u(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):10)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at bqvz.v(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):503)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at bqvz.f(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):29)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at bqvz.g(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):135)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at bqvz.onConnected(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):15)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at brrd.a(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):3)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at brqa.b(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):130)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at brps.c(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):7)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at brpv.handleMessage(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):275)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at dokm.lY(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):1)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at dokm.dispatchMessage(:com.google.android.gms@264934017@26.49.34 (100800-1044288524):5)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at android.os.Looper.loop(Looper.java:193)
+12-24 05:29:45.156  8934  8981 W FlagRegistrar: 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-24 05:29:45.196  8934  8954 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-24 05:29:45.374  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:45.384  8934  8966 D emuglGLESv2_enc: check GLMBRH with pkg[com.topjohnwu.magisk] with res[1]
+12-24 05:29:45.384  8934  8966 D emuglGLESv2_enc: check GLUBPerf with pkg[com.topjohnwu.magisk] with res[1]
+12-24 05:29:45.386  8934  8966 D emuglGLESv2_enc: GL com.topjohnwu.magisk ViewportNeedFlush 0
+12-24 05:29:45.389  8934  8966 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:29:45.469  8934  8934 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-24 05:29:45.470  8934  8934 W opjohnwu.magis: Accessing hidden method Landroid/view/View;->setTransitionVisibility(I)V (dark greylist, linking)
+12-24 05:29:47.299  8934  8966 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:29:47.517  8934  8954 E o3      : java.io.IOException: a.LE: HTTP 404 
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.xk.v(SourceFile:1)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.Ep.V(SourceFile:1)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.nW.u(SourceFile:6)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.NO.run(SourceFile:110)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.Zz.run(SourceFile:16)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.dC.run(SourceFile:1)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.ha.run(SourceFile:94)
+12-24 05:29:47.517  8934  8954 E o3      : Caused by: a.LE: HTTP 404 
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.zr.z(SourceFile:133)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.GA.h(SourceFile:9)
+12-24 05:29:47.517  8934  8954 E o3      : 	at a.GH.run(SourceFile:57)
+12-24 05:29:47.517  8934  8954 E o3      : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 05:29:47.517  8934  8954 E o3      : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 05:29:47.517  8934  8954 E o3      : 	at java.lang.Thread.run(Thread.java:764)
+12-24 05:29:48.727  8934  8966 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:29:50.008  8934  8966 E EGL_emulation: tid 8966: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:29:50.008  8934  8966 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa37955180, error=EGL_BAD_MATCH
+12-24 05:29:50.013  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:50.024  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:50.039  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:50.042  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:50.512  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:51.670  8934  8934 W Activity-GIAP: Error in parsing intent data: Attempt to invoke virtual method 'java.lang.Object android.os.Bundle.get(java.lang.String)' on a null object reference
+12-24 05:29:51.703  8934  8966 E EGL_emulation: tid 8966: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:29:51.703  8934  8966 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa1d6a9c80, error=EGL_BAD_MATCH
+12-24 05:29:51.709  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:29:52.508  8934  8953 E X5      : android.system.ErrnoException: symlink failed: EEXIST (File exists)
+12-24 05:29:52.508  8934  8953 E X5      : 	at libcore.io.Linux.symlink(Native Method)
+12-24 05:29:52.508  8934  8953 E X5      : 	at libcore.io.BlockGuardOs.symlink(BlockGuardOs.java:338)
+12-24 05:29:52.508  8934  8953 E X5      : 	at android.system.Os.symlink(Os.java:585)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.X5.P(SourceFile:301)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.In.W(SourceFile:5)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.rv.V(SourceFile:1)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.nW.u(SourceFile:6)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.NO.run(SourceFile:110)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.Zz.run(SourceFile:16)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.dC.run(SourceFile:1)
+12-24 05:29:52.508  8934  8953 E X5      : 	at a.ha.run(SourceFile:94)
+12-24 05:29:52.524  8934  8966 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:29:58.779  8934  8934 W AnimatedVectorDrawable: Duration for the animation is too long :2000, the animation will subsample the keyframe or path data.
+12-24 05:29:58.779  8934  8934 I chatty  : uid=10060(com.topjohnwu.magisk) identical 2 lines
+12-24 05:29:58.779  8934  8934 W AnimatedVectorDrawable: Duration for the animation is too long :2000, the animation will subsample the keyframe or path data.
+12-24 05:29:58.877  8934  8966 E libEGL  : called unimplemented OpenGL ES API
+12-24 05:30:08.311  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:30:30.952  8934  8966 E EGL_emulation: tid 8966: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:30:30.952  8934  8966 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa37955200, error=EGL_BAD_MATCH
+12-24 05:30:30.966  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:30:30.989  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
+12-24 05:30:30.998  8934  8966 E EGL_emulation: tid 8966: eglSurfaceAttrib(1727): error 0x3009 (EGL_BAD_MATCH)
+12-24 05:30:30.998  8934  8966 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x77fa37955200, error=EGL_BAD_MATCH
+12-24 05:30:31.000  8934  8966 D EGL_emulation: eglMakeCurrent: 0x77fa3ad2c600: ver 3 2 (tinfo 0x77fa3ac0d880)
