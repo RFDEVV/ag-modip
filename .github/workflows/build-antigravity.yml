@@ -25,7 +25,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install apktool
+      - name: Install build tools
         run: |
           sudo apt-get update -y && sudo apt-get install -y apktool
           echo "BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)" >> $GITHUB_ENV
@@ -51,14 +51,23 @@ jobs:
           path: trivy-report.json
           retention-days: 3
 
-      - name: Decode base.apk with apktool
+      - name: Decode base.apk
         run: |
-          apktool d -f apk_source/base.apk -o decoded_base
+          _JAVA_OPTIONS="-Xmx7g" apktool d -f apk_source/base.apk -o decoded_base
 
       - name: Patch minSdk 34 -> 33
         run: |
           sed -i -E "s/(minSdkVersion:[[:space:]]*)'?[0-9]+'?/\1'33'/" decoded_base/apktool.yml
           sed -i -E 's/minSdkVersion="[0-9]+"/minSdkVersion="33"/g' decoded_base/AndroidManifest.xml
+          # aapt rejects $ in res file names — prefix them
+          find decoded_base/res -name '$*' | while read f; do
+            dest="${f%/*}/_dollar_$(basename "${f#*$}")"
+            mv "$f" "$dest"
+          done
+          # fix res references to renamed files
+          grep -rlI -- 'res/drawable/$\|@drawable/$\|?attr/\$' decoded_base/res 2>/dev/null | while read f; do
+            sed -i 's/(\$)/(_dollar_)/g' "$f"
+          done
           sed -n '/sdkInfo/,+4 p' decoded_base/apktool.yml
           grep -nE 'minSdkVersion|targetSdkVersion' decoded_base/AndroidManifest.xml || echo "(no uses-sdk in manifest; sdk from apktool.yml)"
 
