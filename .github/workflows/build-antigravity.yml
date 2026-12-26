@@ -101,7 +101,7 @@ jobs:
             **Perubahan:**
             - minSdkVersion 34 → 33 (kompatibel Android 13 ke atas)
             - Re-signed dengan debug keystore
-            - Zipalign済 (di-align)
+            - Zipalign (di-align)
 
             **Cara instal:** Aktifkan "Install from unknown sources", lalu instal APK ini.
           files: antigravity_android13.apk
