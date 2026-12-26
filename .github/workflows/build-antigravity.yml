@@ -74,18 +74,33 @@ jobs:
         run: |
           apktool b decoded_base -o rebuilt/base.apk
 
-      - name: Create debug keystore and sign
+      - name: Create debug keystore
         run: |
           keytool -genkey -v -keystore /tmp/debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass ${{ inputs.keystore_password }} -keypass ${{ inputs.key_password }} -dname "CN=Android Debug,O=Android,C=US" || true
-          $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign --ks /tmp/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:${{ inputs.keystore_password }} --key-pass pass:${{ inputs.key_password }} rebuilt/base.apk
 
-      - name: Zipalign
+      - name: Sign base APK + Zipalign
         run: |
-          $ANDROID_SDK_ROOT/build-tools/34.0.0/zipalign -v 4 rebuilt/base.apk antigravity_android13.apk
+          mkdir -p packaged
+          $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign --ks /tmp/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:${{ inputs.keystore_password }} --key-pass pass:${{ inputs.key_password }} rebuilt/base.apk
+          $ANDROID_SDK_ROOT/build-tools/34.0.0/zipalign -f 4 rebuilt/base.apk packaged/base.apk
+
+      - name: Re-sign all split APKs (same key, required for install-multiple)
+        run: |
+          set -e
+          for f in apk_source/split_config.*.apk; do
+            cp "$f" "/tmp/$(basename "$f")"
+            $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign --ks /tmp/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:${{ inputs.keystore_password }} --key-pass pass:${{ inputs.key_password }} "/tmp/$(basename "$f")"
+            $ANDROID_SDK_ROOT/build-tools/34.0.0/zipalign -f 4 "/tmp/$(basename "$f")" "packaged/$(basename "$f")"
+          done
+
+      - name: Bundle all splits into single .apks file
+        run: |
+          cd packaged && zip -r ../antigravity_android13_all.apks . && cd ..
+          cp packaged/base.apk antigravity_android13.apk
 
       - name: Trivy scan on built APK
         run: |
-          trivy fs --exit-code 0 --severity HIGH,CRITICAL antigravity_android13.apk || true
+          trivy fs --exit-code 0 --severity HIGH,CRITICAL packaged/ || true
 
       - name: Create GitHub Release
         if: success()
@@ -103,8 +118,14 @@ jobs:
             - Re-signed dengan debug keystore
             - Zipalign (di-align)
 
-            **Cara instal:** Aktifkan "Install from unknown sources", lalu instal APK ini.
-          files: antigravity_android13.apk
+            **File:**
+            - `antigravity_android13.apk` — base APK (coba pasang langsung)
+            - `antigravity_android13_all.apks` — bundle base + semua split, pasang dengan Split APKs Installer / `adb install-multiple`
+
+            **Cara instal:** Aktifkan "Install from unknown sources". Bila `antigravity_android13.apk` gagal instal (butuh split), gunakan bundle `.apks` dengan Split APKs Installer, atau `adb install-multiple *.apk`.
+          files: |
+            antigravity_android13.apk
+            antigravity_android13_all.apks
           draft: false
           prerelease: false
 
@@ -112,5 +133,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: antigravity-apk
-          path: antigravity_android13.apk
+          path: |
+            antigravity_android13.apk
+            antigravity_android13_all.apks
           retention-days: 7
