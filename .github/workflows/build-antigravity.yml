@@ -57,8 +57,10 @@ jobs:
 
       - name: Patch minSdk 34 -> 33
         run: |
-          sed -i 's/minSdkVersion="34"/minSdkVersion="33"/g' decoded_base/AndroidManifest.xml
-          grep -n "minSdkVersion\|targetSdkVersion" decoded_base/AndroidManifest.xml
+          sed -i -E "s/(minSdkVersion:[[:space:]]*)'?[0-9]+'?/\1'33'/" decoded_base/apktool.yml
+          sed -i -E 's/minSdkVersion="[0-9]+"/minSdkVersion="33"/g' decoded_base/AndroidManifest.xml
+          sed -n '/sdkInfo/,+4 p' decoded_base/apktool.yml
+          grep -nE 'minSdkVersion|targetSdkVersion' decoded_base/AndroidManifest.xml || echo "(no uses-sdk in manifest; sdk from apktool.yml)"
 
       - name: Rebuild APK
         run: |
