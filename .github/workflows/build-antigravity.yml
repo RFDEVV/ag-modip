@@ -25,21 +25,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install apktool + apksigner + zipalign
+      - name: Install apktool
         run: |
-          sudo apt-get update -y && sudo apt-get install -y apktool zipalign
-          wget -q https://github.com/iBotPeaches/Apktool/releases/latest/download/apktool.jar -O /tmp/apktool.jar
-          echo '#!/bin/bash' > /tmp/apktool
-          echo 'java -jar /tmp/apktool.jar "$@"' >> /tmp/apktool
-          chmod +x /tmp/apktool
-          sudo cp /tmp/apktool /usr/local/bin/apktool
-          sudo cp /tmp/apktool.jar /usr/local/bin/apktool.jar
-          ANDROID_SDK_ROOT=$HOME/android-sdk
-          mkdir -p $ANDROID_SDK_ROOT/build-tools/34.0.0
-          wget -q https://dl.google.com/android/repository/build-tools_r34.0.0-linux.zip -O /tmp/bt.zip
-          unzip -q /tmp/bt.zip -d $ANDROID_SDK_ROOT/build-tools/34.0.0/
-          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          sudo apt-get update -y && sudo apt-get install -y apktool
+          echo "BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)" >> $GITHUB_ENV
+          echo "build-tools: $BUILD_TOOLS"
 
       - name: Install Trivy (security scanner)
         run: |
@@ -81,16 +71,16 @@ jobs:
       - name: Sign base APK + Zipalign
         run: |
           mkdir -p packaged
-          $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign --ks /tmp/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:${{ inputs.keystore_password }} --key-pass pass:${{ inputs.key_password }} rebuilt/base.apk
-          $ANDROID_SDK_ROOT/build-tools/34.0.0/zipalign -f 4 rebuilt/base.apk packaged/base.apk
+          $BUILD_TOOLS/apksigner sign --ks /tmp/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:${{ inputs.keystore_password }} --key-pass pass:${{ inputs.key_password }} rebuilt/base.apk
+          $BUILD_TOOLS/zipalign -f 4 rebuilt/base.apk packaged/base.apk
 
       - name: Re-sign all split APKs (same key, required for install-multiple)
         run: |
           set -e
           for f in apk_source/split_config.*.apk; do
             cp "$f" "/tmp/$(basename "$f")"
-            $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign --ks /tmp/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:${{ inputs.keystore_password }} --key-pass pass:${{ inputs.key_password }} "/tmp/$(basename "$f")"
-            $ANDROID_SDK_ROOT/build-tools/34.0.0/zipalign -f 4 "/tmp/$(basename "$f")" "packaged/$(basename "$f")"
+            $BUILD_TOOLS/apksigner sign --ks /tmp/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:${{ inputs.keystore_password }} --key-pass pass:${{ inputs.key_password }} "/tmp/$(basename "$f")"
+            $BUILD_TOOLS/zipalign -f 4 "/tmp/$(basename "$f")" "packaged/$(basename "$f")"
           done
 
       - name: Bundle all splits into single .apks file
