@@ -88,12 +88,23 @@ public final class Compat {
         return pm.queryIntentActivities(intent, intFlags);
     }
 
-    public static Bundle getParcelableArrayList(Bundle bundle, String key, Class clazz) {
+    @SuppressWarnings("unchecked")
+    public static <T extends android.os.Parcelable> java.util.ArrayList<T> getParcelableArrayList(
+            Bundle bundle, String key, Class<T> clazz) {
         if (bundle == null) return null;
         if (Build.VERSION.SDK_INT >= 33) {
             return Api33.getParcelableArrayList(bundle, key, clazz);
         }
-        return bundle.getParcelableArrayList(key);
+        java.util.ArrayList<T> result = new java.util.ArrayList<>();
+        java.util.ArrayList<?> raw = bundle.getParcelableArrayList(key);
+        if (raw != null) {
+            for (Object o : raw) {
+                if (clazz.isInstance(o)) {
+                    result.add((T) o);
+                }
+            }
+        }
+        return result;
     }
 
     @SuppressWarnings({"deprecation", "unchecked"})
@@ -288,7 +299,8 @@ public final class Compat {
             return b.getParcelable(k, c);
         }
 
-        static Bundle getParcelableArrayList(Bundle b, String k, Class c) {
+        static <T extends android.os.Parcelable> java.util.ArrayList<T> getParcelableArrayList(
+                Bundle b, String k, Class<T> c) {
             return b.getParcelableArrayList(k, c);
         }
 
