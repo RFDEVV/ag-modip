@@ -1,4 +1,4 @@
-name: Convert, Patch Android 11, Security Scan & Release APK
+name: Convert, Backport Android 11, Security Scan & Release APK
 
 on:
   push:
@@ -24,41 +24,91 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android Build-Tools 34.0.0
+      - name: Set up Android SDK (Build-Tools 34.0.0, API 30 & API 34)
         run: |
           mkdir -p "$HOME/android-sdk/cmdline-tools"
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdline-tools.zip
           unzip -q /tmp/cmdline-tools.zip -d "$HOME/android-sdk/cmdline-tools"
           mv "$HOME/android-sdk/cmdline-tools/cmdline-tools" "$HOME/android-sdk/cmdline-tools/latest"
-          yes | "$HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$HOME/android-sdk" "build-tools;34.0.0" >/dev/null
+          yes | "$HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$HOME/android-sdk" \
+            "build-tools;34.0.0" "platforms;android-30" "platforms;android-34" >/dev/null
           echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> "$GITHUB_ENV"
           echo "BUILD_TOOLS=$HOME/android-sdk/build-tools/34.0.0" >> "$GITHUB_ENV"
 
-      - name: Download APKEditor
+      - name: Download APKEditor, baksmali & smali
         run: |
           wget -q https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar -O /tmp/APKEditor.jar
+          wget -q https://bitbucket.org/JesusFreke/smali/downloads/baksmali-2.5.2.jar -O /tmp/baksmali.jar
+          wget -q https://bitbucket.org/JesusFreke/smali/downloads/smali-2.5.2.jar -O /tmp/smali.jar
           test -s /tmp/APKEditor.jar
+          test -s /tmp/baksmali.jar
+          test -s /tmp/smali.jar
 
       - name: Extract split APKs and merge into standalone APK
         run: |
           mkdir -p build/splits
           python3 -c '
-          import zipfile, os
+          import zipfile
           with zipfile.ZipFile("antigravity_original.apkm") as z:
               for n in z.namelist():
                   if n.endswith(".apk"):
                       z.extract(n, "build/splits")
-                      print("Extracted:", n)
           '
           java -jar /tmp/APKEditor.jar m -i build/splits -o build/merged.apk
           ls -lh build/merged.apk
 
-      - name: Lower minSdkVersion to Android 11 (API 30) and prep resources
+      - name: Audit unpatched DEX against Android 11 (API 30)
+        run: |
+          python3 scripts/api30_audit.py \
+            --apk build/merged.apk \
+            --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar" \
+            --out build/audit_before.json
+
+      - name: Compile Lagmod/Compat Android 11 compatibility shim
+        run: |
+          mkdir -p build/compat_cls build/compat_dex build/compat_smali
+          javac --release 8 -cp "$ANDROID_SDK_ROOT/platforms/android-34/android.jar" -d build/compat_cls scripts/Compat.java
+          "$BUILD_TOOLS/d8" --min-api 30 --lib "$ANDROID_SDK_ROOT/platforms/android-34/android.jar" \
+            --output build/compat_dex $(find build/compat_cls -name '*.class')
+          java -jar /tmp/baksmali.jar d build/compat_dex/classes.dex -o build/compat_smali
+          ls -la build/compat_smali/agmod
+
+      - name: Backport DEX bytecode to Android 11 (API 30) via Smali
+        run: |
+          mkdir -p build/orig_dex build/smali build/patched_dex
+          unzip -q build/merged.apk 'classes*.dex' -d build/orig_dex
+          for dex in build/orig_dex/classes*.dex; do
+            name=$(basename "$dex" .dex)
+            echo "Disassembling $name..."
+            java -jar /tmp/baksmali.jar d "$dex" -o "build/smali/$name"
+          done
+
+          cp -r build/compat_smali/* build/smali/classes4/
+
+          python3 scripts/patch_smali_api30.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
+
+          for dir in build/smali/classes*; do
+            name=$(basename "$dir")
+            echo "Reassembling $name (API 30)..."
+            java -jar /tmp/smali.jar a -a 30 "$dir" -o "build/patched_dex/$name.dex"
+          done
+          ls -lh build/patched_dex/
+
+      - name: Lower minSdkVersion to 30, strip Play stamp, repackage APK
         run: |
           python3 scripts/patch_apkm.py \
             --input build/merged.apk \
             --output build/unaligned.apk \
+            --dex-dir build/patched_dex \
             --min-sdk 30
+
+      - name: Audit patched DEX against Android 11 (API 30)
+        run: |
+          python3 scripts/api30_audit.py \
+            --apk build/unaligned.apk \
+            --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar" \
+            --out build/audit_after.json
 
       - name: Zipalign APK (4-byte & 4096-byte page alignment)
         run: |
@@ -124,11 +174,14 @@ jobs:
             --expected-min-sdk 30
           cat scan/security_report.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload APK artifact
+      - name: Upload APK & audit artifacts
         uses: actions/upload-artifact@v4
         with:
           name: antigravity-android11-apk
-          path: build/Antigravity-2026.12.18.1048586977-arm64-android11.apk
+          path: |
+            build/Antigravity-2026.12.18.1048586977-arm64-android11.apk
+            build/audit_before.json
+            build/audit_after.json
           retention-days: 30
 
       - name: Upload security report artifact
@@ -153,3 +206,4 @@ jobs:
             build/Antigravity-2026.12.18.1048586977-arm64-android11.apk
             scan/security_report.json
             scan/security_report.md
+            build/audit_after.json
