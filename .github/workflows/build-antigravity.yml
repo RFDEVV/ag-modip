@@ -27,9 +27,9 @@ jobs:
 
       - name: Install build tools
         run: |
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get install -y --no-install-recommends apktool
-          # matikan needrestart supaya tidak gagal saat mencoba restart service di container
-          sudo NEEDRESTART_MODE=l true
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends apktool || true
+          # needrestart gagal di container GitHub Actions; paket tetap terinstall, jangan fail step
+          true
           # pin build-tools 34.0.0 (aapt2 lenient on private android: refs, matches original build)
           mkdir -p $ANDROID_HOME/build-tools/34.0.0
           wget -q https://dl.google.com/android/repository/build-tools_r34.0.0-linux.zip -O /tmp/bt.zip
@@ -40,10 +40,10 @@ jobs:
 
       - name: Install Trivy (security scanner)
         run: |
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get install -y wget apt-transport-https gnupg lsb-release
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y wget apt-transport-https gnupg lsb-release || true
           wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor -o /usr/share/keyrings/trivy.gpg
           echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/trivy.list
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get install -y trivy
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y trivy || true
 
       - name: Trivy filesystem scan (APK source)
         run: |
