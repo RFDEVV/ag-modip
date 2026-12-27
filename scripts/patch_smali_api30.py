@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Patch disassembled Smali directories (classes..classes4) to backport Android 12-15
-API calls to Android 11 (API 30) safely using Lagmod/Compat; and SDK_INT guards."""
+"""Backport Android 12-15 framework API calls in Smali to Android 11 (API 30).
+
+1. Replace framework API 33/34 invokes with Lagmod/Compat shims (internal SDK_INT checks).
+2. Insert SDK_INT early-return guards in any method that still calls a framework API
+   unavailable on API 30, using the method's return descriptor for safe returns.
+"""
 
 import argparse
 import os
 import re
-import sys
 
-# (smali_invoke_target, compat_target, is_static_in_original)
 GLOBAL_INVOKE_REPLACEMENTS = [
     (
         "Landroid/content/pm/PackageManager$PackageInfoFlags;->of(J)Landroid/content/pm/PackageManager$PackageInfoFlags;",
@@ -110,6 +112,11 @@ GLOBAL_INVOKE_REPLACEMENTS = [
         False,
     ),
     (
+        "Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;",
+        "Lagmod/Compat;->getSystemService(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/Object;",
+        False,
+    ),
+    (
         "Landroid/content/AttributionSource;->getAttributionTag()Ljava/lang/String;",
         "Lagmod/Compat;->getAttributionTagFromSource(Ljava/lang/Object;)Ljava/lang/String;",
         False,
@@ -126,383 +133,180 @@ GLOBAL_INVOKE_REPLACEMENTS = [
     ),
 ]
 
-GAP = r"(?:[ \t]*\n|[ \t]*\.line[^\n]*\n)*"
+# Unsafe framework APIs still needing a method-level SDK_INT guard, mapped to min API.
+UNSAFE_APIS = {
+    31: [
+        "Lcv;->getSplashScreen()",
+        "Landroid/window/SplashScreen;->setOnExitAnimationListener(",
+        "Landroid/graphics/RenderEffect;->createOffsetEffect(",
+        "Landroid/graphics/RenderEffect;->createBlurEffect(",
+        "Landroid/graphics/RenderNode;->setRenderEffect(",
+        "Landroid/view/Display;->getRoundedCorner(",
+        "Landroid/view/WindowInsets;->getRoundedCorner(",
+        "Landroid/view/RoundedCorner;->",
+        "Landroid/view/ScrollCaptureTarget;",
+        "Landroid/view/ScrollCaptureSession;->getSurface(",
+        "Landroid/content/Context;->getAttributionSource(",
+        "Landroid/view/View;->getRootSurfaceControl(",
+        "Landroid/view/AttachedSurfaceControl;->applyTransactionOnDraw(",
+        "Lami$$ExternalSyntheticApiModelOutline0;->",
+        "Laco$$ExternalSyntheticApiModelOutline0;->",
+        "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->aM()F",
+        "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ba(",
+        "Landroid/media/metrics/MediaMetricsManager;",
+    ],
+    33: [
+        "Lcoh;->v(Landroid/window/OnBackInvokedDispatcher;)V",
+        "Landroid/app/Activity;->getOnBackInvokedDispatcher(",
+        "Landroid/view/View;->findOnBackInvokedDispatcher(",
+        "Landroid/window/OnBackInvokedDispatcher;->",
+        "Landroid/content/pm/PackageManager;->getInstallSourceInfo(",
+        "Landroid/content/pm/InstallSourceInfo;->",
+        "Landroid/content/pm/PackageManager;->getInstallerPackageName(",
+    ],
+    35: [
+        "Laci$$ExternalSyntheticApiModelOutline0;->m(",
+        "Landroid/media/LoudnessCodecController;",
+    ],
+}
+
+METHOD_RE = re.compile(r"^\.method\s+(.*)$", re.MULTILINE)
 
 
 def replace_global_invokes(text: str, stats: dict) -> str:
     for old_sig, new_sig, is_static in GLOBAL_INVOKE_REPLACEMENTS:
         escaped = re.escape(old_sig)
         if is_static:
-            pattern = re.compile(r"invoke-static(/range)?\s*(\{[^}]+\}),\s*" + escaped)
+            pattern = re.compile(r"invoke-static(/range)?\s+(\{[^}]+\}),\s*" + escaped)
         else:
-            pattern = re.compile(r"invoke-(?:virtual|direct|interface|super)(/range)?\s*(\{[^}]+\}),\s*" + escaped)
+            pattern = re.compile(r"invoke-(?:virtual|direct|interface|super)(/range)?\s+(\{[^}]+\}),\s*" + escaped)
 
-        def _sub(m):
-            rng = m.group(1) or ""
-            regs = m.group(2)
+        def _sub(m, new_sig=new_sig):
             stats[old_sig] = stats.get(old_sig, 0) + 1
-            return f"invoke-static{rng} {regs}, {new_sig}"
+            return f"invoke-static{m.group(1) or ''} {m.group(2)}, {new_sig}"
 
         text = pattern.sub(_sub, text)
     return text
 
 
-def guard_method_entry(text: str, method_header_regex: str, compat_check: str, ret_insn: str, tag: str) -> tuple[str, int]:
-    """Insert an early return guard right after `.locals`/`.registers`/`.param` in matching method."""
-    pat = re.compile(
-        r"(" + method_header_regex + r"\n"
-        r"(?:[ \t]*\.(?:locals|registers|param|annotation)[^\n]*\n"
-        r"|[ \t]*\.annotation[\s\S]*?\.end annotation\n"
-        r"|[ \t]*\.prologue[^\n]*\n"
-        r"|[ \t]*\.line[^\n]*\n"
-        r"|[ \t]*\n)*)"
-    )
-    count = 0
-
-    def _sub(m):
-        nonlocal count
-        count += 1
-        lbl = f"agmod_ok_{tag}_{count}"
-        guard = (
-            f"    invoke-static {{}}, Lagmod/Compat;->{compat_check}()Z\n"
-            f"    move-result v0\n"
-            f"    if-eqz v0, :{lbl}\n"
-            f"    {ret_insn}\n"
-            f"    :{lbl}\n"
-        )
-        return m.group(1) + guard
-
-    return pat.sub(_sub, text), count
+def return_insns(ret_type: str) -> str:
+    if ret_type == "V":
+        return "return-void"
+    if ret_type in ("Z", "B", "S", "C", "I"):
+        return "const/4 v0, 0x0\n    return v0"
+    if ret_type == "J":
+        return "const-wide/16 v0, 0\n    return-wide v0"
+    if ret_type == "F":
+        return "const/4 v0, 0x0\n    int-to-float v0, v0\n    return v0"
+    if ret_type == "D":
+        return "const-wide/16 v0, 0\n    long-to-double v0, v0\n    return-wide v0"
+    return "const/4 v0, 0x0\n    return-object v0"
 
 
-def patch_specific_files(smali_dirs: list[str]) -> dict:
-    applied = {}
+def split_methods(text: str):
+    """Return list of (start, end, header_line, body) for each .method ... .end method block."""
+    starts = [m.start() for m in re.finditer(r"^\.method\s", text, re.MULTILINE)]
+    ends = [m.start() for m in re.finditer(r"^\.end method\s*$", text, re.MULTILINE)]
+    blocks = []
+    for s in starts:
+        e = next((x for x in ends if x > s), len(text))
+        e = text.find("\n", e)
+        if e == -1:
+            e = len(text)
+        else:
+            e += 1
+        hdr = text[s : text.find("\n", s)]
+        blocks.append((s, e, hdr, text[s:e]))
+    return blocks
 
-    def find_file(rel_path: str):
-        for d in smali_dirs:
-            cand = os.path.join(d, rel_path)
-            if os.path.exists(cand):
-                return cand
-        return None
 
-    # 1. MobileMainActivity.onCreate: guard getSplashScreen + Ljyv + setOnExitAnimationListener
-    p = find_file("com/google/android/apps/antigravity/mobile/MobileMainActivity.smali")
-    if not p:
-        raise FileNotFoundError("MobileMainActivity.smali not found")
-    with open(p, "r", encoding="utf-8") as f:
-        s = f.read()
-    splash_pat = re.compile(
-        r"([ \t]*invoke-virtual \{([vp]\d+)\}, Lcv;->getSplashScreen\(\)Landroid/window/SplashScreen;\n"
-        + GAP
-        + r"[ \t]*move-result-object ([vp]\d+)\n"
-        + GAP
-        + r"[ \t]*new-instance [vp]\d+, Ljyv;\n"
-        + GAP
-        + r"[ \t]*iget-object [vp]\d+, \2, Lcom/google/android/apps/antigravity/mobile/MobileMainActivity;->D:Ljyw;\n"
-        + GAP
-        + r"[ \t]*invoke-direct \{[^}]+\}, Ljyv;-><init>\(Ljyw;\)V\n"
-        + GAP
-        + r"[ \t]*invoke-interface \{[^}]+\}, Landroid/window/SplashScreen;->setOnExitAnimationListener\(Landroid/window/SplashScreen\$OnExitAnimationListener;\)V)"
-    )
-    m = splash_pat.search(s)
+def patch_method(body: str, hdr: str, min_api: int, label_id: int) -> tuple[str, bool]:
+    """Insert SDK_INT guard into one smali method body."""
+    m = re.match(r"\.method\s+[^\n]*\)([^\s]+)", hdr)
     if not m:
-        raise RuntimeError("Failed to match SplashScreen block in MobileMainActivity.smali")
-    reg = m.group(3)
-    s = (
-        s[: m.start()]
-        + f"    invoke-static {{}}, Lagmod/Compat;->isAtLeast31()Z\n"
-        + f"    move-result {reg}\n"
-        + f"    if-eqz {reg}, :agmod_skip_splash\n"
-        + m.group(1)
-        + "\n    :agmod_skip_splash"
-        + s[m.end() :]
+        return body, False
+    ret_type = m.group(1)
+
+    lines = body.splitlines(keepends=True)
+    locals_idx = None
+    locals_val = 0
+    reg_idx = None
+    reg_val = 0
+    for i, ln in enumerate(lines):
+        s = ln.strip()
+        if s.startswith(".locals "):
+            locals_idx, locals_val = i, int(s.split()[1])
+            break
+        if s.startswith(".registers "):
+            reg_idx, reg_val = i, int(s.split()[1])
+            break
+
+    if locals_idx is not None:
+        if locals_val < 1:
+            lines[locals_idx] = "    .locals 1\n"
+        insert_at = locals_idx + 1
+        # Advance past .param / .annotation / .prologue / .line directives before first instruction
+        while insert_at < len(lines):
+            st = lines[insert_at].strip()
+            if st.startswith(".annotation "):
+                depth = 1
+                insert_at += 1
+                while insert_at < len(lines) and depth > 0:
+                    s2 = lines[insert_at].strip()
+                    if s2.startswith(".annotation "):
+                        depth += 1
+                    elif s2 == ".end annotation":
+                        depth -= 1
+                    insert_at += 1
+                continue
+            if st.startswith((".param ", ".prologue", ".line ", ".local ", ".restart ")) or st == "":
+                insert_at += 1
+                continue
+            break
+    elif reg_idx is not None:
+        # Convert .registers N to .locals (N - parameter_count), ensuring >= 1 local
+        params = 1 if " static " not in hdr else 0
+        for ch in re.search(r"\(((.*?))\)", hdr).group(1):
+            if ch == "J" or ch == "D":
+                params += 2
+            else:
+                params += 1
+        locals_count = max(1, reg_val - params)
+        lines[reg_idx] = f"    .locals {locals_count}\n"
+        insert_at = reg_idx + 1
+        while insert_at < len(lines):
+            st = lines[insert_at].strip()
+            if st.startswith((".param ", ".prologue", ".line ", ".local ")) or st == "":
+                insert_at += 1
+                continue
+            break
+    else:
+        return body, False
+
+    check = f"isAtLeast{min_api}"
+    insns = (
+        f"    invoke-static {{}}, Lagmod/Compat;->{check}()Z\n"
+        f"    move-result v0\n"
+        f"    if-nez v0, :agmod_ok_{label_id}\n"
+        f"    {return_insns(ret_type)}\n"
+        f"    :agmod_ok_{label_id}\n"
     )
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(s)
-    applied["MobileMainActivity.onCreate_splash"] = 1
 
-    # 2. Llr.smali -> onCreate: guard getOnBackInvokedDispatcher + Lcoh;->v
-    p = find_file("lr.smali")
-    if not p:
-        raise FileNotFoundError("lr.smali not found")
-    with open(p, "r", encoding="utf-8") as f:
-        s = f.read()
-    lr_pat = re.compile(
-        r"([ \t]*invoke-virtual \{([vp]\d+)\}, Llr;->h\(\)Lcoh;\n"
-        + GAP
-        + r"[ \t]*move-result-object ([vp]\d+)\n"
-        + GAP
-        + r"[ \t]*invoke-virtual \{\2\}, Llr;->getOnBackInvokedDispatcher\(\)Landroid/window/OnBackInvokedDispatcher;\n"
-        + GAP
-        + r"[ \t]*move-result-object [vp]\d+\n"
-        + GAP
-        + r"[ \t]*invoke-virtual \{[^}]+\}, Ljava/lang/Object;->getClass\(\)Ljava/lang/Class;\n"
-        + GAP
-        + r"[ \t]*invoke-virtual \{[^}]+\}, Lcoh;->v\(Landroid/window/OnBackInvokedDispatcher;\)V)"
-    )
-    m = lr_pat.search(s)
-    if not m:
-        raise RuntimeError("Failed to match OnBackInvoked block in lr.smali")
-    reg = m.group(3)
-    s = (
-        s[: m.start()]
-        + f"    invoke-static {{}}, Lagmod/Compat;->isAtLeast33()Z\n"
-        + f"    move-result {reg}\n"
-        + f"    if-eqz {reg}, :agmod_skip_lr_back\n"
-        + m.group(1)
-        + "\n    :agmod_skip_lr_back"
-        + s[m.end() :]
-    )
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(s)
-    applied["Llr.onCreate_back"] = 1
+    if "<init>" in hdr:
+        # For constructors, insert guard immediately AFTER super.<init> call
+        for i, ln in enumerate(lines):
+            if "invoke-direct" in ln and ";-><init>()V" in ln:
+                lines.insert(i + 1, insns)
+                return "".join(lines), True
+        # Fallback: after first invoke-direct
+        for i, ln in enumerate(lines):
+            if "invoke-direct" in ln and ";-><init>" in ln:
+                lines.insert(i + 1, insns)
+                return "".join(lines), True
+        return body, False
 
-    # 3. Lmd.smali -> a(Lgbj;Lgbc;)V: guard Llq->getOnBackInvokedDispatcher + Lcoh;->v
-    p = find_file("md.smali")
-    if not p:
-        raise FileNotFoundError("md.smali not found")
-    with open(p, "r", encoding="utf-8") as f:
-        s = f.read()
-    md_pat = re.compile(
-        r"([ \t]*iget-object ([vp]\d+), p0, Lmd;->a:Ljava/lang/Object;\n"
-        + GAP
-        + r"(?:[ \t]*check-cast [vp]\d+, Lcoh;\n" + GAP + r")?"
-        + r"[ \t]*iget-object [vp]\d+, p0, Lmd;->b:Ljava/lang/Object;\n"
-        + GAP
-        + r"(?:[ \t]*check-cast [vp]\d+, Llq;\n" + GAP + r")?"
-        + r"[ \t]*invoke-virtual \{[^}]+\}, Llq;->getOnBackInvokedDispatcher\(\)Landroid/window/OnBackInvokedDispatcher;\n"
-        + GAP
-        + r"[ \t]*move-result-object [vp]\d+\n"
-        + GAP
-        + r"[ \t]*invoke-virtual \{[^}]+\}, Ljava/lang/Object;->getClass\(\)Ljava/lang/Class;\n"
-        + GAP
-        + r"[ \t]*invoke-virtual \{[^}]+\}, Lcoh;->v\(Landroid/window/OnBackInvokedDispatcher;\)V)"
-    )
-    m = md_pat.search(s)
-    if not m:
-        raise RuntimeError("Failed to match OnBackInvoked block in md.smali")
-    reg = m.group(2)
-    s = (
-        s[: m.start()]
-        + f"    invoke-static {{}}, Lagmod/Compat;->isAtLeast33()Z\n"
-        + f"    move-result {reg}\n"
-        + f"    if-eqz {reg}, :agmod_skip_md_back\n"
-        + m.group(1)
-        + "\n    :agmod_skip_md_back"
-        + s[m.end() :]
-    )
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(s)
-    applied["Lmd.a_back"] = 1
-
-    # 4. Ldk.smali -> R(Window) and E()
-    p = find_file("dk.smali")
-    if not p:
-        raise FileNotFoundError("dk.smali not found")
-    with open(p, "r", encoding="utf-8") as f:
-        s = f.read()
-    dk_pat = re.compile(
-        r"([ \t]*invoke-virtual \{([vp]\d+)\}, Landroid/app/Activity;->getOnBackInvokedDispatcher\(\)Landroid/window/OnBackInvokedDispatcher;\n"
-        + GAP
-        + r"[ \t]*move-result-object ([vp]\d+)\n"
-        + GAP
-        + r"[ \t]*iput-object \3, p0, Ldk;->ac:Landroid/window/OnBackInvokedDispatcher;)"
-    )
-    m = dk_pat.search(s)
-    if not m:
-        raise RuntimeError("Failed to match getOnBackInvokedDispatcher in dk.smali")
-    reg = m.group(3)
-    s = (
-        s[: m.start()]
-        + f"    invoke-static {{}}, Lagmod/Compat;->isAtLeast33()Z\n"
-        + f"    move-result {reg}\n"
-        + f"    if-eqz {reg}, :agmod_skip_dk_back\n"
-        + m.group(1)
-        + "\n    :agmod_skip_dk_back"
-        + s[m.end() :]
-    )
-    s, c = guard_method_entry(s, r"\.method public final E\(\)V", "isAtLeast33", "return-void", "dk_e")
-    if c == 0:
-        s, c = guard_method_entry(s, r"\.method [^\n]* E\(\)V", "isAtLeast33", "return-void", "dk_e")
-    assert c > 0, "Failed to guard Ldk;->E()V"
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(s)
-    applied["Ldk.R_E_back"] = c
-
-    # 5. Toolbar.smali -> t()V
-    p = find_file("android/support/v7/widget/Toolbar.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c = guard_method_entry(s, r"\.method [^\n]* t\(\)V", "isAtLeast33", "return-void", "toolbar_t")
-        assert c > 0, "Failed to guard Toolbar;->t()V"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Toolbar.t"] = c
-
-    # 6. Lhny.smali -> e(Z)V
-    p = find_file("hny.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c = guard_method_entry(s, r"\.method [^\n]* e\(Z\)V", "isAtLeast33", "return-void", "hny_e")
-        assert c > 0, "Failed to guard Lhny;->e(Z)V"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Lhny.e"] = c
-
-    # 7. Lfke.smali -> onAttachedToWindow()V: nullify findOnBackInvokedDispatcher on API < 33
-    p = find_file("fke.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        fke_pat = re.compile(
-            r"([ \t]*invoke-virtual \{([vp]\d+)\}, [^\s]+->findOnBackInvokedDispatcher\(\)Landroid/window/OnBackInvokedDispatcher;\n"
-            + GAP
-            + r"[ \t]*move-result-object ([vp]\d+))"
-        )
-        m = fke_pat.search(s)
-        assert m, "Failed to match findOnBackInvokedDispatcher in fke.smali"
-        reg = m.group(3)
-        s = (
-            s[: m.start()]
-            + f"    invoke-static {{}}, Lagmod/Compat;->isAtLeast33()Z\n"
-            + f"    move-result {reg}\n"
-            + f"    if-eqz {reg}, :agmod_null_fke\n"
-            + m.group(1)
-            + f"\n    goto :agmod_done_fke\n    :agmod_null_fke\n    const/4 {reg}, 0x0\n    :agmod_done_fke"
-            + s[m.end() :]
-        )
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Lfke.onAttachedToWindow"] = 1
-
-    # 8. Layl.smali -> c(ZLandroid/view/View;)V: nullify getRootSurfaceControl on API < 33
-    p = find_file("ayl.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        ayl_pat = re.compile(
-            r"([ \t]*invoke-virtual \{([vp]\d+)\}, Landroid/view/View;->getRootSurfaceControl\(\)Landroid/view/AttachedSurfaceControl;\n"
-            + GAP
-            + r"[ \t]*move-result-object ([vp]\d+))"
-        )
-        m = ayl_pat.search(s)
-        assert m, "Failed to match getRootSurfaceControl in ayl.smali"
-        reg = m.group(3)
-        s = (
-            s[: m.start()]
-            + f"    invoke-static {{}}, Lagmod/Compat;->isAtLeast33()Z\n"
-            + f"    move-result {reg}\n"
-            + f"    if-eqz {reg}, :agmod_null_ayl\n"
-            + m.group(1)
-            + f"\n    goto :agmod_done_ayl\n    :agmod_null_ayl\n    const/4 {reg}, 0x0\n    :agmod_done_ayl"
-            + s[m.end() :]
-        )
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Layl.c"] = 1
-
-    # 9. Lqgh.smali -> <init>: guard getAttributionSource() + Lqmw;-><init> on API < 31
-    p = find_file("qgh.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        qgh_pat = re.compile(
-            r"([ \t]*invoke-virtual \{([vp]\d+)\}, Landroid/content/Context;->getAttributionSource\(\)Landroid/content/AttributionSource;\n"
-            + GAP
-            + r"[ \t]*move-result-object ([vp]\d+)\n"
-            + GAP
-            + r"[ \t]*new-instance ([vp]\d+), Lqmw;\n"
-            + GAP
-            + r"[ \t]*invoke-direct \{\4, \3\}, Lqmw;-><init>\(Landroid/content/AttributionSource;\)V\n"
-            + GAP
-            + r"[ \t]*iput-object \4, p0, Lqgh;->d:Lqmw;)"
-        )
-        m = qgh_pat.search(s)
-        assert m, "Failed to match getAttributionSource in qgh.smali"
-        reg = m.group(3)
-        s = (
-            s[: m.start()]
-            + f"    invoke-static {{}}, Lagmod/Compat;->isAtLeast31()Z\n"
-            + f"    move-result {reg}\n"
-            + f"    if-eqz {reg}, :agmod_skip_attr\n"
-            + m.group(1)
-            + "\n    :agmod_skip_attr"
-            + s[m.end() :]
-        )
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Lqgh.<init>"] = 1
-
-    # 10. Leib.smali -> n(Legl;)V (RenderEffect API 31)
-    p = find_file("eib.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c = guard_method_entry(s, r"\.method [^\n]* n\(Legl;\)V", "isAtLeast31", "return-void", "eib_n")
-        assert c > 0, "Failed to guard Leib;->n(Legl;)V"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Leib.n"] = c
-
-    # 11. Levh.smali -> k(Display, I)Lfrx; (RoundedCorner API 31)
-    p = find_file("evh.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c = guard_method_entry(s, r"\.method [^\n]* k\(Landroid/view/Display;I\)Lfrx;", "isAtLeast31", "const/4 v0, 0x0\n    return-object v0", "evh_k")
-        assert c > 0, "Failed to guard Levh;->k"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Levh.k"] = c
-
-    # 12. BottomSheetBehavior.smali -> aM()F and ba(FLandroid/view/RoundedCorner;)F
-    p = find_file("com/google/android/material/bottomsheet/BottomSheetBehavior.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c1 = guard_method_entry(s, r"\.method [^\n]* aM\(\)F", "isAtLeast31", "const/4 v0, 0x0\n    return v0", "bs_am")
-        s, c2 = guard_method_entry(s, r"\.method [^\n]* ba\(FLandroid/view/RoundedCorner;\)F", "isAtLeast31", "return p1", "bs_ba")
-        assert c1 > 0 and c2 > 0, f"Failed to guard BottomSheetBehavior ({c1}, {c2})"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["BottomSheetBehavior.aM_ba"] = c1 + c2
-
-    # 13. Leuf.smali -> onScrollCaptureSearch & Leyg.smali -> onScrollCaptureStart (API 31)
-    p = find_file("euf.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c = guard_method_entry(s, r"\.method [^\n]* onScrollCaptureSearch\(Landroid/graphics/Rect;Landroid/graphics/Point;Ljava/util/function/Consumer;\)V", "isAtLeast31", "return-void", "euf_sc")
-        assert c > 0, "Failed to guard Leuf;->onScrollCaptureSearch"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Leuf.onScrollCaptureSearch"] = c
-
-    p = find_file("eyg.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c = guard_method_entry(s, r"\.method [^\n]* onScrollCaptureStart\(Landroid/view/ScrollCaptureSession;Landroid/os/CancellationSignal;Ljava/lang/Runnable;\)V", "isAtLeast31", "return-void", "eyg_sc")
-        assert c > 0, "Failed to guard Leyg;->onScrollCaptureStart"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Leyg.onScrollCaptureStart"] = c
-
-    # 14. Lgtc.smali -> a(MediaCodec)V and b(I)V (LoudnessCodecController API 35)
-    p = find_file("gtc.smali")
-    if p:
-        with open(p, "r", encoding="utf-8") as f:
-            s = f.read()
-        s, c1 = guard_method_entry(s, r"\.method [^\n]* a\(Landroid/media/MediaCodec;\)V", "isAtLeast35", "return-void", "gtc_a")
-        s, c2 = guard_method_entry(s, r"\.method [^\n]* b\(I\)V", "isAtLeast35", "return-void", "gtc_b")
-        assert c1 > 0 and c2 > 0, f"Failed to guard Lgtc ({c1}, {c2})"
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(s)
-        applied["Lgtc.a_b"] = c1 + c2
-
-    return applied
+    lines.insert(insert_at, insns)
+    return "".join(lines), True
 
 
 def main():
@@ -511,30 +315,52 @@ def main():
     args = parser.parse_args()
 
     global_stats = {}
-    file_count = 0
+    guard_stats = {}
+    label_id = 0
+
     for d in args.smali_dirs:
         for root, _dirs, files in os.walk(d):
             for fn in files:
-                if not fn.endswith(".smali"):
-                    continue
-                if fn.startswith("Compat"):
+                if not fn.endswith(".smali") or fn.startswith("Compat"):
                     continue
                 path = os.path.join(root, fn)
                 with open(path, "r", encoding="utf-8") as f:
                     orig = f.read()
-                patched = replace_global_invokes(orig, global_stats)
-                if patched != orig:
-                    with open(path, "w", encoding="utf-8") as f:
-                        f.write(patched)
-                    file_count += 1
 
-    specific_stats = patch_specific_files(args.smali_dirs)
-    print(f"[patch_smali] Modified {file_count} files with global Compat replacements:")
+                text = replace_global_invokes(orig, global_stats)
+                blocks = split_methods(text)
+                changed = text != orig
+                new_text = text
+                offset = 0
+
+                for start, end, hdr, body in blocks:
+                    best_api = None
+                    for api, sigs in UNSAFE_APIS.items():
+                        if any(sig in body for sig in sigs):
+                            best_api = api if best_api is None else max(best_api, api)
+                    if best_api is None:
+                        continue
+                    if "Lagmod/Compat;->isAtLeast" in body:
+                        continue
+                    label_id += 1
+                    patched_body, ok = patch_method(body, hdr, best_api, label_id)
+                    if ok:
+                        abs_start = offset + start
+                        abs_end = offset + end
+                        new_text = new_text[:abs_start] + patched_body + new_text[abs_end:]
+                        offset += len(patched_body) - len(body)
+                        key = f"API{best_api}"
+                        guard_stats[key] = guard_stats.get(key, 0) + 1
+                        changed = True
+
+                if changed:
+                    with open(path, "w", encoding="utf-8") as f:
+                        f.write(new_text)
+
+    print(f"[patch_smali_api30] Global Compat replacements:")
     for k, v in sorted(global_stats.items()):
         print(f"  {v:3d}x {k}")
-    print("[patch_smali] Specific block/method guards applied:")
-    for k, v in sorted(specific_stats.items()):
-        print(f"  {v:3d}x {k}")
+    print(f"[patch_smali_api30] Method-level SDK_INT guards: {guard_stats}")
 
 
 if __name__ == "__main__":

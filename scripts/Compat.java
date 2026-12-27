@@ -43,6 +43,13 @@ public final class Compat {
         return Build.VERSION.SDK_INT >= 35;
     }
 
+    public static Object getSystemService(Context ctx, String name) {
+        if ("media_metrics".equals(name) && Build.VERSION.SDK_INT < 31) {
+            return null;
+        }
+        return ctx.getSystemService(name);
+    }
+
     public static Object packageInfoFlagsOf(long flags) {
         if (Build.VERSION.SDK_INT >= 33) {
             return Api33.packageInfoFlagsOf(flags);
