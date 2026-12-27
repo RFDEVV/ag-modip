@@ -28,8 +28,13 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update -y && sudo apt-get install -y apktool
-          echo "BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)" >> $GITHUB_ENV
+          # pin build-tools 34.0.0 (aapt2 lenient on private android: refs, matches original build)
+          mkdir -p $ANDROID_HOME/build-tools/34.0.0
+          wget -q https://dl.google.com/android/repository/build-tools_r34.0.0-linux.zip -O /tmp/bt.zip
+          unzip -q /tmp/bt.zip -d $ANDROID_HOME/build-tools/34.0.0/
+          echo "BUILD_TOOLS=$ANDROID_HOME/build-tools/34.0.0" >> $GITHUB_ENV
           echo "build-tools: $BUILD_TOOLS"
+          $BUILD_TOOLS/aapt2 version
 
       - name: Install Trivy (security scanner)
         run: |
@@ -73,7 +78,11 @@ jobs:
 
       - name: Rebuild APK
         run: |
-          _JAVA_OPTIONS="-Xmx7g" apktool b decoded_base -o rebuilt/base.apk --use-aapt2
+          set -e
+          # build-tools 34.0.0 aapt2 accepts private android: refs (matches original targetSdk 34 build)
+          _JAVA_OPTIONS="-Xmx7g" apktool b decoded_base -o rebuilt/base.apk --use-aapt2 \
+            --aapt "$BUILD_TOOLS/aapt2"
+          echo "rebuilt/base.apk size: $(stat -c %s rebuilt/base.apk 2>/dev/null || echo 'not found')"
 
       - name: Create debug keystore
         run: |
