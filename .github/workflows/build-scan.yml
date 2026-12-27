@@ -113,6 +113,9 @@ jobs:
           python3 scripts/patch_smali_pass2.py \
             --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
             --audit-json build/audit_pass1.json
+          python3 scripts/patch_smali_pass3.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
+            --audit-json build/audit_pass1.json
           for dir in build/smali/classes*; do
             name=$(basename "$dir")
             echo "Reassembling $name pass2..."
