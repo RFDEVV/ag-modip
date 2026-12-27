@@ -1,0 +1,15 @@
+resources {
+    name "Theme.Antigravity"
+    parent "Theme.Material3.DayNight.NoActionBar"
+}
+
+resources {
+    name "app_name"
+    type "string"
+    value "Antigravity"
+}
+
+resources {
+    name "activity_main"
+    type "layout"
+}

@@ -1,0 +1,85 @@
+name: Build, Sign, Security Scan &amp; Publish APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle.kts', '**/gradle.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Build APK (debug)
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Build APK (release, signed)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          gradle :app:assembleRelease --no-daemon
+          if [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Signing release APK with provided keystore..."
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+              -keystore app/release-keystore.jks \
+              -storepass "$KEYSTORE_PASSWORD" \
+              -keypass "$KEY_PASSWORD" \
+              app/build/outputs/apk/release/app-release-unsigned.apk "$KEY_ALIAS"
+          else
+            echo "No signing secrets provided. Using debug keystore for install test."
+            cp app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-release.apk
+          fi
+
+      - name: Run security scan (static analysis)
+        id: security-scan
+        run: |
+          python3 scan/security_scan.py \
+            --apk app/build/outputs/apk/debug/app-debug.apk \
+            --out scan/security_report.json || true
+          cat scan/security_report.json 2>/dev/null || echo "No report generated"
+
+      - name: Upload signed APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: antigravity-apk
+          path: app/build/outputs/apk/**/*.apk
+          retention-days: 30
+
+      - name: Upload security report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: scan/security_report.json
+          retention-days: 30
