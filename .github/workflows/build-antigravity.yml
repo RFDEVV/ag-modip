@@ -27,11 +27,11 @@ jobs:
 
       - name: Install build tools
         run: |
-          sudo DEBIAN_FRONTEND=noninteractive apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends apktool || true
-          # needrestart gagal di container GitHub Actions; paket tetap terinstall, jangan fail step
-          true
+          # disable needrestart entirely in this container so post-install service restart never fails the step
+          export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none
+          sudo apt-get remove -y needrestart || true
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get install -y --no-install-recommends apktool || true
           # pin build-tools 34.0.0 (aapt2 lenient on private android: refs, matches original build)
-          mkdir -p $ANDROID_HOME/build-tools/34.0.0
           wget -q https://dl.google.com/android/repository/build-tools_r34.0.0-linux.zip -O /tmp/bt.zip
           unzip -q /tmp/bt.zip -d $ANDROID_HOME/build-tools/34.0.0/
           echo "BUILD_TOOLS=$ANDROID_HOME/build-tools/34.0.0" >> $GITHUB_ENV
@@ -40,10 +40,10 @@ jobs:
 
       - name: Install Trivy (security scanner)
         run: |
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y wget apt-transport-https gnupg lsb-release || true
-          wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor -o /usr/share/keyrings/trivy.gpg
-          echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/trivy.list
-          sudo DEBIAN_FRONTEND=noninteractive apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y trivy || true
+          export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none
+          sudo apt-get remove -y needrestart || true
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get install -y wget apt-transport-https gnupg lsb-release || true
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get install -y trivy || true
 
       - name: Trivy filesystem scan (APK source)
         run: |
