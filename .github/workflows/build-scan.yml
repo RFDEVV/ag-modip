@@ -106,6 +106,22 @@ jobs:
             --apk build/patched_manifest.apk \
             --dex-dir build/patched_dex \
             --out build/unaligned.apk
+          python3 scripts/api30_audit.py \
+            --apk build/unaligned.apk \
+            --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar" \
+            --out build/audit_pass1.json || true
+          python3 scripts/patch_smali_pass2.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
+            --audit-json build/audit_pass1.json
+          for dir in build/smali/classes*; do
+            name=$(basename "$dir")
+            echo "Reassembling $name pass2..."
+            java -jar /tmp/smali.jar a "$dir" -o "build/patched_dex/$name.dex"
+          done
+          python3 scripts/replace_dex.py \
+            --apk build/patched_manifest.apk \
+            --dex-dir build/patched_dex \
+            --out build/unaligned.apk
 
       - name: Audit patched DEX against Android 11 (API 30)
         run: |
