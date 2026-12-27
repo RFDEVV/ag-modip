@@ -27,11 +27,13 @@ jobs:
 
       - name: Install build tools
         run: |
-          # disable needrestart entirely in this container so post-install service restart never fails the step
-          export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none
-          sudo apt-get remove -y needrestart || true
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get install -y --no-install-recommends apktool || true
+          # ambil binary apktool resmi dari GitHub release (hindari apt-get + needrestart exit 8 di container GA)
+          wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.7.0/apktool -O /usr/local/bin/apktool
+          wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.7.0/apktool.jar -O /usr/local/bin/apktool.jar
+          chmod +x /usr/local/bin/apktool
+          apktool --version
           # pin build-tools 34.0.0 (aapt2 lenient on private android: refs, matches original build)
+          mkdir -p $ANDROID_HOME/build-tools/34.0.0
           wget -q https://dl.google.com/android/repository/build-tools_r34.0.0-linux.zip -O /tmp/bt.zip
           unzip -q /tmp/bt.zip -d $ANDROID_HOME/build-tools/34.0.0/
           echo "BUILD_TOOLS=$ANDROID_HOME/build-tools/34.0.0" >> $GITHUB_ENV
@@ -40,13 +42,11 @@ jobs:
 
       - name: Install Trivy (security scanner)
         run: |
-          export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none
-          sudo apt-get remove -y needrestart || true
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get install -y wget apt-transport-https gnupg lsb-release || true
-          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=none apt-get install -y trivy || true
-
-      - name: Trivy filesystem scan (APK source)
-        run: |
+          # download trivy binary langsung (hindari apt-get + needrestart exit 8 di container GA)
+          wget -q https://github.com/aquasecurity/trivy/releases/download/v0.57.0/trivy_0.57.0_linux_amd64.tar.gz -O /tmp/trivy.tar.gz
+          tar -xzf /tmp/trivy.tar.gz -C /tmp
+          sudo install -m 0755 /tmp/trivy /usr/local/bin/trivy
+          trivy --version
           trivy fs --exit-code 0 --severity HIGH,CRITICAL apk_source/ || true
           trivy fs --format json -o trivy-report.json apk_source/ || true
 
@@ -65,7 +65,7 @@ jobs:
       - name: Patch minSdk 34 -> 33
         run: |
           sed -i -E "s/(minSdkVersion:[[:space:]]*)'?[0-9]+'?/\1'33'/" decoded_base/apktool.yml
-          sed -i -E 's/minSdkVersion="[0-9]+"/minSdkVersion="33"/g' decoded_base/AndroidManifest.xml
+          sed -i -E 's/minSdkVersion="[0-9]+"//minSdkVersion="33"/g' decoded_base/AndroidManifest.xml
           # aapt rejects $ in res file names — rename $ -> _dollar_
           find decoded_base/res -name '$*' | while read f; do
             dest="${f%/*}/_dollar_$(basename "${f#*\$}")"
@@ -149,6 +149,3 @@ jobs:
             antigravity_android13.apk
             antigravity_android13_all.apks
           retention-days: 7
-
-
-
