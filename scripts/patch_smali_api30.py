@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Backport Android 12-15 framework API calls in Smali to Android 11 (API 30).
+"""Patch disassembled Smali (API 30 target) for Android 11 compatibility.
 
-1. Replace framework API 33/34 invokes with Lagmod/Compat shims (internal SDK_INT checks).
-2. Insert SDK_INT early-return guards in any method that still calls a framework API
-   unavailable on API 30, using the method's return descriptor for safe returns.
+- Redirect high-level framework API calls to Lagmod/Compat where a real backport exists.
+- For every remaining method referencing an Android framework class/method/field absent
+  in API 30 android.jar, insert an SDK_INT early-return guard. This prevents
+  NoSuchMethodError/NoClassDefFoundError on Android 11 while preserving full
+  functionality on Android 12+ (where the original code runs unmodified).
 """
 
 import argparse
 import os
 import re
+import struct
+import zipfile
 
 GLOBAL_INVOKE_REPLACEMENTS = [
     (
@@ -133,44 +137,115 @@ GLOBAL_INVOKE_REPLACEMENTS = [
     ),
 ]
 
-# Unsafe framework APIs still needing a method-level SDK_INT guard, mapped to min API.
-UNSAFE_APIS = {
-    31: [
-        "Lcv;->getSplashScreen()",
-        "Landroid/window/SplashScreen;->setOnExitAnimationListener(",
-        "Landroid/graphics/RenderEffect;->createOffsetEffect(",
-        "Landroid/graphics/RenderEffect;->createBlurEffect(",
-        "Landroid/graphics/RenderNode;->setRenderEffect(",
-        "Landroid/view/Display;->getRoundedCorner(",
-        "Landroid/view/WindowInsets;->getRoundedCorner(",
-        "Landroid/view/RoundedCorner;->",
-        "Landroid/view/ScrollCaptureTarget;",
-        "Landroid/view/ScrollCaptureSession;->getSurface(",
-        "Landroid/content/Context;->getAttributionSource(",
-        "Landroid/view/View;->getRootSurfaceControl(",
-        "Landroid/view/AttachedSurfaceControl;->applyTransactionOnDraw(",
-        "Lami$$ExternalSyntheticApiModelOutline0;->",
-        "Laco$$ExternalSyntheticApiModelOutline0;->",
-        "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->aM()F",
-        "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ba(",
-        "Landroid/media/metrics/MediaMetricsManager;",
-    ],
-    33: [
-        "Lcoh;->v(Landroid/window/OnBackInvokedDispatcher;)V",
-        "Landroid/app/Activity;->getOnBackInvokedDispatcher(",
-        "Landroid/view/View;->findOnBackInvokedDispatcher(",
-        "Landroid/window/OnBackInvokedDispatcher;->",
-        "Landroid/content/pm/PackageManager;->getInstallSourceInfo(",
-        "Landroid/content/pm/InstallSourceInfo;->",
-        "Landroid/content/pm/PackageManager;->getInstallerPackageName(",
-    ],
-    35: [
-        "Laci$$ExternalSyntheticApiModelOutline0;->m(",
-        "Landroid/media/LoudnessCodecController;",
-    ],
-}
 
-METHOD_RE = re.compile(r"^\.method\s+(.*)$", re.MULTILINE)
+def parse_classfile(data: bytes):
+    pos = 8
+    cp_count = struct.unpack_from(">H", data, pos)[0]
+    pos += 2
+    cp = [None] * cp_count
+    i = 1
+    while i < cp_count:
+        tag = data[pos]
+        pos += 1
+        if tag == 1:
+            ln = struct.unpack_from(">H", data, pos)[0]
+            pos += 2
+            cp[i] = ("Utf8", data[pos : pos + ln].decode("utf-8", "replace"))
+            pos += ln
+        elif tag in (3, 4):
+            pos += 4
+        elif tag in (5, 6):
+            pos += 8
+            i += 1
+        elif tag in (7, 8, 16, 19, 20):
+            cp[i] = (tag, struct.unpack_from(">H", data, pos)[0])
+            pos += 2
+        elif tag in (9, 10, 11, 12, 17, 18):
+            cp[i] = (tag, *struct.unpack_from(">HH", data, pos))
+            pos += 4
+        elif tag == 15:
+            pos += 3
+        else:
+            raise ValueError(f"Unknown CP tag {tag}")
+        i += 1
+
+    def utf8(idx):
+        return cp[idx][1] if cp[idx] and cp[idx][0] == "Utf8" else ""
+
+    def cls_name(idx):
+        return utf8(cp[idx][1]) if idx and cp[idx] else None
+
+    _acc, this_cls, super_cls = struct.unpack_from(">HHH", data, pos)
+    pos += 6
+    ifaces_count = struct.unpack_from(">H", data, pos)[0]
+    pos += 2
+    ifaces = []
+    for _ in range(ifaces_count):
+        ifaces.append(cls_name(struct.unpack_from(">H", data, pos)[0]))
+        pos += 2
+
+    def skip_attrs(p):
+        ac = struct.unpack_from(">H", data, p)[0]
+        p += 2
+        for _ in range(ac):
+            _aname, alen = struct.unpack_from(">HI", data, p)
+            p += 6 + alen
+        return p
+
+    fields = set()
+    fcount = struct.unpack_from(">H", data, pos)[0]
+    pos += 2
+    for _ in range(fcount):
+        _facc, fn, fd = struct.unpack_from(">HHH", data, pos)
+        pos += 6
+        fields.add((utf8(fn), utf8(fd)))
+        pos = skip_attrs(pos)
+
+    methods = set()
+    mcount = struct.unpack_from(">H", data, pos)[0]
+    pos += 2
+    for _ in range(mcount):
+        _macc, mn, md = struct.unpack_from(">HHH", data, pos)
+        pos += 6
+        methods.add((utf8(mn), utf8(md)))
+        pos = skip_attrs(pos)
+
+    return cls_name(this_cls), cls_name(super_cls), ifaces, fields, methods
+
+
+def load_api30(jar_path: str):
+    classes = {}
+    with zipfile.ZipFile(jar_path, "r") as z:
+        for name in z.namelist():
+            if name.endswith(".class"):
+                c, s, ifs, f, m = parse_classfile(z.read(name))
+                if c:
+                    classes[c] = {"super": s, "ifaces": ifs, "fields": f, "methods": m}
+
+    rm, rf = {}, {}
+
+    def resolve(c, visited):
+        if c in rm:
+            return rm[c], rf[c]
+        if c in visited or c not in classes:
+            return set(), set()
+        visited.add(c)
+        info = classes[c]
+        ms, fs = set(info["methods"]), set(info["fields"])
+        if info["super"]:
+            a, b = resolve(info["super"], visited)
+            ms |= a
+            fs |= b
+        for x in info["ifaces"]:
+            a, b = resolve(x, visited)
+            ms |= a
+            fs |= b
+        rm[c], rf[c] = ms, fs
+        return ms, fs
+
+    for c in list(classes):
+        resolve(c, set())
+    return classes, rm, rf
 
 
 def replace_global_invokes(text: str, stats: dict) -> str:
@@ -204,34 +279,60 @@ def return_insns(ret_type: str) -> str:
 
 
 def split_methods(text: str):
-    """Return list of (start, end, header_line, body) for each .method ... .end method block."""
     starts = [m.start() for m in re.finditer(r"^\.method\s", text, re.MULTILINE)]
     ends = [m.start() for m in re.finditer(r"^\.end method\s*$", text, re.MULTILINE)]
     blocks = []
     for s in starts:
         e = next((x for x in ends if x > s), len(text))
         e = text.find("\n", e)
-        if e == -1:
-            e = len(text)
-        else:
-            e += 1
+        e = len(text) if e == -1 else e + 1
         hdr = text[s : text.find("\n", s)]
         blocks.append((s, e, hdr, text[s:e]))
     return blocks
 
 
-def patch_method(body: str, hdr: str, min_api: int, label_id: int) -> tuple[str, bool]:
-    """Insert SDK_INT guard into one smali method body."""
+def min_api_for_body(body: str, api30_classes, api30_methods, api30_fields) -> int:
+    """Compute minimum Android API required by all framework refs in smali body."""
+    missing_api = 0
+    # Method references: Linvoke-*/{...}, Lpkg/Class;->method(params)ret
+    for m in re.finditer(r"L(android/[\w/$]+);->([\w$]+)\(([^)]*)\)(\S+)", body):
+        cls = m.group(1)
+        if cls.startswith(("android/support/", "androidx/")):
+            continue
+        name, params, ret = m.group(2), m.group(3), m.group(4)
+        if cls not in api30_classes:
+            missing_api = max(missing_api, 31)
+        elif (name, f"({params}){ret}") not in api30_methods[cls]:
+            missing_api = max(missing_api, 31)
+    # Field references: Lpkg/Class;->field:Type
+    for m in re.finditer(r"L(android/[\w/$]+);->([\w$]+):(\S+)", body):
+        cls = m.group(1)
+        if cls.startswith(("android/support/", "androidx/")):
+            continue
+        name, ftype = m.group(2), m.group(3)
+        if cls not in api30_classes:
+            missing_api = max(missing_api, 31)
+        elif (name, ftype) not in api30_fields[cls]:
+            missing_api = max(missing_api, 31)
+    # Type references: new-instance, check-cast, const-class, .local, .param etc.
+    for m in re.finditer(r"\bL(android/[\w/$]+);", body):
+        cls = m.group(1)
+        if cls.startswith(("android/support/", "androidx/")):
+            continue
+        if cls not in api30_classes:
+            missing_api = max(missing_api, 31)
+    return missing_api
+
+
+def patch_method(body: str, hdr: str, min_api: int, label_id: int):
     m = re.match(r"\.method\s+[^\n]*\)([^\s]+)", hdr)
     if not m:
         return body, False
     ret_type = m.group(1)
 
     lines = body.splitlines(keepends=True)
-    locals_idx = None
-    locals_val = 0
-    reg_idx = None
-    reg_val = 0
+    locals_idx, locals_val = None, 0
+    reg_idx, reg_val = None, 0
     for i, ln in enumerate(lines):
         s = ln.strip()
         if s.startswith(".locals "):
@@ -245,7 +346,6 @@ def patch_method(body: str, hdr: str, min_api: int, label_id: int) -> tuple[str,
         if locals_val < 1:
             lines[locals_idx] = "    .locals 1\n"
         insert_at = locals_idx + 1
-        # Advance past .param / .annotation / .prologue / .line directives before first instruction
         while insert_at < len(lines):
             st = lines[insert_at].strip()
             if st.startswith(".annotation "):
@@ -264,19 +364,17 @@ def patch_method(body: str, hdr: str, min_api: int, label_id: int) -> tuple[str,
                 continue
             break
     elif reg_idx is not None:
-        # Convert .registers N to .locals (N - parameter_count), ensuring >= 1 local
-        params = 1 if " static " not in hdr else 0
-        for ch in re.search(r"\(((.*?))\)", hdr).group(1):
-            if ch == "J" or ch == "D":
-                params += 2
-            else:
-                params += 1
+        params = 0 if " static " in hdr else 1
+        mparams = re.search(r"\(((.*?))\)", hdr)
+        if mparams:
+            for ch in mparams.group(1):
+                params += 2 if ch in "JD" else 1
         locals_count = max(1, reg_val - params)
         lines[reg_idx] = f"    .locals {locals_count}\n"
         insert_at = reg_idx + 1
         while insert_at < len(lines):
             st = lines[insert_at].strip()
-            if st.startswith((".param ", ".prologue", ".line ", ".local ")) or st == "":
+            if st.startswith((".param ", ".prologue", ".line ", ".local ", ".restart ")) or st == "":
                 insert_at += 1
                 continue
             break
@@ -293,12 +391,6 @@ def patch_method(body: str, hdr: str, min_api: int, label_id: int) -> tuple[str,
     )
 
     if "<init>" in hdr:
-        # For constructors, insert guard immediately AFTER super.<init> call
-        for i, ln in enumerate(lines):
-            if "invoke-direct" in ln and ";-><init>()V" in ln:
-                lines.insert(i + 1, insns)
-                return "".join(lines), True
-        # Fallback: after first invoke-direct
         for i, ln in enumerate(lines):
             if "invoke-direct" in ln and ";-><init>" in ln:
                 lines.insert(i + 1, insns)
@@ -312,7 +404,11 @@ def patch_method(body: str, hdr: str, min_api: int, label_id: int) -> tuple[str,
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--smali-dirs", nargs="+", required=True)
+    parser.add_argument("--android-jar", required=True)
     args = parser.parse_args()
+
+    api30_classes, api30_methods, api30_fields = load_api30(args.android_jar)
+    print(f"[patch_smali] Loaded {len(api30_classes)} API30 classes")
 
     global_stats = {}
     guard_stats = {}
@@ -334,22 +430,21 @@ def main():
                 offset = 0
 
                 for start, end, hdr, body in blocks:
-                    best_api = None
-                    for api, sigs in UNSAFE_APIS.items():
-                        if any(sig in body for sig in sigs):
-                            best_api = api if best_api is None else max(best_api, api)
-                    if best_api is None:
-                        continue
                     if "Lagmod/Compat;->isAtLeast" in body:
                         continue
+                    need_api = min_api_for_body(body, api30_classes, api30_methods, api30_fields)
+                    if need_api == 0:
+                        continue
+                    if need_api > 35:
+                        # array data payloads / false positives -> cap to 35
+                        need_api = 35
                     label_id += 1
-                    patched_body, ok = patch_method(body, hdr, best_api, label_id)
+                    patched_body, ok = patch_method(body, hdr, need_api, label_id)
                     if ok:
-                        abs_start = offset + start
-                        abs_end = offset + end
+                        abs_start, abs_end = offset + start, offset + end
                         new_text = new_text[:abs_start] + patched_body + new_text[abs_end:]
                         offset += len(patched_body) - len(body)
-                        key = f"API{best_api}"
+                        key = f"API{need_api}"
                         guard_stats[key] = guard_stats.get(key, 0) + 1
                         changed = True
 
@@ -357,10 +452,10 @@ def main():
                     with open(path, "w", encoding="utf-8") as f:
                         f.write(new_text)
 
-    print(f"[patch_smali_api30] Global Compat replacements:")
+    print(f"[patch_smali] Global Compat replacements:")
     for k, v in sorted(global_stats.items()):
         print(f"  {v:3d}x {k}")
-    print(f"[patch_smali_api30] Method-level SDK_INT guards: {guard_stats}")
+    print(f"[patch_smali] Method-level SDK_INT guards: {guard_stats}")
 
 
 if __name__ == "__main__":

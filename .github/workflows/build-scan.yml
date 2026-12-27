@@ -86,7 +86,8 @@ jobs:
           cp -r build/compat_smali/* build/smali/classes4/
 
           python3 scripts/patch_smali_api30.py \
-            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
+            --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar"
 
           for dir in build/smali/classes*; do
             name=$(basename "$dir")
