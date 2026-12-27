@@ -1,18 +1,18 @@
-name: Build, Sign, Security Scan & Publish APK
+name: Convert, Patch Android 11, Security Scan & Release APK
 
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
 
 permissions:
   contents: write
-  packages: write
 
 jobs:
-  build-scan:
+  convert-scan-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -24,88 +24,132 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
+      - name: Set up Android Build-Tools 34.0.0
         run: |
-          mkdir -p $HOME/android-sdk/cmdline-tools
+          mkdir -p "$HOME/android-sdk/cmdline-tools"
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdline-tools.zip
-          unzip -q /tmp/cmdline-tools.zip -d $HOME/android-sdk/cmdline-tools
-          mv $HOME/android-sdk/cmdline-tools/cmdline-tools $HOME/android-sdk/cmdline-tools/latest
-          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> $GITHUB_ENV
-          echo "ANDROID_HOME=$HOME/android-sdk" >> $GITHUB_ENV
-          yes | $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/android-sdk "platform-tools" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          unzip -q /tmp/cmdline-tools.zip -d "$HOME/android-sdk/cmdline-tools"
+          mv "$HOME/android-sdk/cmdline-tools/cmdline-tools" "$HOME/android-sdk/cmdline-tools/latest"
+          yes | "$HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$HOME/android-sdk" "build-tools;34.0.0" >/dev/null
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> "$GITHUB_ENV"
+          echo "BUILD_TOOLS=$HOME/android-sdk/build-tools/34.0.0" >> "$GITHUB_ENV"
 
-      - name: Cache Gradle
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle.kts', '**/gradle.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
+      - name: Download APKEditor
+        run: |
+          wget -q https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar -O /tmp/APKEditor.jar
+          test -s /tmp/APKEditor.jar
 
-      - name: Build APK (debug)
-        run: gradle :app:assembleDebug --no-daemon
+      - name: Extract split APKs and merge into standalone APK
+        run: |
+          mkdir -p build/splits
+          python3 -c '
+          import zipfile, os
+          with zipfile.ZipFile("antigravity_original.apkm") as z:
+              for n in z.namelist():
+                  if n.endswith(".apk"):
+                      z.extract(n, "build/splits")
+                      print("Extracted:", n)
+          '
+          java -jar /tmp/APKEditor.jar m -i build/splits -o build/merged.apk
+          ls -lh build/merged.apk
+
+      - name: Lower minSdkVersion to Android 11 (API 30) and prep resources
+        run: |
+          python3 scripts/patch_apkm.py \
+            --input build/merged.apk \
+            --output build/unaligned.apk \
+            --min-sdk 30
+
+      - name: Zipalign APK (4-byte & 4096-byte page alignment)
+        run: |
+          "$BUILD_TOOLS/zipalign" -p -f 4 build/unaligned.apk build/aligned.apk
+
+      - name: Sign APK (v1 + v2 + v3 schemes for Android 11+)
         env:
-          ANDROID_SDK_ROOT: $HOME/android-sdk
-
-      - name: Generate keystore (if secrets provided)
-        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        if: env.KEYSTORE_PASSWORD != '' && env.KEY_ALIAS != '' && env.KEY_PASSWORD != ''
         run: |
-          keytool -genkeypair -v -keystore app/release-keystore.jks -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" -dname "CN=Antigravity, O=Antigravity, C=US"
-
-      - name: Build APK (release, signed)
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          gradle :app:assembleRelease --no-daemon
-          if [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
-            echo "Signing release APK with provided keystore..."
-            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
-              -keystore app/release-keystore.jks \
+          KS_PATH="build/release.jks"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Using repository signing keystore from secrets..."
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KS_PATH"
+          else
+            echo "Generating CI release keystore..."
+            KEY_ALIAS="${KEY_ALIAS:-agmodip}"
+            KEYSTORE_PASSWORD="${KEYSTORE_PASSWORD:-agmodip123456}"
+            KEY_PASSWORD="${KEY_PASSWORD:-agmodip123456}"
+            keytool -genkeypair -noprompt \
+              -keystore "$KS_PATH" \
+              -alias "$KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$KEYSTORE_PASSWORD" \
               -keypass "$KEY_PASSWORD" \
-              app/build/outputs/apk/release/app-release-unsigned.apk "$KEY_ALIAS"
-          else
-            echo "No signing secrets provided. Using debug keystore for install test."
-            cp app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-release.apk
+              -dname "CN=AG-Modip, O=Community, C=ID"
           fi
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          files: app/build/outputs/apk/**/*.apk
-          name: Release ${{ github.ref_name }}
-          tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
+          OUT_APK="build/Antigravity-2026.12.18.1048586977-arm64-android11.apk"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KS_PATH" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" \
+            --key-pass "pass:$KEY_PASSWORD" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$OUT_APK" \
+            build/aligned.apk
 
-      - name: Run security scan (static analysis)
-        id: security-scan
+          rm -f "$KS_PATH"
+
+      - name: Verify APK alignment, signatures, and Android 11 badging
         run: |
-          python3 scan/security_scan.py \
-            --apk app/build/outputs/apk/debug/app-debug.apk \
-            --out scan/security_report.json || true
-          cat scan/security_report.json 2>/dev/null || echo "No report generated"
+          OUT_APK="build/Antigravity-2026.12.18.1048586977-arm64-android11.apk"
+          "$BUILD_TOOLS/zipalign" -c -p 4 "$OUT_APK"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$OUT_APK"
+          "$BUILD_TOOLS/aapt2" dump badging "$OUT_APK" > build/badging.txt
+          head -n 30 build/badging.txt
+          grep -q "package: name='com.google.android.apps.antigravity'" build/badging.txt
+          grep -q "sdkVersion:'30'" build/badging.txt
+          grep -q "native-code: 'arm64-v8a'" build/badging.txt
 
-      - name: Upload signed APK artifact
+      - name: Run security & installability scan in GitHub Actions
+        run: |
+          OUT_APK="build/Antigravity-2026.12.18.1048586977-arm64-android11.apk"
+          python3 scan/security_scan.py \
+            --apk "$OUT_APK" \
+            --out scan/security_report.json \
+            --md scan/security_report.md \
+            --expected-min-sdk 30
+          cat scan/security_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: antigravity-apk
-          path: app/build/outputs/apk/**/*.apk
+          name: antigravity-android11-apk
+          path: build/Antigravity-2026.12.18.1048586977-arm64-android11.apk
           retention-days: 30
 
       - name: Upload security report artifact
         uses: actions/upload-artifact@v4
         with:
           name: security-report
-          path: scan/security_report.json
+          path: |
+            scan/security_report.json
+            scan/security_report.md
           retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v2026.12.18.1048586977-android11' }}
+          name: Google Antigravity 2026.12.18 (Android 11+ arm64)
+          body_path: scan/security_report.md
+          make_latest: true
+          files: |
+            build/Antigravity-2026.12.18.1048586977-arm64-android11.apk
+            scan/security_report.json
+            scan/security_report.md
