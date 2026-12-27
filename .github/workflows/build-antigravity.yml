@@ -73,7 +73,7 @@ jobs:
 
       - name: Rebuild APK
         run: |
-          _JAVA_OPTIONS="-Xmx7g" apktool b decoded_base -o rebuilt/base.apk
+          _JAVA_OPTIONS="-Xmx7g" apktool b decoded_base -o rebuilt/base.apk --use-aapt2
 
       - name: Create debug keystore
         run: |
