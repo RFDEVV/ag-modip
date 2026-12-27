@@ -1,1 +1,2 @@
 rootProject.name = "antigravity"
+include("app")

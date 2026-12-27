@@ -1,15 +1,5 @@
-resources {
-    name "Theme.Antigravity"
-    parent "Theme.Material3.DayNight.NoActionBar"
-}
-
-resources {
-    name "app_name"
-    type "string"
-    value "Antigravity"
-}
-
-resources {
-    name "activity_main"
-    type "layout"
-}
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Antigravity" parent="Theme.Material3.DayNight.NoActionBar" />
+    <string name="app_name">Antigravity</string>
+</resources>
