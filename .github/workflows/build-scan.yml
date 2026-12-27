@@ -132,6 +132,36 @@ jobs:
             --apk build/unaligned.apk \
             --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar" \
             --out build/audit_after.json
+          python3 -c '
+          import json
+          d = json.load(open("build/audit_after.json", encoding="utf-8"))
+          if d["unguarded"]:
+              json.dump(d, open("build/audit_final_input.json", "w", encoding="utf-8"))
+              print("Remaining unguarded:", len(d["unguarded"]))
+          else:
+              print("Zero unguarded APIs")
+          ' || true
+
+      - name: Final guard pass for any remaining unguarded API30 callers
+        run: |
+          if [ -f build/audit_final_input.json ]; then
+            python3 scripts/patch_smali_final.py \
+              --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
+              --audit-json build/audit_final_input.json
+            for dir in build/smali/classes*; do
+              name=$(basename "$dir")
+              echo "Reassembling $name final..."
+              java -jar /tmp/smali.jar a "$dir" -o "build/patched_dex/$name.dex"
+            done
+            python3 scripts/replace_dex.py \
+              --apk build/patched_manifest.apk \
+              --dex-dir build/patched_dex \
+              --out build/unaligned.apk
+            python3 scripts/api30_audit.py \
+              --apk build/unaligned.apk \
+              --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar" \
+              --out build/audit_after.json
+          fi
 
       - name: Zipalign APK (4-byte & 4096-byte page alignment)
         run: |
