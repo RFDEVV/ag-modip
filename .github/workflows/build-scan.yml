@@ -88,6 +88,8 @@ jobs:
           python3 scripts/patch_smali_api30.py \
             --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
             --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar"
+          python3 scripts/sanitize_smali.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
 
           for dir in build/smali/classes*; do
             name=$(basename "$dir")
@@ -149,6 +151,9 @@ jobs:
               --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
               --audit-json build/audit_final_input.json
             python3 scripts/patch_smali_exact.py \
+              --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
+              --audit-json build/audit_final_input.json
+            python3 scripts/sanitize_smali.py \
               --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
               --audit-json build/audit_final_input.json
             for dir in build/smali/classes*; do
