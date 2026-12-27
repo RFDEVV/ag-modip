@@ -88,6 +88,14 @@ public final class Compat {
         return pm.queryIntentActivities(intent, intFlags);
     }
 
+    public static Bundle getParcelableArrayList(Bundle bundle, String key, Class clazz) {
+        if (bundle == null) return null;
+        if (Build.VERSION.SDK_INT >= 33) {
+            return Api33.getParcelableArrayList(bundle, key, clazz);
+        }
+        return bundle.getParcelableArrayList(key);
+    }
+
     @SuppressWarnings({"deprecation", "unchecked"})
     public static <T> T getParcelable(Bundle bundle, String key, Class<T> clazz) {
         if (bundle == null) return null;
@@ -278,6 +286,10 @@ public final class Compat {
 
         static <T> T getParcelable(Bundle b, String k, Class<T> c) {
             return b.getParcelable(k, c);
+        }
+
+        static Bundle getParcelableArrayList(Bundle b, String k, Class c) {
+            return b.getParcelableArrayList(k, c);
         }
 
         static <T> T[] getParcelableArray(Bundle b, String k, Class<T> c) {

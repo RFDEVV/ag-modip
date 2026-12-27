@@ -100,9 +100,12 @@ jobs:
         run: |
           python3 scripts/patch_apkm.py \
             --input build/merged.apk \
-            --output build/unaligned.apk \
-            --dex-dir build/patched_dex \
+            --output build/patched_manifest.apk \
             --min-sdk 30
+          python3 scripts/replace_dex.py \
+            --apk build/patched_manifest.apk \
+            --dex-dir build/patched_dex \
+            --out build/unaligned.apk
 
       - name: Audit patched DEX against Android 11 (API 30)
         run: |

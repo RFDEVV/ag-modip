@@ -46,6 +46,11 @@ GLOBAL_INVOKE_REPLACEMENTS = [
         False,
     ),
     (
+        "Landroid/os/Bundle;->getParcelableArrayList(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;",
+        "Lagmod/Compat;->getParcelableArrayList(Landroid/os/Bundle;Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;",
+        False,
+    ),
+    (
         "Landroid/os/Bundle;->getSerializable(Ljava/lang/String;Ljava/lang/Class;)Ljava/io/Serializable;",
         "Lagmod/Compat;->getSerializable(Landroid/os/Bundle;Ljava/lang/String;Ljava/lang/Class;)Ljava/io/Serializable;",
         False,
@@ -304,12 +309,14 @@ def min_api_for_body(body: str, api30_classes, api30_methods, api30_fields) -> i
             missing_api = max(missing_api, 31)
         elif (name, f"({params}){ret}") not in api30_methods[cls]:
             missing_api = max(missing_api, 31)
-    # Field references: Lpkg/Class;->field:Type
+    # Field references: Lpkg/Class;->field:Type  (exclude method descriptors containing ')')
     for m in re.finditer(r"L(android/[\w/$]+);->([\w$]+):(\S+)", body):
         cls = m.group(1)
         if cls.startswith(("android/support/", "androidx/")):
             continue
         name, ftype = m.group(2), m.group(3)
+        if ")" in ftype:
+            continue
         if cls not in api30_classes:
             missing_api = max(missing_api, 31)
         elif (name, ftype) not in api30_fields[cls]:
@@ -321,6 +328,9 @@ def min_api_for_body(body: str, api30_classes, api30_methods, api30_fields) -> i
             continue
         if cls not in api30_classes:
             missing_api = max(missing_api, 31)
+    # R8 API-model reflection outlines: call newer Android APIs reflectively
+    if "ExternalSyntheticApiModelOutline" in body:
+        missing_api = max(missing_api, 31)
     return missing_api
 
 
