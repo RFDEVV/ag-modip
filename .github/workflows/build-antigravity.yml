@@ -59,14 +59,14 @@ jobs:
         run: |
           sed -i -E "s/(minSdkVersion:[[:space:]]*)'?[0-9]+'?/\1'33'/" decoded_base/apktool.yml
           sed -i -E 's/minSdkVersion="[0-9]+"/minSdkVersion="33"/g' decoded_base/AndroidManifest.xml
-          # aapt rejects $ in res file names — prefix them
+          # aapt rejects $ in res file names — rename $ -> _dollar_
           find decoded_base/res -name '$*' | while read f; do
-            dest="${f%/*}/_dollar_$(basename "${f#*$}")"
+            dest="${f%/*}/_dollar_$(basename "${f#*\$}")"
             mv "$f" "$dest"
           done
-          # fix res references to renamed files
-          grep -rlI -- 'res/drawable/$\|@drawable/$\|?attr/\$' decoded_base/res 2>/dev/null | while read f; do
-            sed -i 's/(\$)/(_dollar_)/g' "$f"
+          # fix resource references to renamed files
+          grep -rlI -- '$' decoded_base/res 2>/dev/null | while read f; do
+            sed -i 's/\$/_dollar_/g' "$f"
           done
           sed -n '/sdkInfo/,+4 p' decoded_base/apktool.yml
           grep -nE 'minSdkVersion|targetSdkVersion' decoded_base/AndroidManifest.xml || echo "(no uses-sdk in manifest; sdk from apktool.yml)"
