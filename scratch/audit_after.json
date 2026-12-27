@@ -1,0 +1,1314 @@
+{
+  "unguarded": {
+    "[MISSING_METHOD] Landroid/widget/EdgeEffect;->getDistance()F": [
+      "classes.dex:Lbgm;->u(Landroid/widget/EdgeEffect;)F",
+      "classes2.dex:Lfvm;->a(Landroid/widget/EdgeEffect;)F"
+    ],
+    "[MISSING_METHOD] Landroid/widget/EdgeEffect;->onPullDistance(FF)F": [
+      "classes.dex:Lbgm;->v(Landroid/widget/EdgeEffect;FF)F",
+      "classes2.dex:Lfvm;->b(Landroid/widget/EdgeEffect;FF)F"
+    ],
+    "[MISSING_METHOD] Landroid/widget/EdgeEffect;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V": [
+      "classes.dex:Lbjt;->u(Lbqg;)Landroid/widget/EdgeEffect;",
+      "classes2.dex:Lfvm;->c(Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/widget/EdgeEffect;"
+    ],
+    "[MISSING_METHOD] Landroid/view/DisplayCutout;->getCutoutPath()Landroid/graphics/Path;": [
+      "classes.dex:Lbxm;->e(Lfud;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/HandwritingGesture;->getFallbackText()Ljava/lang/String;": [
+      "classes.dex:Lbxv;->Z(Lcqb;Landroid/view/inputmethod/HandwritingGesture;)I",
+      "classes.dex:Lbxv;->aa(Landroid/view/inputmethod/HandwritingGesture;Labio;)I"
+    ],
+    "[MISSING_METHOD] Landroid/view/inputmethod/CursorAnchorInfo$Builder;->addVisibleLineBounds(FFFF)Landroid/view/inputmethod/CursorAnchorInfo$Builder;": [
+      "classes.dex:Lbxv;->ai(Landroid/view/inputmethod/CursorAnchorInfo$Builder;Lfcg;Leew;)V",
+      "classes.dex:Lffi;->a()V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/EditorBoundsInfo$Builder;-><init>()V": [
+      "classes.dex:Lbxv;->aj(Landroid/view/inputmethod/CursorAnchorInfo$Builder;Leew;)V",
+      "classes.dex:Lffi;->a()V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/EditorBoundsInfo$Builder;->build()Landroid/view/inputmethod/EditorBoundsInfo;": [
+      "classes.dex:Lbxv;->aj(Landroid/view/inputmethod/CursorAnchorInfo$Builder;Leew;)V",
+      "classes.dex:Lffi;->a()V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/EditorBoundsInfo$Builder;->setEditorBounds(Landroid/graphics/RectF;)Landroid/view/inputmethod/EditorBoundsInfo$Builder;": [
+      "classes.dex:Lbxv;->aj(Landroid/view/inputmethod/CursorAnchorInfo$Builder;Leew;)V",
+      "classes.dex:Lffi;->a()V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/EditorBoundsInfo$Builder;->setHandwritingBounds(Landroid/graphics/RectF;)Landroid/view/inputmethod/EditorBoundsInfo$Builder;": [
+      "classes.dex:Lbxv;->aj(Landroid/view/inputmethod/CursorAnchorInfo$Builder;Leew;)V",
+      "classes.dex:Lffi;->a()V"
+    ],
+    "[MISSING_METHOD] Landroid/view/inputmethod/CursorAnchorInfo$Builder;->setEditorBoundsInfo(Landroid/view/inputmethod/EditorBoundsInfo;)Landroid/view/inputmethod/CursorAnchorInfo$Builder;": [
+      "classes.dex:Lbxv;->aj(Landroid/view/inputmethod/CursorAnchorInfo$Builder;Leew;)V",
+      "classes.dex:Lffi;->a()V"
+    ],
+    "[MISSING_METHOD] Landroid/view/inputmethod/InputMethodManager;->startStylusHandwriting(Landroid/view/View;)V": [
+      "classes.dex:Lcnc;->a(Ljava/lang/Object;Labgt;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/DeleteGesture;->getDeletionArea()Landroid/graphics/RectF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/DeleteGesture;->getGranularity()I": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/DeleteRangeGesture;->getDeletionEndArea()Landroid/graphics/RectF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/DeleteRangeGesture;->getDeletionStartArea()Landroid/graphics/RectF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/DeleteRangeGesture;->getGranularity()I": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/InsertGesture;->getInsertionPoint()Landroid/graphics/PointF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/InsertGesture;->getTextToInsert()Ljava/lang/String;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/JoinOrSplitGesture;->getJoinOrSplitPoint()Landroid/graphics/PointF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/RemoveSpaceGesture;->getEndPoint()Landroid/graphics/PointF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/RemoveSpaceGesture;->getStartPoint()Landroid/graphics/PointF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/SelectGesture;->getGranularity()I": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/SelectGesture;->getSelectionArea()Landroid/graphics/RectF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/SelectRangeGesture;->getGranularity()I": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/SelectRangeGesture;->getSelectionEndArea()Landroid/graphics/RectF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/view/inputmethod/SelectRangeGesture;->getSelectionStartArea()Landroid/graphics/RectF;": [
+      "classes.dex:Lcos;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcos;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+      "classes.dex:Lcox;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+      "classes.dex:Lcox;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/view/textclassifier/TextSelection$Request$Builder;->setIncludeTextClassification(Z)Landroid/view/textclassifier/TextSelection$Request$Builder;": [
+      "classes.dex:Lctp;->b(Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_METHOD] Landroid/view/textclassifier/TextSelection;->getTextClassification()Landroid/view/textclassifier/TextClassification;": [
+      "classes.dex:Lctp;->b(Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_FIELD] Landroid/content/res/Configuration;->fontWeightAdjustment:I": [
+      "classes.dex:Ldrx;->G(Lfen;Landroid/content/Context;)Ljava/lang/String;",
+      "classes.dex:Ldzu;->a(Ldzu;)Ldzu;",
+      "classes.dex:Lfeq;->a(Landroid/content/Context;)I",
+      "classes.dex:Lfet;->a(Landroid/content/Context;Lfdq;)Landroid/graphics/Typeface;",
+      "classes2.dex:Ldhk;->c(Ljava/lang/String;)Z",
+      "classes2.dex:Ljys;->c(ZLabis;Ldpc;II)V",
+      "classes2.dex:Llur;->d(Llvs;Lfcj;JLabio;ZLjava/lang/Integer;Ldpc;II)Llyd;",
+      "classes2.dex:Lmgc;->y(Landroid/content/res/Configuration;)I",
+      "classes3.dex:Lvfy;->g(Landroid/content/res/Configuration;Landroid/graphics/Typeface;)Landroid/graphics/Typeface;"
+    ],
+    "[MISSING_CLASS] Landroid/view/translation/TranslationResponseValue;->getText()Ljava/lang/CharSequence;": [
+      "classes.dex:Lecq;->d(Lecp;Landroid/util/LongSparseArray;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/translation/ViewTranslationResponse;->getValue(Ljava/lang/String;)Landroid/view/translation/TranslationResponseValue;": [
+      "classes.dex:Lecq;->d(Lecp;Landroid/util/LongSparseArray;)V"
+    ],
+    "[MISSING_FIELD] Landroid/graphics/ColorSpace$Named;->BT2020_HLG:Landroid/graphics/ColorSpace$Named;": [
+      "classes.dex:Legd;->e([F[F)V",
+      "classes2.dex:Lxu;-><clinit>()V",
+      "classes2.dex:Lxv;->a(Ljava/lang/String;)Landroid/graphics/ColorSpace$Named;"
+    ],
+    "[MISSING_CLASS] Landroid/view/translation/TranslationRequestValue;->forText(Ljava/lang/CharSequence;)Landroid/view/translation/TranslationRequestValue;": [
+      "classes.dex:Leuf;->onCreateVirtualViewTranslationRequests([J[ILjava/util/function/Consumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/translation/ViewTranslationRequest$Builder;-><init>(Landroid/view/autofill/AutofillId;J)V": [
+      "classes.dex:Leuf;->onCreateVirtualViewTranslationRequests([J[ILjava/util/function/Consumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/translation/ViewTranslationRequest$Builder;->build()Landroid/view/translation/ViewTranslationRequest;": [
+      "classes.dex:Leuf;->onCreateVirtualViewTranslationRequests([J[ILjava/util/function/Consumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/translation/ViewTranslationRequest$Builder;->setValue(Ljava/lang/String;Landroid/view/translation/TranslationRequestValue;)Landroid/view/translation/ViewTranslationRequest$Builder;": [
+      "classes.dex:Leuf;->onCreateVirtualViewTranslationRequests([J[ILjava/util/function/Consumer;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityManager;->isRequestFromAccessibilityTool()Z": [
+      "classes.dex:Leul;->E()Z"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityEvent;->setAccessibilityDataSensitive(Z)V": [
+      "classes.dex:Leul;->o(II)Landroid/view/accessibility/AccessibilityEvent;"
+    ],
+    "[MISSING_METHOD] Landroid/view/ViewConfiguration;->getScaledHandwritingGestureLineMargin()I": [
+      "classes.dex:Leve;->a()F"
+    ],
+    "[MISSING_METHOD] Landroid/view/ViewConfiguration;->getScaledHandwritingSlop()I": [
+      "classes.dex:Leve;->b()F"
+    ],
+    "[MISSING_METHOD] Landroid/view/SoundEffectConstants;->getConstantForFocusDirection(IZ)I": [
+      "classes.dex:Levk;->a(IZ)I"
+    ],
+    "[MISSING_METHOD] Landroid/view/View;->clearViewTranslationCallback()V": [
+      "classes.dex:Levk;->b(Landroid/view/View;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/View;->setViewTranslationCallback(Landroid/view/translation/ViewTranslationCallback;)V": [
+      "classes.dex:Levk;->c(Landroid/view/View;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/MotionEvent;->obtain(JJII[Landroid/view/MotionEvent$PointerProperties;[Landroid/view/MotionEvent$PointerCoords;IIFFIIIIII)Landroid/view/MotionEvent;": [
+      "classes.dex:Levl;->a(JJII[Landroid/view/MotionEvent$PointerProperties;[Landroid/view/MotionEvent$PointerCoords;IIFFIIIII)Landroid/view/MotionEvent;"
+    ],
+    "[MISSING_CLASS] Landroid/text/GraphemeClusterSegmentFinder;-><init>(Ljava/lang/CharSequence;Landroid/text/TextPaint;)V": [
+      "classes.dex:Lfac;->i(Leew;ILfcd;)J"
+    ],
+    "[MISSING_METHOD] Landroid/text/Layout;->getRangeForRect(Landroid/graphics/RectF;Landroid/text/SegmentFinder;Landroid/text/Layout$TextInclusionStrategy;)[I": [
+      "classes.dex:Lfac;->i(Leew;ILfcd;)J"
+    ],
+    "[MISSING_METHOD] Landroid/text/BoringLayout;->isBoring(Ljava/lang/CharSequence;Landroid/text/TextPaint;Landroid/text/TextDirectionHeuristic;ZLandroid/text/BoringLayout$Metrics;)Landroid/text/BoringLayout$Metrics;": [
+      "classes.dex:Lfcs;->c()Landroid/text/BoringLayout$Metrics;"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/Canvas;->drawGlyphs([II[FIILandroid/graphics/fonts/Font;Landroid/graphics/Paint;)V": [
+      "classes.dex:Lfcx;->drawGlyphs([II[FIILandroid/graphics/fonts/Font;Landroid/graphics/Paint;)V"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V": [
+      "classes.dex:Lfcx;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V": [
+      "classes.dex:Lfcx;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V"
+    ],
+    "[MISSING_METHOD] Landroid/text/BoringLayout;-><init>(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFLandroid/text/BoringLayout$Metrics;ZLandroid/text/TextUtils$TruncateAt;IZ)V": [
+      "classes.dex:Lfcy;-><init>(Ljava/lang/CharSequence;FLandroid/text/TextPaint;ILandroid/text/TextUtils$TruncateAt;IZIIIIIILfcs;)V"
+    ],
+    "[MISSING_METHOD] Landroid/text/BoringLayout;->isFallbackLineSpacingEnabled()Z": [
+      "classes.dex:Lfcy;-><init>(Ljava/lang/CharSequence;FLandroid/text/TextPaint;ILandroid/text/TextUtils$TruncateAt;IZIIIIIILfcs;)V"
+    ],
+    "[MISSING_METHOD] Landroid/text/StaticLayout;->isFallbackLineSpacingEnabled()Z": [
+      "classes.dex:Lfcy;-><init>(Ljava/lang/CharSequence;FLandroid/text/TextPaint;ILandroid/text/TextUtils$TruncateAt;IZIIIIIILfcs;)V"
+    ],
+    "[MISSING_CLASS] Landroid/text/SegmentFinder;-><init>()V": [
+      "classes.dex:Lfda;-><init>(Lcoh;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/inputmethod/InputConnection;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V": [
+      "classes.dex:Lffz;->performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/inputmethod/InputConnection;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z": [
+      "classes.dex:Lffz;->previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioDescriptor;->getDescriptor()[B": [
+      "classes.dex:Lfis;->h(Ljava/util/List;)Lwap;"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioDescriptor;->getStandard()I": [
+      "classes.dex:Lfis;->h(Ljava/util/List;)Lwap;",
+      "classes2.dex:Lmth;->b(Ljava/lang/String;)Lmwc;",
+      "classes2.dex:Lnpt;->s(Lnpu;Lnpk;)Lnpv;"
+    ],
+    "[MISSING_METHOD] Landroid/view/WindowInsets$Type;->systemOverlays()I": [
+      "classes.dex:Lfuc;->a(I)I"
+    ],
+    "[MISSING_FIELD] Landroid/os/Build;->SOC_MANUFACTURER:Ljava/lang/String;": [
+      "classes.dex:Lkk;->E()Z"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/ColorSpaceProfiles;->getSupportedColorSpaces(I)Ljava/util/Set;": [
+      "classes2.dex:Laapv;->f(Lakk;Ljava/util/List;Ljava/util/Collection;Ljava/util/Map;)V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/ColorSpaceProfiles;->getSupportedImageFormatsForColorSpace(Landroid/graphics/ColorSpace$Named;)Ljava/util/Set;": [
+      "classes2.dex:Laapv;->f(Lakk;Ljava/util/List;Ljava/util/Collection;Ljava/util/Map;)V"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->REQUEST_AVAILABLE_COLOR_SPACE_PROFILES:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Laapv;->f(Lakk;Ljava/util/List;Ljava/util/Collection;Ljava/util/Map;)V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/MultiResolutionStreamInfo;-><init>(IILjava/lang/String;)V": [
+      "classes2.dex:Labd;->f(Laff;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/InputConfiguration;-><init>(Ljava/util/Collection;I)V": [
+      "classes2.dex:Labd;->f(Laff;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/SessionConfiguration;->setColorSpace(Landroid/graphics/ColorSpace$Named;)V": [
+      "classes2.dex:Labd;->f(Laff;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/ExtensionSessionConfiguration;-><init>(ILjava/util/List;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraExtensionSession$StateCallback;)V": [
+      "classes2.dex:Labd;->i(Laes;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/ExtensionSessionConfiguration;->setPostviewOutputConfiguration(Landroid/hardware/camera2/params/OutputConfiguration;)V": [
+      "classes2.dex:Labd;->i(Laes;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/CameraDevice;->createExtensionSession(Landroid/hardware/camera2/params/ExtensionSessionConfiguration;)V": [
+      "classes2.dex:Labd;->i(Laes;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionSession$ExtensionCaptureCallback;-><init>()V": [
+      "classes2.dex:Labe;-><init>(Labf;Laco;)V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionSession;->close()V": [
+      "classes2.dex:Labf;->close()V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionSession;->capture(Landroid/hardware/camera2/CaptureRequest;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraExtensionSession$ExtensionCaptureCallback;)I": [
+      "classes2.dex:Labf;->d(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;)Ljava/lang/Integer;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionSession;->setRepeatingRequest(Landroid/hardware/camera2/CaptureRequest;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraExtensionSession$ExtensionCaptureCallback;)I": [
+      "classes2.dex:Labf;->g(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;)Ljava/lang/Integer;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionSession;->stopRepeating()V": [
+      "classes2.dex:Labf;->j()V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionSession$StateCallback;-><init>()V": [
+      "classes2.dex:Labn;-><init>(Ladv;Laet;Lafg;Lawy;Lsp;Ljava/util/concurrent/Executor;)V"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/TotalCaptureResult;->getPhysicalCameraTotalResults()Ljava/util/Map;": [
+      "classes2.dex:Labo;-><init>(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Laar;)V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionCharacteristics;->getPostviewSupportedSizes(ILandroid/util/Size;I)Ljava/util/List;": [
+      "classes2.dex:Lach;->a()Ljava/lang/Object;"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->SCALER_STREAM_CONFIGURATION_MAP_MAXIMUM_RESOLUTION:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Ljk;->u(Lys;)Ladp;"
+    ],
+    "[MISSING_METHOD] Landroid/widget/TextView;->setLineHeight(IF)V": [
+      "classes2.dex:Landroid/support/v7/widget/AppCompatTextView;->setLineHeight(IF)V",
+      "classes2.dex:Lhn;->c(Landroid/util/AttributeSet;I)V"
+    ],
+    "[MISSING_FIELD] Landroid/os/Build;->SOC_MODEL:Ljava/lang/String;": [
+      "classes2.dex:Landroidx/camera/core/internal/compat/quirk/AbnormalStreamWhenHlg10WithStabilizationQuirk;->a()Z"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/component/PdfPagePathObject;->setRenderMode(I)V": [
+      "classes2.dex:Landroidx/coordinatorlayout/widget/CoordinatorLayout;->c(I)V",
+      "classes2.dex:Loud;->T(Lodq;Ldpc;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/SurfaceView;->setSurfaceLifecycle(I)V": [
+      "classes2.dex:Landroidx/media3/ui/PlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/job/JobParameters;->getStopReason()I": [
+      "classes2.dex:Landroidx/work/impl/background/systemjob/SystemJobService;->onStopJob(Landroid/app/job/JobParameters;)Z",
+      "classes2.dex:Lcom/google/android/apps/antigravity/mobile/keepalive/CallKeepAliveJobService;->onStopJob(Landroid/app/job/JobParameters;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/Bitmap;->hasGainmap()Z": [
+      "classes2.dex:Laoj;->d(Lavw;Lalm;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/models/selection/PageSelection;->CREATOR:Landroid/os/Parcelable$Creator;": [
+      "classes2.dex:Laoo;->b()V"
+    ],
+    "[MISSING_METHOD] Landroid/content/Context;->createDeviceContext(I)Landroid/content/Context;": [
+      "classes2.dex:Latc;->a(Landroid/content/Context;)Landroid/content/Context;"
+    ],
+    "[MISSING_METHOD] Landroid/content/Context;->getDeviceId()I": [
+      "classes2.dex:Latc;->a(Landroid/content/Context;)Landroid/content/Context;",
+      "classes2.dex:Lgqw;-><init>(Lgqs;)V",
+      "classes2.dex:Lode;-><init>(Landroid/content/Context;Lajz;)V",
+      "classes2.dex:Lpky;->b(Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lwv;-><init>(Lyy;Lop;Labea;Lqf;Luw;Ljava/util/Set;Lxi;Lpa;Labea;Labea;Laqp;Lss;Lakh;Lsn;Lqc;Landroid/content/Context;Lug;)V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/DataSpace;->getRange(I)I": [
+      "classes2.dex:Lavs;->onFrameAvailable(Landroid/graphics/SurfaceTexture;)V"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/SurfaceTexture;->getDataSpace()I": [
+      "classes2.dex:Lavs;->onFrameAvailable(Landroid/graphics/SurfaceTexture;)V"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CaptureRequest;->EXTENSION_STRENGTH:Landroid/hardware/camera2/CaptureRequest$Key;": [
+      "classes2.dex:Ldai;->a(Labis;Ldpc;I)Labet;",
+      "classes2.dex:Llm;->a()Ljava/lang/Object;",
+      "classes2.dex:Lmnb;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lmxg;->aU(Ljava/util/List;ZLabio;Lebx;Ldpc;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/PdfRendererPreV$Page;->getTextContents()Ljava/util/List;": [
+      "classes2.dex:Lxj;->o(Lebx;ZZLegp;Legp;JJJJLdpc;II)V"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$Metric$FixedDate;-><init>(Ljava/time/LocalDate;I)V": [
+      "classes2.dex:Lddz;->b(Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lfom;->j(Lfoj;)Landroid/app/Notification$Metric$MetricValue;",
+      "classes2.dex:Lmij;->a(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/PdfRendererPreV$Page;->addPageAnnotation(Landroid/graphics/pdf/component/PdfAnnotation;)I": [
+      "classes2.dex:Ldgo;->c(Lafy;Lebx;FLegp;JJFLabis;Ldpc;II)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/content/PdfPageGotoLinkContent;->CREATOR:Landroid/os/Parcelable$Creator;": [
+      "classes2.dex:Ldnl;->i(FLabgt;)Ljava/lang/Object;",
+      "classes2.dex:Ljcf;->t(Ljcl;I)V",
+      "classes2.dex:Lkiy;->j(Ljava/lang/String;Ljava/lang/String;JLabgt;)Ljava/lang/Object;",
+      "classes2.dex:Llsx;->n(Ljava/lang/String;Labjt;Ljava/lang/Integer;ILubk;Labjr;Llsx;I)V",
+      "classes2.dex:Lmnb;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lokv;->b(Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lpip;->c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Labid;Labid;Ldpc;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/WindowManager$LayoutParams;->setBlurBehindRadius(I)V": [
+      "classes2.dex:Lfjt;->a(Landroid/view/Window;I)V",
+      "classes2.dex:Lfka;->a(Landroid/view/WindowManager$LayoutParams;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->forOngoingCall(Landroid/app/Person;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lflf;->b(Lfla;Z)V",
+      "classes2.dex:Lfnt;->b(Landroid/app/Person;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle;"
+    ],
+    "[MISSING_METHOD] Landroid/app/Notification$BigPictureStyle;->bigPicture(Landroid/graphics/drawable/Icon;)Landroid/app/Notification$BigPictureStyle;": [
+      "classes2.dex:Lfnn;->a(Landroid/app/Notification$BigPictureStyle;Landroid/graphics/drawable/Icon;)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/Notification$BigPictureStyle;->setContentDescription(Ljava/lang/CharSequence;)Landroid/app/Notification$BigPictureStyle;": [
+      "classes2.dex:Lfnn;->b(Landroid/app/Notification$BigPictureStyle;Ljava/lang/CharSequence;)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/Notification$BigPictureStyle;->showBigPictureWhenCollapsed(Z)Landroid/app/Notification$BigPictureStyle;": [
+      "classes2.dex:Lfnn;->c(Landroid/app/Notification$BigPictureStyle;Z)V"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->forIncomingCall(Landroid/app/Person;Landroid/app/PendingIntent;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lfnt;->a(Landroid/app/Person;Landroid/app/PendingIntent;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->forScreeningCall(Landroid/app/Person;Landroid/app/PendingIntent;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lfnt;->c(Landroid/app/Person;Landroid/app/PendingIntent;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->setAnswerButtonColorHint(I)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lfnt;->d(Landroid/app/Notification$CallStyle;I)Landroid/app/Notification$CallStyle;",
+      "classes2.dex:Lkuk;->p(Labjv;Lkuk;Labjr;Lkut;)Lkuv;",
+      "classes2.dex:Lmtc;->a(Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->setDeclineButtonColorHint(I)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lfnt;->e(Landroid/app/Notification$CallStyle;I)Landroid/app/Notification$CallStyle;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->setIsVideo(Z)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lfnt;->f(Landroid/app/Notification$CallStyle;Z)Landroid/app/Notification$CallStyle;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->setVerificationIcon(Landroid/graphics/drawable/Icon;)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lfnt;->g(Landroid/app/Notification$CallStyle;Landroid/graphics/drawable/Icon;)Landroid/app/Notification$CallStyle;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->setVerificationText(Ljava/lang/CharSequence;)Landroid/app/Notification$CallStyle;": [
+      "classes2.dex:Lfnt;->h(Landroid/app/Notification$CallStyle;Ljava/lang/CharSequence;)Landroid/app/Notification$CallStyle;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$CallStyle;->setBuilder(Landroid/app/Notification$Builder;)V": [
+      "classes2.dex:Lfnu;->d(Lfuv;)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/PendingIntent;->send(Landroid/os/Bundle;)V": [
+      "classes2.dex:Lfny;->n(Lgiv;Lhbo;ILmjq;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/os/Parcel;->readParcelable(Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/lang/Object;": [
+      "classes2.dex:Lfnz;->d(Landroid/os/Parcel;Ljava/lang/ClassLoader;Ljava/lang/Class;)Landroid/os/Parcelable;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$Metric$FixedFloat;-><init>(FLjava/lang/CharSequence;II)V": [
+      "classes2.dex:Lfom;->j(Lfoj;)Landroid/app/Notification$Metric$MetricValue;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$Metric$FixedInt;-><init>(ILjava/lang/CharSequence;)V": [
+      "classes2.dex:Lfom;->j(Lfoj;)Landroid/app/Notification$Metric$MetricValue;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$Metric$FixedText;-><init>(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V": [
+      "classes2.dex:Lfom;->j(Lfoj;)Landroid/app/Notification$Metric$MetricValue;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$Metric$FixedTime;-><init>(Ljava/time/LocalTime;)V": [
+      "classes2.dex:Lfom;->j(Lfoj;)Landroid/app/Notification$Metric$MetricValue;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$Metric;-><init>(Landroid/app/Notification$Metric$MetricValue;Ljava/lang/CharSequence;I)V": [
+      "classes2.dex:Lfom;->k(Lfol;)Landroid/app/Notification$Metric;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$MetricStyle;-><init>()V": [
+      "classes2.dex:Lfom;->l(Lfon;)Landroid/app/Notification$Style;"
+    ],
+    "[MISSING_METHOD] Landroid/os/Bundle;->getParcelableArrayList(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;": [
+      "classes2.dex:Lfon;->b(Landroid/os/Bundle;)V",
+      "classes2.dex:Lfos;->b(Landroid/os/Bundle;)V",
+      "classes2.dex:Lgwv;->X(JJ)V",
+      "classes2.dex:Lhhf;->apply(Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$ProgressStyle$Point;-><init>(I)V": [
+      "classes2.dex:Lfoo;->a(Lfoq;)Landroid/app/Notification$ProgressStyle$Point;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$ProgressStyle$Segment;-><init>(I)V": [
+      "classes2.dex:Lfoo;->b(Lfor;)Landroid/app/Notification$ProgressStyle$Segment;"
+    ],
+    "[MISSING_METHOD] Landroid/content/pm/ShortcutInfo$Builder;->setExcludedFromSurfaces(I)Landroid/content/pm/ShortcutInfo$Builder;": [
+      "classes2.dex:Lfph;->a()Landroid/content/pm/ShortcutInfo;"
+    ],
+    "[MISSING_METHOD] Landroid/telephony/TelephonyManager;->registerTelephonyCallback(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V": [
+      "classes2.dex:Lfpp;->run()V"
+    ],
+    "[MISSING_METHOD] Landroid/telephony/TelephonyManager;->unregisterTelephonyCallback(Landroid/telephony/TelephonyCallback;)V": [
+      "classes2.dex:Lfpp;->run()V"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/fonts/Font$Builder;-><init>(Landroid/graphics/fonts/Font;)V": [
+      "classes2.dex:Lfpr;->b(Landroid/content/Context;Landroid/content/res/Resources;Landroid/util/TypedValue;IILfpq;ZZ)Landroid/graphics/Typeface;",
+      "classes2.dex:Lfpy;->f(Lfqt;)Landroid/graphics/fonts/Font;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/text/PositionedGlyphs;->getFont(I)Landroid/graphics/fonts/Font;": [
+      "classes2.dex:Lfpx;->b(Landroid/graphics/Typeface;)Landroid/graphics/fonts/Font;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/text/PositionedGlyphs;->glyphCount()I": [
+      "classes2.dex:Lfpx;->b(Landroid/graphics/Typeface;)Landroid/graphics/fonts/Font;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/text/TextRunShaper;->shapeTextRun(Ljava/lang/CharSequence;IIIIFFZLandroid/graphics/Paint;)Landroid/graphics/text/PositionedGlyphs;": [
+      "classes2.dex:Lfpx;->b(Landroid/graphics/Typeface;)Landroid/graphics/fonts/Font;"
+    ],
+    "[MISSING_CLASS] Landroid/os/ext/SdkExtensions;->getExtensionVersion(I)I": [
+      "classes2.dex:Lfqc;-><clinit>()V",
+      "classes2.dex:Lkeb;->U()Z"
+    ],
+    "[MISSING_METHOD] Landroid/view/VelocityTracker;->getAxisVelocity(I)F": [
+      "classes2.dex:Lfrk;->a(Landroid/view/MotionEvent;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/ViewConfiguration;->getScaledMaximumFlingVelocity(III)I": [
+      "classes2.dex:Lfrk;->a(Landroid/view/MotionEvent;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity(III)I": [
+      "classes2.dex:Lfrk;->a(Landroid/view/MotionEvent;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/util/SparseArray;->contentEquals(Landroid/util/SparseArray;)Z": [
+      "classes2.dex:Lfsv;->k(Landroid/util/SparseArray;Landroid/util/SparseArray;)Z",
+      "classes2.dex:Lgph;->equals(Ljava/lang/Object;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/models/selection/SelectionBoundary;-><init>(I)V": [
+      "classes2.dex:Lfsx;->o(Loeq;)Landroid/graphics/pdf/models/selection/SelectionBoundary;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/models/selection/SelectionBoundary;-><init>(Landroid/graphics/Point;)V": [
+      "classes2.dex:Lfsx;->o(Loeq;)Landroid/graphics/pdf/models/selection/SelectionBoundary;"
+    ],
+    "[MISSING_METHOD] Landroid/animation/ValueAnimator;->unregisterDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z": [
+      "classes2.dex:Lfvk;->run()V"
+    ],
+    "[MISSING_METHOD] Landroid/animation/ValueAnimator;->getDurationScale()F": [
+      "classes2.dex:Lfzk;->d(F)V"
+    ],
+    "[MISSING_METHOD] Landroid/animation/ValueAnimator;->registerDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z": [
+      "classes2.dex:Lfzk;->d(F)V"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_AVAILABLE_SETTINGS_OVERRIDES:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Lgaq;-><clinit>()V",
+      "classes2.dex:Lgow;->i(ILguz;)Lgov;",
+      "classes2.dex:Lgra;->Z()Z",
+      "classes2.dex:Lqj;->d(FLwd;)Labok;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioAttributes$Builder;->setIsContentSpatialized(Z)Landroid/media/AudioAttributes$Builder;": [
+      "classes2.dex:Lgen;->a()Landroid/media/AudioAttributes;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioAttributes$Builder;->setSpatializationBehavior(I)Landroid/media/AudioAttributes$Builder;": [
+      "classes2.dex:Lgen;->a()Landroid/media/AudioAttributes;"
+    ],
+    "[MISSING_CLASS] Landroid/telephony/TelephonyCallback;-><init>()V": [
+      "classes2.dex:Lgir;-><init>(Lgit;)V"
+    ],
+    "[MISSING_METHOD] Landroid/content/Context;->registerDeviceIdChangeListener(Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V": [
+      "classes2.dex:Lgnd;-><init>(Lgne;Landroid/content/Context;)V"
+    ],
+    "[MISSING_METHOD] Landroid/content/Context;->unregisterDeviceIdChangeListener(Ljava/util/function/IntConsumer;)V": [
+      "classes2.dex:Lgne;->a()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/NetworkEvent$Builder;-><init>()V": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/NetworkEvent$Builder;->build()Landroid/media/metrics/NetworkEvent;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/NetworkEvent$Builder;->setNetworkType(I)Landroid/media/metrics/NetworkEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/NetworkEvent$Builder;->setTimeSinceCreatedMillis(J)Landroid/media/metrics/NetworkEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackErrorEvent$Builder;-><init>()V": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackErrorEvent$Builder;->build()Landroid/media/metrics/PlaybackErrorEvent;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackErrorEvent$Builder;->setErrorCode(I)Landroid/media/metrics/PlaybackErrorEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackErrorEvent$Builder;->setException(Ljava/lang/Exception;)Landroid/media/metrics/PlaybackErrorEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackErrorEvent$Builder;->setSubErrorCode(I)Landroid/media/metrics/PlaybackErrorEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackErrorEvent$Builder;->setTimeSinceCreatedMillis(J)Landroid/media/metrics/PlaybackErrorEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setDrmType(I)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackStateEvent$Builder;-><init>()V": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackStateEvent$Builder;->build()Landroid/media/metrics/PlaybackStateEvent;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackStateEvent$Builder;->setState(I)Landroid/media/metrics/PlaybackStateEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackStateEvent$Builder;->setTimeSinceCreatedMillis(J)Landroid/media/metrics/PlaybackStateEvent$Builder;": [
+      "classes2.dex:Lgoo;->a(Ljava/lang/Object;Lgey;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;-><init>()V": [
+      "classes2.dex:Lgow;->f(Lgom;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->addExperimentId(J)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgow;->f(Lgom;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setPlayerName(Ljava/lang/String;)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgow;->f(Lgom;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setPlayerVersion(Ljava/lang/String;)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgow;->f(Lgom;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackSession;->reportTrackChangeEvent(Landroid/media/metrics/TrackChangeEvent;)V": [
+      "classes2.dex:Lgox;->run()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackSession;->reportNetworkEvent(Landroid/media/metrics/NetworkEvent;)V": [
+      "classes2.dex:Lgoy;->run()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackSession;->reportPlaybackErrorEvent(Landroid/media/metrics/PlaybackErrorEvent;)V": [
+      "classes2.dex:Lgoz;->run()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackSession;->reportPlaybackMetrics(Landroid/media/metrics/PlaybackMetrics;)V": [
+      "classes2.dex:Lgpa;->run()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackSession;->reportPlaybackStateEvent(Landroid/media/metrics/PlaybackStateEvent;)V": [
+      "classes2.dex:Lgpb;->run()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;-><init>(I)V": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->build()Landroid/media/metrics/TrackChangeEvent;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setAudioSampleRate(I)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setBitrate(I)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setChannelCount(I)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setCodecName(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setContainerMimeType(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setHeight(I)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setLanguage(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setLanguageRegion(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setSampleMimeType(Ljava/lang/String;)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setTimeSinceCreatedMillis(J)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setTrackChangeReason(I)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setTrackState(I)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setVideoFrameRate(F)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/TrackChangeEvent$Builder;->setWidth(I)Landroid/media/metrics/TrackChangeEvent$Builder;": [
+      "classes2.dex:Lgpc;->i(IJLgfb;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->build()Landroid/media/metrics/PlaybackMetrics;": [
+      "classes2.dex:Lgpc;->b()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setAudioUnderrunCount(I)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->b()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setNetworkBytesRead(J)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->b()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setNetworkTransferDurationMillis(J)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->b()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setStreamSource(I)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->b()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setVideoFramesDropped(I)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->b()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setVideoFramesPlayed(I)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->b()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setMediaDurationMillis(J)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->c(Lggi;Lguz;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setPlaybackType(I)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->c(Lggi;Lguz;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackMetrics$Builder;->setStreamType(I)Landroid/media/metrics/PlaybackMetrics$Builder;": [
+      "classes2.dex:Lgpc;->c(Lggi;Lguz;)V",
+      "classes2.dex:Lkoy;->b(Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/LogSessionId;->LOG_SESSION_ID_NONE:Landroid/media/metrics/LogSessionId;": [
+      "classes2.dex:Lgpe;-><init>()V",
+      "classes2.dex:Lgpf;->b(Landroid/media/metrics/LogSessionId;)V",
+      "classes2.dex:Lgto;->aB()V",
+      "classes2.dex:Lgsf;->g([BLgpf;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/LogSessionId;->equals(Ljava/lang/Object;)Z": [
+      "classes2.dex:Lgpf;->b(Landroid/media/metrics/LogSessionId;)V",
+      "classes2.dex:Lgto;->aB()V",
+      "classes2.dex:Lgsf;->g([BLgpf;)V"
+    ],
+    "[MISSING_METHOD] Landroid/util/SparseArray;->contentHashCode()I": [
+      "classes2.dex:Lgph;->hashCode()I"
+    ],
+    "[MISSING_METHOD] Landroid/view/Choreographer;->postVsyncCallback(Landroid/view/Choreographer$VsyncCallback;)V": [
+      "classes2.dex:Lgqe;->run()V",
+      "classes2.dex:Lgzq;->d()V",
+      "classes2.dex:Lgzt;->onDisplayChanged(I)V"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->getDirectPlaybackSupport(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)I": [
+      "classes2.dex:Lgqo;->f(Lmbc;)Lgpq;"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/LogSessionId;->getStringId()Ljava/lang/String;": [
+      "classes2.dex:Lgto;->aB()V"
+    ],
+    "[MISSING_METHOD] Landroid/media/MediaCodec;->unsubscribeFromVendorParameters(Ljava/util/List;)V": [
+      "classes2.dex:Lgto;->cR(ILjava/lang/Object;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioProfile;->getChannelMasks()[I": [
+      "classes2.dex:Lgrd;->a(Landroid/media/AudioDeviceInfo;)Lwap;"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioProfile;->getEncapsulationType()I": [
+      "classes2.dex:Lgrd;->a(Landroid/media/AudioDeviceInfo;)Lwap;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioDeviceInfo;->getAudioProfiles()Ljava/util/List;": [
+      "classes2.dex:Lgrd;->a(Landroid/media/AudioDeviceInfo;)Lwap;"
+    ],
+    "[MISSING_CLASS] Landroid/media/MediaDrm$PlaybackComponent;->setLogSessionId(Landroid/media/metrics/LogSessionId;)V": [
+      "classes2.dex:Lgsf;->g([BLgpf;)V"
+    ],
+    "[MISSING_METHOD] Landroid/media/MediaDrm;->getPlaybackComponent([B)Landroid/media/MediaDrm$PlaybackComponent;": [
+      "classes2.dex:Lgsf;->g([BLgpf;)V"
+    ],
+    "[MISSING_METHOD] Landroid/media/MediaCodec;->subscribeToVendorParameters(Ljava/util/List;)V": [
+      "classes2.dex:Lgst;->f(Ljava/util/List;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/Spatializer;->canBeSpatialized(Landroid/media/AudioAttributes;Landroid/media/AudioFormat;)Z": [
+      "classes2.dex:Lgxc;->test(Ljava/lang/Object;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/view/Choreographer;->removeVsyncCallback(Landroid/view/Choreographer$VsyncCallback;)V": [
+      "classes2.dex:Lgzq;->d()V",
+      "classes2.dex:Lgzq;->e()V",
+      "classes2.dex:Lgzt;->onDisplayChanged(I)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/Choreographer$FrameData;->getFrameTimeNanos()J": [
+      "classes2.dex:Lgzt;->onVsync(Landroid/view/Choreographer$FrameData;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/Choreographer$FrameData;->getFrameTimelines()[Landroid/view/Choreographer$FrameTimeline;": [
+      "classes2.dex:Lgzt;->onVsync(Landroid/view/Choreographer$FrameData;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/Choreographer$FrameTimeline;->getExpectedPresentationTimeNanos()J": [
+      "classes2.dex:Lgzt;->onVsync(Landroid/view/Choreographer$FrameData;)V"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->getSpatializer()Landroid/media/Spatializer;": [
+      "classes2.dex:Lhcl;->d(Lhbj;)V",
+      "classes2.dex:Lode;-><init>(Landroid/content/Context;Ljava/lang/Runnable;Ljava/lang/Boolean;)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/component/HighlightAnnotation;-><init>(Ljava/util/List;)V": [
+      "classes2.dex:Lhpy;->a(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/component/PdfPagePathObject;-><init>(Landroid/graphics/Path;)V": [
+      "classes2.dex:Lhpy;->a(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/component/StampAnnotation;-><init>(Landroid/graphics/RectF;)V": [
+      "classes2.dex:Lhpy;->a(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_METHOD] Landroid/widget/AbsListView;->isSelectedChildViewEnabled()Z": [
+      "classes2.dex:Lig;->a(Landroid/view/MotionEvent;I)Z"
+    ],
+    "[MISSING_METHOD] Landroid/widget/AbsListView;->setSelectedChildViewEnabled(Z)V": [
+      "classes2.dex:Lig;->a(Landroid/view/MotionEvent;I)Z"
+    ],
+    "[MISSING_METHOD] Landroid/net/NetworkRequest;->getTransportTypes()[I": [
+      "classes2.dex:Lilp;->i(Lioz;)[B"
+    ],
+    "[MISSING_METHOD] Landroid/app/job/JobScheduler;->forNamespace(Ljava/lang/String;)Landroid/app/job/JobScheduler;": [
+      "classes2.dex:Limf;->a(Landroid/content/Context;)Landroid/app/job/JobScheduler;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioTrack$Builder;->setCodecProvenance(Ljava/lang/String;)Landroid/media/AudioTrack$Builder;": [
+      "classes2.dex:Liqn;->equals(Ljava/lang/Object;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;-><init>(Landroid/graphics/Bitmap;)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getDisplayRatioForFullHdr()F": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getEpsilonHdr()[F": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getEpsilonSdr()[F": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getGainmapContents()Landroid/graphics/Bitmap;": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getGamma()[F": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getMinDisplayRatioForHdrTransition()F": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getRatioMax()[F": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->getRatioMin()[F": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->setDisplayRatioForFullHdr(F)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->setEpsilonHdr(FFF)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->setEpsilonSdr(FFF)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->setGamma(FFF)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->setMinDisplayRatioForHdrTransition(F)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->setRatioMax(FFF)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/Gainmap;->setRatioMin(FFF)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/Bitmap;->getGainmap()Landroid/graphics/Gainmap;": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V": [
+      "classes2.dex:Lkeb;->O(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;"
+    ],
+    "[MISSING_METHOD] Landroid/net/NetworkRequest;->getCapabilities()[I": [
+      "classes2.dex:Lkeb;->aQ(Landroid/net/NetworkRequest;)[I"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/component/PdfPageImageObject;->getMatrix()[F": [
+      "classes2.dex:Ljan;->a(Ljbj;F)Ljava/lang/Object;",
+      "classes2.dex:Lnwq;->m(Lnwb;Labid;Labid;Labid;Labid;Labid;Labid;Labid;Labid;Labid;Ldpc;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/Typeface;->getSystemFontFamilyName()Ljava/lang/String;": [
+      "classes2.dex:Ljxz;->a(Landroid/content/Context;Lfdq;)Landroid/graphics/Typeface;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/content/PdfPageGotoLinkContent;->getDestination()Landroid/graphics/pdf/content/PdfPageGotoLinkContent$Destination;": [
+      "classes2.dex:Ljym;->a(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/window/SplashScreenView;->getIconView()Landroid/view/View;": [
+      "classes2.dex:Ljyv;->onSplashScreenExit(Landroid/window/SplashScreenView;)V"
+    ],
+    "[MISSING_CLASS] Landroid/window/SplashScreenView;->remove()V": [
+      "classes2.dex:Ljyv;->onSplashScreenExit(Landroid/window/SplashScreenView;)V"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->INFO_DEVICE_STATE_SENSOR_ORIENTATION_MAP:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Lkbj;->o(Ljava/lang/String;)Lacl;"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/CameraManager;->getCameraExtensionCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraExtensionCharacteristics;": [
+      "classes2.dex:Lkbj;->i(Ljava/lang/String;)Landroid/hardware/camera2/CameraExtensionCharacteristics;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionCharacteristics;->getSupportedExtensions()Ljava/util/List;": [
+      "classes2.dex:Lkbj;->l(Ljava/lang/String;)Ljava/util/Set;"
+    ],
+    "[MISSING_METHOD] Landroid/app/UiModeManager;->setApplicationNightMode(I)V": [
+      "classes2.dex:Lkbx;->c(Lkbu;Labgt;)Ljava/lang/Object;"
+    ],
+    "[MISSING_METHOD] Landroid/app/job/JobInfo$Builder;->setExpedited(Z)Landroid/app/job/JobInfo$Builder;": [
+      "classes2.dex:Lkgi;->a(Labid;Labid;)Lkgg;",
+      "classes2.dex:Llge;->ak(Landroid/content/Context;ILandroid/os/PersistableBundle;)Z"
+    ],
+    "[MISSING_METHOD] Landroid/content/Intent;->getParcelableArrayListExtra(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;": [
+      "classes2.dex:Lkgs;->i(Landroid/content/Intent;)Ljava/util/List;"
+    ],
+    "[MISSING_METHOD] Landroid/service/quicksettings/TileService;->startActivityAndCollapse(Landroid/app/PendingIntent;)V": [
+      "classes2.dex:Lkhi;->a(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lkhk;->a(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/content/PdfPageGotoLinkContent$Destination;->getZoom()F": [
+      "classes2.dex:Lleh;->A(Ljava/lang/String;)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/content/PdfPageGotoLinkContent;->getBounds()Ljava/util/List;": [
+      "classes2.dex:Llww;->a(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lnvv;->a(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/content/PdfPageLinkContent;->getBounds()Ljava/util/List;": [
+      "classes2.dex:Llww;->a(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+      "classes2.dex:Lmxg;->i(Ljava/lang/String;Ljava/lang/String;Llct;Ljava/util/List;Llct;IIIZZLabio;Labid;Ldpc;II)V"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->clearCommunicationDevice()V": [
+      "classes2.dex:Llzz;->a()V",
+      "classes2.dex:Lpxy;->g(Landroid/media/AudioManager;Lpxs;)V"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->removeOnCommunicationDeviceChangedListener(Landroid/media/AudioManager$OnCommunicationDeviceChangedListener;)V": [
+      "classes2.dex:Llzz;->b()V",
+      "classes2.dex:Lmao;->j(Landroid/media/AudioManager;)Llzz;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->addOnCommunicationDeviceChangedListener(Ljava/util/concurrent/Executor;Landroid/media/AudioManager$OnCommunicationDeviceChangedListener;)V": [
+      "classes2.dex:Lmao;->j(Landroid/media/AudioManager;)Llzz;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->getAvailableCommunicationDevices()Ljava/util/List;": [
+      "classes2.dex:Lmao;->j(Landroid/media/AudioManager;)Llzz;",
+      "classes2.dex:Lpxy;->h(Landroid/media/AudioManager;Lpxs;)V"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->setCommunicationDevice(Landroid/media/AudioDeviceInfo;)Z": [
+      "classes2.dex:Lmao;->j(Landroid/media/AudioManager;)Llzz;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->getCommunicationDevice()Landroid/media/AudioDeviceInfo;": [
+      "classes2.dex:Lmao;->a(Llzz;Labuk;JLabgt;)Ljava/lang/Object;",
+      "classes2.dex:Lpxy;->h(Landroid/media/AudioManager;Lpxs;)V"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->SCALER_AVAILABLE_STREAM_USE_CASES:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Lmr;->a()Ljava/lang/Object;",
+      "classes2.dex:Lqc;-><init>(Landroid/content/Context;Lys;Laqp;Lank;Lrc;Z)V",
+      "classes2.dex:Lqc;->j(Lqa;Ljava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)Lasp;",
+      "classes2.dex:Lsn;->b(ILase;ZLaut;Ljava/lang/Integer;Ljava/util/Map;)Lut;"
+    ],
+    "[MISSING_METHOD] Landroid/provider/MediaStore;->getPickImagesMaxLimit()I": [
+      "classes2.dex:Lmxg;->ap(Ldra;Lmp;)Labet;",
+      "classes2.dex:Lno;->a(Landroid/content/Context;Ljava/lang/Object;)Landroid/content/Intent;",
+      "classes2.dex:Lwcu;-><init>([B)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/ApplicationExitInfo;->getAnrInfo()Landroid/app/ApplicationExitInfo$AnrInfo;": [
+      "classes2.dex:Lnwq;->m(Lnwb;Labid;Labid;Labid;Labid;Labid;Labid;Labid;Labid;Labid;Ldpc;I)V",
+      "classes2.dex:Lpqa;->v(Ljava/lang/String;JJLebx;Ldpc;I)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/Spatializer;->addOnSpatializerStateChangedListener(Ljava/util/concurrent/Executor;Landroid/media/Spatializer$OnSpatializerStateChangedListener;)V": [
+      "classes2.dex:Lode;-><init>(Landroid/content/Context;Ljava/lang/Runnable;Ljava/lang/Boolean;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/Spatializer;->getImmersiveAudioLevel()I": [
+      "classes2.dex:Lode;-><init>(Landroid/content/Context;Ljava/lang/Runnable;Ljava/lang/Boolean;)V"
+    ],
+    "[MISSING_CLASS] Landroid/media/Spatializer;->removeOnSpatializerStateChangedListener(Landroid/media/Spatializer$OnSpatializerStateChangedListener;)V": [
+      "classes2.dex:Lode;->a()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/Spatializer;->isAvailable()Z": [
+      "classes2.dex:Lode;->b()Z"
+    ],
+    "[MISSING_CLASS] Landroid/media/Spatializer;->isEnabled()Z": [
+      "classes2.dex:Lode;->c()Z"
+    ],
+    "[MISSING_CLASS] Landroid/speech/RecognitionSupport;->getInstalledOnDeviceLanguages()Ljava/util/List;": [
+      "classes2.dex:Lplq;->onSupportResult(Landroid/speech/RecognitionSupport;)V"
+    ],
+    "[MISSING_METHOD] Landroid/speech/SpeechRecognizer;->checkRecognitionSupport(Landroid/content/Intent;Ljava/util/concurrent/Executor;Landroid/speech/RecognitionSupportCallback;)V": [
+      "classes2.dex:Lplr;->b()Lplp;"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->REQUEST_RECOMMENDED_TEN_BIT_DYNAMIC_RANGE_PROFILE:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Lpvb;->b(Ljava/util/List;Ljava/util/List;Ljava/util/List;Lakk;)Ljava/util/Map;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioTrack;->setStartThresholdInFrames(I)I": [
+      "classes2.dex:Lpxy;->f(Lpyb;)Lpxx;"
+    ],
+    "[MISSING_METHOD] Landroid/os/StrictMode$VmPolicy$Builder;->permitUnsafeIntentLaunch()Landroid/os/StrictMode$VmPolicy$Builder;": [
+      "classes2.dex:Lqms;->c(Landroid/os/StrictMode$VmPolicy$Builder;)Landroid/os/StrictMode$VmPolicy$Builder;"
+    ],
+    "[MISSING_CLASS] Landroid/app/BroadcastOptions;->makeBasic()Landroid/app/BroadcastOptions;": [
+      "classes2.dex:Lqet;->a(Landroid/os/Bundle;)Lqym;"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CaptureRequest;->CONTROL_SETTINGS_OVERRIDE:Landroid/hardware/camera2/CaptureRequest$Key;": [
+      "classes2.dex:Lqj;->d(FLwd;)Labok;",
+      "classes2.dex:Lqj;->e(Lwd;)Labok;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/DynamicRangeProfiles;->getProfileCaptureRequestConstraints(J)Ljava/util/Set;": [
+      "classes2.dex:Lqn;->b(Lakn;)Ljava/util/Set;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/DynamicRangeProfiles;->getSupportedProfiles()Ljava/util/Set;": [
+      "classes2.dex:Lqn;->c()Ljava/util/Set;",
+      "classes2.dex:Lsn;->b(ILase;ZLaut;Ljava/lang/Integer;Ljava/util/Map;)Lut;",
+      "classes2.dex:Lxf;->a(Lakn;Landroid/hardware/camera2/params/DynamicRangeProfiles;)Ljava/lang/Long;"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->FLASH_TORCH_STRENGTH_DEFAULT_LEVEL:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Lstc;->onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_ACTIVE_ARRAY_SIZE_MAXIMUM_RESOLUTION:Landroid/hardware/camera2/CameraCharacteristics$Key;": [
+      "classes2.dex:Lts;->t(Lagi;Lsu;)Labeh;"
+    ],
+    "[MISSING_FIELD] Landroid/hardware/camera2/CaptureRequest;->SENSOR_PIXEL_MODE:Landroid/hardware/camera2/CaptureRequest$Key;": [
+      "classes2.dex:Lts;->t(Lagi;Lsu;)Labeh;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/component/PdfPageImageObject;->getBitmap()Landroid/graphics/Bitmap;": [
+      "classes2.dex:Lts;->d(Lsu;JILjava/util/List;ZZLabgt;)Ljava/lang/Object;"
+    ],
+    "[MISSING_FIELD] Landroid/graphics/ColorSpace$Named;->BT2020_PQ:Landroid/graphics/ColorSpace$Named;": [
+      "classes2.dex:Lxu;-><clinit>()V",
+      "classes2.dex:Lxv;->a(Ljava/lang/String;)Landroid/graphics/ColorSpace$Named;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/params/ColorSpaceProfiles;->getSupportedDynamicRangeProfiles(Landroid/graphics/ColorSpace$Named;I)Ljava/util/Set;": [
+      "classes3.dex:Lacs;->a(Ljava/lang/String;I)Ljava/util/Set;"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/drawable/DrawableWrapper;->hasFocusStateSpecified()Z": [
+      "classes3.dex:Lcom/google/android/material/focus/FocusRingDrawable;->hasFocusStateSpecified()Z"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioRecord$Builder;->setContext(Landroid/content/Context;)Landroid/media/AudioRecord$Builder;": [
+      "classes3.dex:Lorg/webrtc/audio/WebRtcAudioRecord;->initRecording(II)I"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;->onReadoutStarted(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;JJ)V": [
+      "classes3.dex:Lsk;->run()V"
+    ]
+  },
+  "guarded": {
+    "[MISSING_CLASS] Landroid/graphics/text/LineBreakConfig$Builder;-><init>()V": [
+      "classes.dex:Liup;->l(Lfcu;)Landroid/text/StaticLayout;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/text/LineBreakConfig$Builder;->build()Landroid/graphics/text/LineBreakConfig;": [
+      "classes.dex:Liup;->l(Lfcu;)Landroid/text/StaticLayout;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/text/LineBreakConfig$Builder;->setLineBreakStyle(I)Landroid/graphics/text/LineBreakConfig$Builder;": [
+      "classes.dex:Liup;->l(Lfcu;)Landroid/text/StaticLayout;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/text/LineBreakConfig$Builder;->setLineBreakWordStyle(I)Landroid/graphics/text/LineBreakConfig$Builder;": [
+      "classes.dex:Liup;->l(Lfcu;)Landroid/text/StaticLayout;"
+    ],
+    "[MISSING_METHOD] Landroid/text/StaticLayout$Builder;->setLineBreakConfig(Landroid/graphics/text/LineBreakConfig;)Landroid/text/StaticLayout$Builder;": [
+      "classes.dex:Liup;->l(Lfcu;)Landroid/text/StaticLayout;"
+    ],
+    "[MISSING_METHOD] Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGesturePreviews(Ljava/util/Set;)V": [
+      "classes.dex:Lbxv;->ah(Landroid/view/inputmethod/EditorInfo;Ljava/lang/CharSequence;JLffs;[Ljava/lang/String;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGestures(Ljava/util/List;)V": [
+      "classes.dex:Lbxv;->ah(Landroid/view/inputmethod/EditorInfo;Ljava/lang/CharSequence;JLffs;[Ljava/lang/String;)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/PendingIntent;->send(Landroid/os/Bundle;)V": [
+      "classes.dex:Lbxv;->az(Landroid/app/PendingIntent;)V",
+      "classes2.dex:Lmpv;->d(Landroid/app/RemoteAction;Lhrt;Landroidx/pdf/view/PdfView;)Labet;"
+    ],
+    "[MISSING_FIELD] Landroid/graphics/ColorSpace$Named;->BT2020_HLG:Landroid/graphics/ColorSpace$Named;": [
+      "classes.dex:Lefz;->f(Lehc;)Landroid/graphics/ColorSpace;"
+    ],
+    "[MISSING_FIELD] Landroid/graphics/ColorSpace$Named;->BT2020_PQ:Landroid/graphics/ColorSpace$Named;": [
+      "classes.dex:Lefz;->f(Lehc;)Landroid/graphics/ColorSpace;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/RenderEffect;->createBlurEffect(FFLandroid/graphics/Shader$TileMode;)Landroid/graphics/RenderEffect;": [
+      "classes.dex:Leib;->n(Legl;)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/RenderEffect;->createOffsetEffect(FF)Landroid/graphics/RenderEffect;": [
+      "classes.dex:Leib;->n(Legl;)V"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/RenderNode;->setRenderEffect(Landroid/graphics/RenderEffect;)Z": [
+      "classes.dex:Leib;->n(Legl;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/ScrollCaptureTarget;-><init>(Landroid/view/View;Landroid/graphics/Rect;Landroid/graphics/Point;Landroid/view/ScrollCaptureCallback;)V": [
+      "classes.dex:Leuf;->onScrollCaptureSearch(Landroid/graphics/Rect;Landroid/graphics/Point;Ljava/util/function/Consumer;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/ScrollCaptureTarget;->setScrollBounds(Landroid/graphics/Rect;)V": [
+      "classes.dex:Leuf;->onScrollCaptureSearch(Landroid/graphics/Rect;Landroid/graphics/Point;Ljava/util/function/Consumer;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->setAccessibilityDataSensitive(Z)V": [
+      "classes.dex:Leuj;->a(I)Lfuj;"
+    ],
+    "[MISSING_CLASS] Landroid/view/accessibility/AccessibilityNodeInfo$ExtraRenderingInfo$Builder;-><init>()V": [
+      "classes.dex:Leul;->t(ILfuj;Ljava/lang/String;Landroid/os/Bundle;)V"
+    ],
+    "[MISSING_CLASS] Landroid/view/RoundedCorner;->getCenter()Landroid/graphics/Point;": [
+      "classes.dex:Levh;->k(Landroid/view/Display;I)Lfrx;"
+    ],
+    "[MISSING_CLASS] Landroid/view/RoundedCorner;->getPosition()I": [
+      "classes.dex:Levh;->k(Landroid/view/Display;I)Lfrx;"
+    ],
+    "[MISSING_CLASS] Landroid/view/RoundedCorner;->getRadius()I": [
+      "classes.dex:Levh;->k(Landroid/view/Display;I)Lfrx;",
+      "classes3.dex:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->ba(FLandroid/view/RoundedCorner;)F"
+    ],
+    "[MISSING_METHOD] Landroid/view/Display;->getRoundedCorner(I)Landroid/view/RoundedCorner;": [
+      "classes.dex:Levh;->k(Landroid/view/Display;I)Lfrx;"
+    ],
+    "[MISSING_CLASS] Landroid/view/ScrollCaptureSession;->getSurface()Landroid/view/Surface;": [
+      "classes.dex:Leyg;->onScrollCaptureStart(Landroid/view/ScrollCaptureSession;Landroid/os/CancellationSignal;Ljava/lang/Runnable;)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/Notification$Action$Builder;->setAuthenticationRequired(Z)Landroid/app/Notification$Action$Builder;": [
+      "classes.dex:Lfuv;->p(Lfnm;)V"
+    ],
+    "[MISSING_CLASS] Landroid/app/PictureInPictureUiState;->isStashed()Z": [
+      "classes.dex:Llq;->onPictureInPictureUiStateChanged(Landroid/app/PictureInPictureUiState;)V"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionCharacteristics;->getAvailableCaptureRequestKeys(I)Ljava/util/Set;": [
+      "classes2.dex:Laci;->a()Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionCharacteristics;->getAvailableCaptureResultKeys(I)Ljava/util/Set;": [
+      "classes2.dex:Laci;->a()Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionCharacteristics;->isCaptureProcessProgressAvailable(I)Z": [
+      "classes2.dex:Laci;->a()Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/hardware/camera2/CameraExtensionCharacteristics;->isPostviewAvailable(I)Z": [
+      "classes2.dex:Laci;->a()Ljava/lang/Object;"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/OutputConfiguration;-><init>(ILandroid/util/Size;)V": [
+      "classes2.dex:Ljk;->R(Landroid/view/Surface;Ljava/lang/Integer;Laai;Laah;Laam;Laag;Laak;Ljava/util/List;Landroid/util/Size;ZILjava/lang/String;I)Labs;"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/OutputConfiguration;->addSensorPixelModeUsed(I)V": [
+      "classes2.dex:Ljk;->R(Landroid/view/Surface;Ljava/lang/Integer;Laai;Laah;Laam;Laag;Laak;Ljava/util/List;Landroid/util/Size;ZILjava/lang/String;I)Labs;"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/OutputConfiguration;->setDynamicRangeProfile(J)V": [
+      "classes2.dex:Ljk;->R(Landroid/view/Surface;Ljava/lang/Integer;Laai;Laah;Laam;Laag;Laak;Ljava/util/List;Landroid/util/Size;ZILjava/lang/String;I)Labs;"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/OutputConfiguration;->setMirrorMode(I)V": [
+      "classes2.dex:Ljk;->R(Landroid/view/Surface;Ljava/lang/Integer;Laai;Laah;Laam;Laag;Laak;Ljava/util/List;Landroid/util/Size;ZILjava/lang/String;I)Labs;"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/OutputConfiguration;->setStreamUseCase(J)V": [
+      "classes2.dex:Ljk;->R(Landroid/view/Surface;Ljava/lang/Integer;Laai;Laah;Laam;Laag;Laak;Ljava/util/List;Landroid/util/Size;ZILjava/lang/String;I)Labs;"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/OutputConfiguration;->setTimestampBase(I)V": [
+      "classes2.dex:Ljk;->R(Landroid/view/Surface;Ljava/lang/Integer;Laai;Laah;Laam;Laag;Laak;Ljava/util/List;Landroid/util/Size;ZILjava/lang/String;I)Labs;"
+    ],
+    "[MISSING_CLASS] Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V": [
+      "classes2.dex:Landroid/support/v7/widget/Toolbar;->t()V",
+      "classes2.dex:Ldk;->E()V",
+      "classes2.dex:Lhny;->e(Z)V"
+    ],
+    "[MISSING_CLASS] Landroid/window/OnBackInvokedDispatcher;->unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V": [
+      "classes2.dex:Landroid/support/v7/widget/Toolbar;->t()V",
+      "classes2.dex:Ldk;->E()V",
+      "classes2.dex:Lhny;->e(Z)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/View;->findOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;": [
+      "classes2.dex:Landroid/support/v7/widget/Toolbar;->t()V",
+      "classes2.dex:Lfke;->onAttachedToWindow()V"
+    ],
+    "[MISSING_CLASS] Landroid/view/AttachedSurfaceControl;->applyTransactionOnDraw(Landroid/view/SurfaceControl$Transaction;)Z": [
+      "classes2.dex:Layl;->c(ZLandroid/view/View;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/View;->getRootSurfaceControl()Landroid/view/AttachedSurfaceControl;": [
+      "classes2.dex:Layl;->c(ZLandroid/view/View;)V"
+    ],
+    "[MISSING_CLASS] Landroid/window/SplashScreen;->setOnExitAnimationListener(Landroid/window/SplashScreen$OnExitAnimationListener;)V": [
+      "classes2.dex:Lcom/google/android/apps/antigravity/mobile/MobileMainActivity;->onCreate(Landroid/os/Bundle;)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/Activity;->getOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;": [
+      "classes2.dex:Ldk;->R(Landroid/view/Window;)V"
+    ],
+    "[MISSING_CLASS] Landroid/window/BackEvent;->getProgress()F": [
+      "classes2.dex:Lfsq;->f(Landroid/window/BackEvent;)Lhnn;"
+    ],
+    "[MISSING_CLASS] Landroid/window/BackEvent;->getSwipeEdge()I": [
+      "classes2.dex:Lfsq;->f(Landroid/window/BackEvent;)Lhnn;"
+    ],
+    "[MISSING_CLASS] Landroid/window/BackEvent;->getTouchX()F": [
+      "classes2.dex:Lfsq;->f(Landroid/window/BackEvent;)Lhnn;"
+    ],
+    "[MISSING_CLASS] Landroid/window/BackEvent;->getTouchY()F": [
+      "classes2.dex:Lfsq;->f(Landroid/window/BackEvent;)Lhnn;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/component/PdfPageImageObject;-><init>(Landroid/graphics/Bitmap;)V": [
+      "classes2.dex:Lfjj;->a(Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/app/Notification$ProgressStyle;-><init>()V": [
+      "classes2.dex:Lfos;->d(Lfuv;)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/RenderParams$Builder;-><init>(I)V": [
+      "classes2.dex:Lfsx;->i(Lhoy;)Landroid/graphics/pdf/RenderParams;"
+    ],
+    "[MISSING_FIELD] Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_DRAG_CANCEL:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;": [
+      "classes2.dex:Lfuh;-><clinit>()V"
+    ],
+    "[MISSING_FIELD] Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_DRAG_DROP:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;": [
+      "classes2.dex:Lfuh;-><clinit>()V"
+    ],
+    "[MISSING_FIELD] Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_DRAG_START:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;": [
+      "classes2.dex:Lfuh;-><clinit>()V"
+    ],
+    "[MISSING_FIELD] Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_SCROLL_IN_DIRECTION:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;": [
+      "classes2.dex:Lfuh;-><clinit>()V"
+    ],
+    "[MISSING_FIELD] Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_SHOW_TEXT_SUGGESTIONS:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;": [
+      "classes2.dex:Lfuh;-><clinit>()V"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInWindow(Landroid/graphics/Rect;)V": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->getContainerTitle()Ljava/lang/CharSequence;": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->getRelationshipTypes()Ljava/util/Set;": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->getRequestDirectKeyHandling()I": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->getSingleRelationshipTypes()Ljava/util/Set;": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->getUniqueId()Ljava/lang/String;": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->isAccessibilityDataSensitive()Z": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->isPointerInputSupported()Z": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_METHOD] Landroid/view/accessibility/AccessibilityNodeInfo;->isTextSelectable()Z": [
+      "classes2.dex:Lfuj;->toString()Ljava/lang/String;"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioDescriptor;->getDescriptor()[B": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioDescriptor;->getStandard()I": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioProfile;->getChannelMasks()[I": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioProfile;->getEncapsulationType()I": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_CLASS] Landroid/media/AudioProfile;->getFormat()I": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioDeviceInfo;->getAudioDescriptors()Ljava/util/List;": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->getAudioDevicesForAttributes(Landroid/media/AudioAttributes;)Ljava/util/List;": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioManager;->getDirectProfilesForAttributes(Landroid/media/AudioAttributes;)Ljava/util/List;": [
+      "classes2.dex:Lgph;->c(Landroid/content/Context;Landroid/content/Intent;Lgen;Landroid/media/AudioDeviceInfo;Ljava/util/List;)Lgph;"
+    ],
+    "[MISSING_METHOD] Landroid/content/Context;->createDeviceContext(I)Landroid/content/Context;": [
+      "classes2.dex:Lgqo;->i(Lgpt;)Lgqm;"
+    ],
+    "[MISSING_METHOD] Landroid/content/Context;->getDeviceId()I": [
+      "classes2.dex:Lgqo;->i(Lgpt;)Lgqm;"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioTrack$Builder;->setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;": [
+      "classes2.dex:Lgqo;->i(Lgpt;)Lgqm;"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/LogSessionId;->LOG_SESSION_ID_NONE:Landroid/media/metrics/LogSessionId;": [
+      "classes2.dex:Lgqz;->a()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/LogSessionId;->equals(Ljava/lang/Object;)Z": [
+      "classes2.dex:Lgqz;->a()V"
+    ],
+    "[MISSING_METHOD] Landroid/media/AudioTrack;->setLogSessionId(Landroid/media/metrics/LogSessionId;)V": [
+      "classes2.dex:Lgqz;->a()V"
+    ],
+    "[MISSING_METHOD] Landroid/media/MediaDrm;->requiresSecureDecoder(Ljava/lang/String;I)Z": [
+      "classes2.dex:Lgsf;->h([BLjava/lang/String;)Z"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/models/selection/SelectionBoundary;-><init>(I)V": [
+      "classes2.dex:Lhoz;->a(Ljava/lang/Object;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/LoadParams$Builder;-><init>()V": [
+      "classes2.dex:Lhpo;-><init>(Landroid/os/ParcelFileDescriptor;Ljava/lang/String;I)V",
+      "classes2.dex:Lhpo;-><init>(Landroid/os/ParcelFileDescriptor;Ljava/lang/String;I[B)V"
+    ],
+    "[MISSING_CLASS] Landroid/graphics/pdf/PdfRendererPreV;-><init>(Landroid/os/ParcelFileDescriptor;Landroid/graphics/pdf/LoadParams;)V": [
+      "classes2.dex:Lhpo;-><init>(Landroid/os/ParcelFileDescriptor;Ljava/lang/String;I)V"
+    ],
+    "[MISSING_METHOD] Landroid/graphics/pdf/PdfRenderer;-><init>(Landroid/os/ParcelFileDescriptor;Landroid/graphics/pdf/LoadParams;)V": [
+      "classes2.dex:Lhpo;-><init>(Landroid/os/ParcelFileDescriptor;Ljava/lang/String;I[B)V"
+    ],
+    "[MISSING_METHOD] Landroid/app/job/JobInfo$Builder;->setExpedited(Z)Landroid/app/job/JobInfo$Builder;": [
+      "classes2.dex:Limh;->h(Liod;I)V",
+      "classes2.dex:Lspn;->e(Lryh;ILspi;Landroid/os/Bundle;Ljava/lang/Long;)V"
+    ],
+    "[MISSING_METHOD] Landroid/hardware/camera2/params/SessionConfiguration;-><init>(ILjava/util/List;)V": [
+      "classes2.dex:Lkwt;->k(Lyj;Labgt;)Ljava/lang/Object;"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/MediaMetricsManager;->createPlaybackSession()Landroid/media/metrics/PlaybackSession;": [
+      "classes2.dex:Los;->run()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/metrics/PlaybackSession;->getSessionId()Landroid/media/metrics/LogSessionId;": [
+      "classes2.dex:Los;->run()V"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$AudioProfile;->getBitrate()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$AudioProfile;->getChannels()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$AudioProfile;->getCodec()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$AudioProfile;->getMediaType()Ljava/lang/String;": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$AudioProfile;->getProfile()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$AudioProfile;->getSampleRate()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getBitDepth()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getBitrate()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getChromaSubsampling()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getCodec()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getFrameRate()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getHdrFormat()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getHeight()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getMediaType()Ljava/lang/String;": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getProfile()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles$VideoProfile;->getWidth()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles;->getAudioProfiles()Ljava/util/List;": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles;->getDefaultDurationSeconds()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles;->getRecommendedFileFormat()I": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_CLASS] Landroid/media/EncoderProfiles;->getVideoProfiles()Ljava/util/List;": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_METHOD] Landroid/media/CamcorderProfile;->getAll(Ljava/lang/String;I)Landroid/media/EncoderProfiles;": [
+      "classes2.dex:Lpm;->b(I)Laqr;"
+    ],
+    "[MISSING_METHOD] Landroid/content/Context;->getAttributionSource()Landroid/content/AttributionSource;": [
+      "classes2.dex:Lqgh;-><init>(Landroid/content/Context;Landroid/app/Activity;Lmes;Lqfz;Lqgg;)V"
+    ],
+    "[MISSING_METHOD] Landroid/net/NetworkRequest$Builder;->setIncludeOtherUidNetworks(Z)Landroid/net/NetworkRequest$Builder;": [
+      "classes3.dex:Lacqa;-><init>(Lacpt;Landroid/content/Context;)V"
+    ],
+    "[MISSING_METHOD] Landroid/view/WindowInsets;->getRoundedCorner(I)Landroid/view/RoundedCorner;": [
+      "classes3.dex:Lcom/google/android/material/bottomsheet/BottomSheetBehavior;->aM()F"
+    ]
+  }
+}

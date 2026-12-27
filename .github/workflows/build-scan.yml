@@ -148,6 +148,9 @@ jobs:
             python3 scripts/patch_smali_final.py \
               --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
               --audit-json build/audit_final_input.json
+            python3 scripts/patch_smali_exact.py \
+              --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
+              --audit-json build/audit_final_input.json
             for dir in build/smali/classes*; do
               name=$(basename "$dir")
               echo "Reassembling $name final..."
