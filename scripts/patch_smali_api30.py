@@ -353,6 +353,7 @@ def patch_method(body: str, hdr: str, min_api: int, label_id: int):
             break
 
     if locals_idx is not None:
+        # Ensure .locals >= 1 while never reducing existing locals (v0 must exist)
         if locals_val < 1:
             lines[locals_idx] = "    .locals 1\n"
         insert_at = locals_idx + 1
@@ -374,13 +375,9 @@ def patch_method(body: str, hdr: str, min_api: int, label_id: int):
                 continue
             break
     elif reg_idx is not None:
-        params = 0 if " static " in hdr else 1
-        mparams = re.search(r"\(((.*?))\)", hdr)
-        if mparams:
-            for ch in mparams.group(1):
-                params += 2 if ch in "JD" else 1
-        locals_count = max(1, reg_val - params)
-        lines[reg_idx] = f"    .locals {locals_count}\n"
+        # Keep .registers layout unchanged; just ensure v0 exists.
+        if reg_val < 1:
+            lines[reg_idx] = "    .registers 1\n"
         insert_at = reg_idx + 1
         while insert_at < len(lines):
             st = lines[insert_at].strip()
@@ -393,7 +390,7 @@ def patch_method(body: str, hdr: str, min_api: int, label_id: int):
 
     check = f"isAtLeast{min_api}"
     insns = (
-        f"    invoke-static {{}}, Lagmod/Compat;->{check}()Z\n"
+        f"    invoke-static/range {{}}, Lagmod/Compat;->{check}()Z\n"
         f"    move-result v0\n"
         f"    if-nez v0, :agmod_ok_{label_id}\n"
         f"    {return_insns(ret_type)}\n"

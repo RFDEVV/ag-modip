@@ -92,7 +92,7 @@ jobs:
           for dir in build/smali/classes*; do
             name=$(basename "$dir")
             echo "Reassembling $name (API 30)..."
-            java -jar /tmp/smali.jar a -a 30 "$dir" -o "build/patched_dex/$name.dex"
+            java -jar /tmp/smali.jar a "$dir" -o "build/patched_dex/$name.dex"
           done
           ls -lh build/patched_dex/
 
