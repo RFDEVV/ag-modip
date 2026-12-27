@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Sanitize patched Smali before reassembly:
-1. Remove SDK_INT guards from abstract/native methods (illegal bytecode).
-2. Optionally add exact-caller guards for remaining unguarded API30 callers."""
+"""Sanitize patched Smali:
+1. Remove ALL injected SDK_INT guards (and injected .locals) from abstract/native methods.
+2. Add exact-caller guards for remaining unguarded API30 callers."""
 
 import argparse
 import json
@@ -17,7 +17,7 @@ GUARD_START = re.compile(r"^[ \t]*invoke-static/range \{\}, Lagmod/Compat;->isAt
 LABEL_LINE = re.compile(r"^[ \t]*:agmod\w+\s*$")
 
 
-def strip_illegal_guards(text: str):
+def strip_abstract_guards(text: str):
     blocks = split_methods(text)
     removed = 0
     changed = text
@@ -30,7 +30,6 @@ def strip_illegal_guards(text: str):
         i = 0
         while i < len(lines):
             if GUARD_START.match(lines[i]):
-                # consume until next :agmod* label inclusive
                 j = i + 1
                 while j < len(lines) and not LABEL_LINE.match(lines[j]):
                     j += 1
@@ -39,6 +38,11 @@ def strip_illegal_guards(text: str):
                     removed += 1
                     i = j
                     continue
+            # remove any .locals directive that our patchers injected into abstract/native
+            if re.match(r"^[ \t]*\.locals\s+\d+\s*$", lines[i]):
+                removed += 1
+                i += 1
+                continue
             out.append(lines[i])
             i += 1
         new_body = "".join(out)
@@ -72,13 +76,13 @@ def main():
                 path = os.path.join(root, fn)
                 with open(path, "r", encoding="utf-8") as f:
                     orig = f.read()
-                if "Lagmod/Compat;->isAtLeast" in orig:
-                    fixed, n = strip_illegal_guards(orig)
+                if "Lagmod/Compat;->isAtLeast" in orig or " abstract " in orig or " native " in orig:
+                    fixed, n = strip_abstract_guards(orig)
                     if n:
                         with open(path, "w", encoding="utf-8") as f:
                             f.write(fixed)
                         total_removed += n
-    print(f"[sanitize] Removed {total_removed} illegal guards from abstract/native methods")
+    print(f"[sanitize] Removed {total_removed} illegal guards/.locals from abstract/native methods")
 
     if args.audit_json:
         audit = json.load(open(args.audit_json, encoding="utf-8"))

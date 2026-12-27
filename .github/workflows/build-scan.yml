@@ -88,6 +88,15 @@ jobs:
           python3 scripts/patch_smali_api30.py \
             --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
             --android-jar "$ANDROID_SDK_ROOT/platforms/android-30/android.jar"
+
+          python3 scripts/sanitize_smali.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
+
+          python3 scripts/patch_smali_pass2.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
+            --audit-json build/audit_pass1.json
+          python3 scripts/sanitize_smali.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
           python3 scripts/sanitize_smali.py \
             --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
 
@@ -115,9 +124,13 @@ jobs:
           python3 scripts/patch_smali_pass2.py \
             --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
             --audit-json build/audit_pass1.json
+          python3 scripts/sanitize_smali.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
           python3 scripts/patch_smali_pass3.py \
             --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4 \
             --audit-json build/audit_pass1.json
+          python3 scripts/sanitize_smali.py \
+            --smali-dirs build/smali/classes build/smali/classes2 build/smali/classes3 build/smali/classes4
           for dir in build/smali/classes*; do
             name=$(basename "$dir")
             echo "Reassembling $name pass2..."
