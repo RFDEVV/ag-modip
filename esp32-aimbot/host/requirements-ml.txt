@@ -1,0 +1,6 @@
+ultralytics
+mss
+numpy
+opencv-python
+pyserial
+pynput
